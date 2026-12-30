@@ -318,9 +318,9 @@
      o texto quebra em duas linhas no celular, sem estourar a tela. */
   #shopRow { display: flex; gap: 7px; flex: none; min-width: 0; }
   #shopBtn {
-    flex: 1 1 0; min-width: 0; min-height: 42px; border-radius: 12px; cursor: pointer;
+    flex: .95 1 0; min-width: 0; min-height: 42px; border-radius: 12px; cursor: pointer;
     border: 1px solid rgba(255,243,176,.75); font: inherit; font-weight: 900;
-    font-size: clamp(13px, 3.8vw, 16px); color: #2a1c00; padding: 6px 8px;
+    font-size: clamp(11.5px, 3.4vw, 15px); color: #2a1c00; padding: 6px 5px;
     background: linear-gradient(180deg,#ffe066,#f5b81e);
     box-shadow: 0 4px 0 #a8730a, 0 6px 16px rgba(0,0,0,.3);
     display: flex; align-items: center; justify-content: center; flex-wrap: wrap;
@@ -333,9 +333,9 @@
     white-space: nowrap;
   }
   #adBtn {
-    flex: 1.15 1 0; min-width: 0; min-height: 42px; border-radius: 12px; cursor: pointer;
+    flex: 1.08 1 0; min-width: 0; min-height: 42px; border-radius: 12px; cursor: pointer;
     border: 1px solid rgba(191,233,255,.8); font: inherit; font-weight: 900;
-    font-size: clamp(13px, 3.8vw, 16px); color: #fff; padding: 6px 8px;
+    font-size: clamp(11.5px, 3.4vw, 15px); color: #fff; padding: 6px 5px;
     background: linear-gradient(180deg,#2ea3e0,#146c9e);
     box-shadow: 0 4px 0 #0b4a6e, 0 6px 16px rgba(0,0,0,.3);
     line-height: 1.15; text-align: center;
@@ -346,6 +346,17 @@
     background: var(--menu-off); color: var(--menu-off-text); border-color: rgba(255,255,255,.14);
     box-shadow: 0 4px 0 var(--menu-off-shadow); cursor: default; text-shadow: none;
   }
+  /* Privacidade sempre visível no menu, na mesma linha da loja/anúncio */
+  #privacyBtn {
+    flex: .84 1 0; min-width: 0; min-height: 42px; border-radius: 12px; cursor: pointer;
+    border: 1px solid rgba(153,246,228,.6); font: inherit; font-weight: 900;
+    font-size: clamp(11.5px, 3.4vw, 15px); color: #eafff8; padding: 6px 4px;
+    background: linear-gradient(180deg,#14532d,#0b3520);
+    box-shadow: 0 4px 0 #062416, 0 6px 16px rgba(0,0,0,.3);
+    line-height: 1.15; text-align: center;
+    text-shadow: 0 1px 2px rgba(0,0,0,.35);
+  }
+  #privacyBtn:active { transform: translateY(3px); box-shadow: 0 1px 0 #062416; }
   .shopBalance {
     margin: 0 0 12px; padding: 10px 12px; border-radius: 12px; font-size: 15px;
     background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12);
@@ -531,6 +542,71 @@
   #feedbackStatus.show { display: block; }
   #feedbackStatus.error { color: #ff9d92; }
   #feedbackStatus.success { color: #b8e356; font-size: 17px; text-align: center; }
+  /* Aviso destacado de que o feedback é privado */
+  .privateWarn {
+    margin: 12px 0 4px; padding: 12px; border-radius: 14px;
+    background: rgba(255,217,77,.13); border: 1.5px solid rgba(255,217,77,.65);
+    color: #fff3c4; font-size: 14.5px; font-weight: 700; line-height: 1.45;
+  }
+  .privateWarn b { color: #ffd94d; }
+  /* ---------- Privacidade (folha rolável + aviso da 1ª abertura) ---------- */
+  .privacySheet { position: relative; }
+  .privacySheet h3 { margin: 18px 0 6px; font-size: 17px; font-weight: 900; color: #b8e356; }
+  .privacySheet p { margin: 0 0 8px; font-size: 15px; line-height: 1.55; color: #e6f2d8; }
+  .privacySheet ul { margin: 0 0 8px; padding-left: 20px; font-size: 15px; line-height: 1.55; color: #e6f2d8; }
+  .privacySheet li { margin-bottom: 4px; }
+  .privacySheet b { color: #fff; }
+  .privacyCloseBtn {
+    position: absolute; top: 12px; right: 12px; width: 40px; height: 40px;
+    border-radius: 12px; border: 1px solid rgba(255,255,255,.2); cursor: pointer;
+    background: rgba(255,255,255,.1); color: #eaf3df; font: inherit;
+    font-size: 19px; font-weight: 900; line-height: 1; display: grid; place-items: center;
+  }
+  .privacyCloseBtn:active { background: rgba(255,255,255,.22); }
+  .privacyBox {
+    margin: 10px 0; padding: 12px; border-radius: 14px;
+    background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.13);
+  }
+  .privacyBox h3 { margin-top: 2px; }
+  .sheet select {
+    width: 100%; min-height: 50px; border-radius: 12px; padding: 10px 14px;
+    border: 2px solid rgba(255,255,255,.22); background: rgba(0,0,0,.35);
+    color: #fff; font: inherit; font-size: 16px; font-weight: 700; outline: none;
+  }
+  .sheet select:focus { border-color: #b8e356; }
+  .sheet select option { color: #12211a; }
+  .sheet textarea.bigText {
+    width: 100%; min-height: 104px; border-radius: 12px; padding: 10px 14px;
+    border: 2px solid rgba(255,255,255,.22); background: rgba(0,0,0,.35);
+    color: #fff; font: inherit; font-size: 16px; font-weight: 600; line-height: 1.45;
+    user-select: text; -webkit-user-select: text; outline: none; resize: none;
+    touch-action: auto;
+  }
+  .sheet textarea.bigText:focus { border-color: #2dd4bf; }
+  .formCount { margin: 4px 2px 0; text-align: right; color: #b9d2a8; font-size: 12.5px; font-weight: 700; }
+  .formStatus { display: none; margin: 10px 2px 0; font-weight: 800; font-size: 15px; line-height: 1.45; }
+  .formStatus.show { display: block; }
+  .formStatus.error { color: #ff9d92; }
+  .formStatus.success { color: #b8e356; }
+  .privacyFullBtn { width: 100%; margin-top: 12px; }
+  #privacyDeleteBtn.armed {
+    background: linear-gradient(180deg,#e4573d,#c93a1e); color: #fff;
+    box-shadow: 0 5px 0 #8c2410;
+  }
+  /* Aviso curto da primeira abertura da 1.26. Na demonstração ele é
+     só um cartão no topo: não trava o jogo nem cobre o menu. Fica
+     abaixo das outras janelas (z-index menor que .modal). */
+  #privacyNoticeModal { z-index: 45; }
+  #privacyNoticeModal.demoNotice {
+    background: transparent; pointer-events: none;
+    align-items: flex-start; padding-top: calc(10px + env(safe-area-inset-top, 0px));
+  }
+  #privacyNoticeModal.demoNotice .sheet {
+    pointer-events: auto; max-height: calc(100dvh - 20px);
+    box-shadow: 0 18px 44px rgba(0,0,0,.65);
+  }
+  #privacyNoticeLaterBtn { display: none; }
+  #privacyNoticeModal.demoNotice #privacyNoticeLaterBtn { display: block; }
   /* ---------- Versão de teste: só um selinho "TESTE" ----------
      O menu segue a cor do mundo igual ao normal; para diferenciar
      o APK de teste fica só este selo pequeno no canto superior
@@ -722,11 +798,11 @@
     #menu { gap: 6px; padding: 6px 10px 8px; }
     #stats { min-height: 36px; }
     .worldBtn { min-height: 36px; }
-    #shopBtn, #adBtn { min-height: 38px; }
+    #shopBtn, #adBtn, #privacyBtn { min-height: 38px; }
   }
   @media (max-height: 560px) {
     #app { grid-template-rows: 1.68fr 1.32fr; }
-    #shopBtn, #adBtn { min-height: 34px; font-size: 13px; }
+    #shopBtn, #adBtn, #privacyBtn { min-height: 34px; font-size: 12px; }
     .card .ico { width: 18px; height: 18px; }
     .card .value { font-size: 17px; }
     .upBtn { min-height: 34px; }
@@ -801,6 +877,7 @@
     <div id="shopRow">
       <button id="shopBtn" aria-haspopup="dialog" aria-label="Abrir a loja de moedas"><span>🛒 Loja de moedas</span><span class="shopSoon" id="shopSoonTag">Pix em breve</span></button>
       <button id="adBtn" aria-label="Assistir anúncio e ganhar 500 moedas">📺 Assistir anúncio · +500 moedas</button>
+      <button id="privacyBtn" aria-haspopup="dialog" aria-label="Abrir a privacidade do jogo">🔒 Privacidade</button>
     </div>
     <div id="cards">
       <div class="card">
@@ -980,11 +1057,16 @@
   <div class="sheet" id="feedbackSheet">
     <button type="button" id="feedbackCloseBtn" aria-label="Fechar o feedback" title="Fechar">✕</button>
     <h2 id="feedbackTitle">💬 Feedback</h2>
-    <p class="sub">Conte o que achou do jogo, um bug que encontrou ou uma ideia nova. Coloque seu nome para eu saber quem mandou 💬 O jogo fica pausado enquanto você escreve.</p>
-    <label class="fbLabel" for="feedbackName">Seu nome</label>
-    <input id="feedbackName" type="text" maxlength="40" placeholder="Seu nome" required aria-required="true"
+    <p class="sub">Conte o que achou do jogo, um bug que encontrou ou uma ideia nova. O jogo fica pausado enquanto você escreve.</p>
+    <div class="privateWarn" role="note">
+      🔒 <b>Seu feedback é privado. Só o responsável pelo jogo poderá ler. Ele não será publicado no site.</b>
+      Mesmo assim, <b>não escreva</b> telefone, e-mail, endereço, escola, documentos nem senha.
+      Se você é criança ou adolescente, peça ajuda a um responsável antes de enviar.
+    </div>
+    <label class="fbLabel" for="feedbackName">Apelido (opcional)</label>
+    <input id="feedbackName" type="text" maxlength="40" placeholder="Apelido inventado (opcional)"
       autocomplete="off" autocapitalize="words" autocorrect="off" spellcheck="false"
-      aria-label="Seu nome" />
+      aria-label="Apelido opcional. Se deixar vazio, aparece Jogador" />
     <span class="fbLabel" id="feedbackStarsLabel">Sua avaliação (opcional)</span>
     <div class="fbStars" role="group" aria-labelledby="feedbackStarsLabel">
       <button type="button" class="starBtn" data-star="1" aria-pressed="false" aria-label="Avaliar com 1 estrela">★</button>
@@ -1005,11 +1087,100 @@
   </div>
 </div>
 
+<!-- Privacidade: folha rolável, pedido privado e apagar dados locais -->
+<div class="modal" id="privacyModal" role="dialog" aria-modal="true" aria-labelledby="privacyTitle">
+  <div class="sheet privacySheet">
+    <button type="button" class="privacyCloseBtn" id="privacyCloseBtn" aria-label="Fechar a privacidade" title="Fechar">✕</button>
+    <h2 id="privacyTitle">🔒 Privacidade</h2>
+    <p class="sub">Esquadrão Infinito · versão 1.26 · atualizado em 30/12/2026. Explicação simples, sem juridiquês.</p>
+
+    <h3>Quem cuida do jogo</h3>
+    <p>O responsável pelo Esquadrão Infinito cuida deste jogo e desta explicação. O jogo <b>não tem conta nem login</b> e não pede localização, câmera, microfone, contatos nem fotos.</p>
+
+    <h3>O que fica guardado neste aparelho</h3>
+    <ul>
+      <li>Seu <b>progresso</b>: moedas, mundos, melhorias, onda, recorde, códigos usados e a preferência de som.</li>
+      <li>Horários dos anúncios e a espera entre feedbacks, para as regras valerem ao reabrir.</li>
+      <li>O <b>aceite deste aviso</b>, guardado separado do progresso.</li>
+      <li>E-mail e pedidos da loja só existiriam se a loja um dia abrir — hoje ela está desligada. Se houver algum guardado de antes, o botão de apagar abaixo apaga também.</li>
+    </ul>
+    <p>Na <b>demonstração</b> do site, o progresso é separado, só do Mundo 1, e fica só no navegador.</p>
+
+    <h3>O que vai para a internet</h3>
+    <ul>
+      <li><b>Verificação de atualização</b> e <b>feedback</b> falam com o servidor no <b>Netlify</b>. Como em qualquer site, o Netlify recebe dados técnicos da conexão (endereço IP, tipo de aparelho/navegador, data/hora e página acessada) para o serviço funcionar e ficar seguro.</li>
+      <li>O <b>site e os downloads</b> ficam no <b>GitHub</b>, que também recebe esses dados técnicos ao abrir a página ou baixar o jogo.</li>
+      <li>GitHub, Netlify e Google podem guardar e processar dados <b>fora do Brasil</b> (transferência internacional).</li>
+    </ul>
+
+    <h3>Anúncios no aplicativo Android</h3>
+    <p>No app Android, os anúncios são do <b>Google AdMob</b>. Para mostrar anúncio, o Google pode coletar e compartilhar endereço IP, interações com anúncios, diagnósticos e identificadores do aparelho/conta. Os anúncios são pedidos como <b>não personalizados, com proteção para crianças e adolescentes</b>, e os dados servem para mostrar o anúncio, medir resultados e evitar fraude. No app, anúncio só é pedido depois que você toca em <b>“Entendi”</b> no aviso de privacidade. Na <b>demonstração e no navegador não há anúncios</b>, nem loja, nem verificação de atualização.</p>
+
+    <h3>Feedback é privado</h3>
+    <p>Quem envia feedback escolhe um <b>apelido opcional</b> (vazio vira “Jogador”). <b>Seu feedback é privado. Só o responsável pelo jogo poderá ler. Ele não será publicado no site</b> — não existe lista pública de feedbacks. Mesmo assim, não escreva telefone, e-mail, endereço, escola, documentos nem senha. Crianças e adolescentes devem pedir ajuda a um responsável e não enviar dados pessoais. Feedbacks ficam guardados de forma privada por <b>até 12 meses ou até 1.000 registros</b>; depois são apagados. Para apagar antes, use o pedido privado abaixo.</p>
+
+    <h3>Loja de moedas (Pix)</h3>
+    <p>A loja Pix está <b>desligada</b>: hoje o jogo não coleta e-mail nem pagamento. Se um dia ela abrir, esta explicação será <b>atualizada antes</b> de coletar e-mail ou pagamento, dizendo o que é coletado e quais empresas participam.</p>
+
+    <h3>Crianças e adolescentes</h3>
+    <p>Peça ajuda a um responsável para enviar feedback ou pedido de privacidade. Use apelido inventado e nunca envie dados pessoais.</p>
+
+    <h3>Seus direitos</h3>
+    <p>Você pode pedir <b>acesso</b> (saber o que está guardado), <b>correção</b> ou <b>exclusão</b> dos seus dados pelo formulário privado abaixo. Esse pedido <b>não é público</b> e fica guardado por <b>até 12 meses</b>. O contato é opcional, mas sem contato pode não dar para responder — mesmo assim o pedido é lido. <b>Não envie senhas nem documentos.</b> Para achar um feedback, basta dizer o apelido, a data aproximada e um pedaço da mensagem.</p>
+
+    <div class="privacyBox">
+      <h3>✉️ Pedir acesso, correção ou exclusão</h3>
+      <p>Pedido privado: só o responsável pelo jogo lê. Não aparece no site.</p>
+      <label class="fbLabel" for="privacyRequestType">Tipo do pedido</label>
+      <select id="privacyRequestType" aria-label="Tipo do pedido de privacidade">
+        <option value="acesso">Quero acesso aos meus dados</option>
+        <option value="correcao">Quero corrigir um dado</option>
+        <option value="exclusao" selected>Quero apagar um dado</option>
+        <option value="outro">Outro pedido</option>
+      </select>
+      <label class="fbLabel" for="privacyContact">Contato para resposta (opcional)</label>
+      <input id="privacyContact" type="text" maxlength="120" placeholder="E-mail ou telefone (opcional)"
+        autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"
+        aria-label="Contato opcional para resposta do pedido privado" />
+      <label class="fbLabel" for="privacyMessage">Mensagem</label>
+      <textarea id="privacyMessage" class="bigText" maxlength="1000" rows="4"
+        placeholder="Explique o pedido. Exemplo: apagar meu feedback com apelido X, enviado ontem. Não envie senhas nem documentos."
+        aria-label="Mensagem do pedido privado de privacidade"></textarea>
+      <p class="formCount" id="privacyMessageCount">0/1000</p>
+      <p class="formStatus" id="privacyRequestStatus" aria-live="polite"></p>
+      <button class="btn privacyFullBtn" id="privacySendBtn">Enviar pedido privado</button>
+    </div>
+
+    <h3>Apagar os dados deste aparelho</h3>
+    <p>Este botão apaga <b>neste aparelho</b>: progresso de todos os mundos, e-mail e pedidos da loja, horário do último feedback e o aceite de privacidade (o aviso aparece de novo). <b>Não tem volta.</b> Feedback já enviado e pedido privado já enviado não somem com este botão: para eles, use o formulário privado acima. No navegador, você também pode apagar os dados do site nas configurações dele.</p>
+    <button class="btn danger privacyFullBtn" id="privacyDeleteBtn">🗑️ Apagar meus dados neste aparelho</button>
+    <p class="formStatus" id="privacyDeleteStatus" aria-live="polite"></p>
+    <button class="btn ghost privacyFullBtn" id="privacyBackBtn">Voltar ao jogo</button>
+  </div>
+</div>
+
+<!-- Aviso curto de privacidade da primeira abertura da 1.26:
+     aparece antes de anúncio e de verificação de atualização.
+     Na demonstração é só um cartão dispensável, sem travar o jogo. -->
+<div class="modal" id="privacyNoticeModal" role="dialog" aria-modal="true" aria-labelledby="privacyNoticeTitle">
+  <div class="sheet">
+    <h2 id="privacyNoticeTitle">🔒 Privacidade rápida</h2>
+    <p class="sub" id="privacyNoticeText" style="font-size:15.5px">
+      Seu progresso fica guardado neste aparelho. No aplicativo Android, os anúncios do Google são não personalizados, com proteção para crianças e adolescentes, e a verificação de atualização usa dados técnicos da conexão. O feedback é opcional e privado: só o responsável pelo jogo lê, sem publicação no site. A loja Pix está desligada.
+    </p>
+    <div class="btnRow">
+      <button class="btn ghost" id="privacyNoticeViewBtn">Ver privacidade</button>
+      <button class="btn" id="privacyNoticeOkBtn">Entendi</button>
+    </div>
+    <button class="btn ghost privacyFullBtn" id="privacyNoticeLaterBtn">Depois</button>
+  </div>
+</div>
+
 <!-- Confirmação do reinício total (como primeira vez) -->
 <div class="modal" id="resetModal" role="dialog" aria-modal="true" aria-labelledby="resetTitle">
   <div class="sheet" style="text-align:center">
     <h2 id="resetTitle">🏭 Reiniciar tudo?</h2>
-    <p class="sub" style="font-size:16px">Isso apaga <b>todo</b> o progresso salvo e volta o jogo exatamente como na primeira vez que foi aberto: moedas e melhorias iniciais, onda 1 do Mundo 1, outros mundos bloqueados, rebirths e recorde zerados, códigos de moedas liberados de novo e o modo desenvolvedor desativado.<br><b>Não tem volta!</b></p>
+    <p class="sub" style="font-size:16px">Isso apaga <b>todo</b> o progresso salvo e volta o jogo exatamente como na primeira vez que foi aberto: moedas e melhorias iniciais, onda 1 do Mundo 1, outros mundos bloqueados, rebirths e recorde zerados, códigos de moedas liberados de novo, modo desenvolvedor desativado, e-mail e pedidos da loja apagados, horário do último feedback apagado e o aceite de privacidade apagado (o aviso aparece de novo). Feedback já enviado não some daqui: peça a exclusão em 🔒 Privacidade.<br><b>Não tem volta!</b></p>
     <div class="btnRow">
       <button class="btn ghost" id="resetCancelBtn">Cancelar</button>
       <button class="btn" id="resetConfirmBtn">Reiniciar tudo</button>
@@ -1245,20 +1416,33 @@ const LOJA_SERVIDOR_URL = "";
    ATUALIZAÇÃO DO JOGO VIA INTERNET (dentro do próprio jogo)
    URL do arquivo de versão (JSON) hospedado na internet.
    Formato esperado do arquivo:
-     { "versao": "1.25", "codigo": 26, "html": "index.html" }
+     { "versao": "1.27", "codigo": 28, "html": "index.html",
+       "assinatura": "<base64>" }
    O campo "html" pode ser relativo (ou nem vir, aí vale
    "index.html"): ele é resolvido contra o endereço do
    versao.json e só é aceito se o endereço final for https.
+   A "assinatura" é ECDSA P-256 (formato bruto r||s, em base64)
+   sobre os bytes UTF-8 exatos do HTML novo. A partir desta
+   versão (1.26), atualização sem assinatura válida é RECUSADA:
+   o jogo baixa o HTML, confere a assinatura com a chave pública
+   embutida abaixo (WebCrypto, SHA-256) e só então instala.
+   (A transição da 1.25 para a 1.26 é a última sem assinatura,
+   porque a 1.25 ainda não sabia conferir.)
    Se "codigo" for maior que o desta versão, aparece na tela do
    jogo "Nova versão disponível" [Instalar] [Depois]. Instalar
    baixa os recursos novos (o HTML) com tela de carregamento e o
    jogo recarrega já na versão nova, sem sair do app, sem baixar
    APK e sem reinstalar nada no celular. O progresso é guardado
    também na ponte nativa (AndroidSave), então sobrevive à troca.
+   A verificação de atualização só acontece depois do aceite do
+   aviso de privacidade.
    ============================================================ */
 const ATUALIZACAO_URL = "https://dancing-cannoli-bea17c.netlify.app/versao.json";
-const VERSAO_ATUAL = "1.25";
-const CODIGO_ATUAL = 26;
+const VERSAO_ATUAL = "1.26";
+const CODIGO_ATUAL = 27;
+/* Chave PÚBLICA de verificação da atualização (pode ficar no código;
+   a chave privada que assina nunca entra no jogo). */
+const UPDATE_PUBLIC_KEY_JWK = {"kty":"EC","x":"7IPq0J6eLYbvufq3ItZYYee8-GZdKO15ik5Njd678yE","y":"NiZg5_gx1SRnxAoff2bOfQJR4QTJokMIsLN6gY-GIRg","crv":"P-256"};
 /* ============================================================
    MODO DEMONSTRAÇÃO (site de download): só liga com ?demo=1 no
    endereço. É o mesmo jogo, mas só o Mundo 1 (Campo Verde) é
@@ -1276,8 +1460,15 @@ var DEMO_MSG = "Baixe o app para desbloquear outros mundos";
 if (DEMO) document.body.classList.add("demo");
 /* Feedback dos jogadores: vai para o MESMO servidor da atualização
    (dancing-cannoli-bea17c.netlify.app), na função "feedbacks".
-   O jogo envia { nome, avaliacao, mensagem, versao } em JSON. */
+   O jogo envia { nome, avaliacao, mensagem, versao } em JSON, onde
+   "nome" é o APELIDO opcional (vazio vira "Jogador"). O feedback
+   é PRIVADO: só o responsável pelo jogo lê, sem publicação no site
+   e sem lista pública de feedbacks.
+   Pedido privado de privacidade (acesso/correção/exclusão): função
+   "privacidade" do mesmo servidor, { tipo, contato, mensagem,
+   versao }. Esse pedido NÃO é público. */
 const FEEDBACK_URL = "https://dancing-cannoli-bea17c.netlify.app/.netlify/functions/feedbacks";
+const PRIVACIDADE_URL = "https://dancing-cannoli-bea17c.netlify.app/.netlify/functions/privacidade";
 /* ============================================================
    VERSÃO DE TESTE (selinho "TESTE" para diferenciar da de verdade)
    O visual segue o mundo igual ao normal — nada de fundo vermelho.
@@ -3846,6 +4037,11 @@ function refreshReviveAdBtn() {
    andamento, se está na espera global de 5 min ou se não há ponte. */
 function requestRewardedAd(purpose, kind) {
   if (DEMO) { showDemoNotice(); return false; }
+  /* Sem aceite de privacidade, nenhum anúncio é pedido. */
+  if (typeof privacyAccepted !== "undefined" && !privacyAccepted) {
+    if (typeof mostrarAvisoPrivacidade === "function") mostrarAvisoPrivacidade();
+    return false;
+  }
   if (adPending || interstitialPending) { refreshAdBtn(); refreshReviveAdBtn(); refreshUpButtons(); return false; }
   if (adCooldownLeftMs() > 0) {
     showBanner("📺 Próximo anúncio em " + fmtClock(adCooldownLeftMs() / 1000) +
@@ -3979,6 +4175,7 @@ window.onAdUnavailable = function (mensagem) {
    jogo rodando de verdade, em tempo real (2x/DEV não aceleram). */
 function tickAdClock(realDt) {
   if (DEMO) return; /* sem anúncio automático na demonstração */
+  if (typeof privacyAccepted !== "undefined" && !privacyAccepted) return; /* relógio só anda após o aceite */
   if (interstitialRetryIn > 0)
     interstitialRetryIn = Math.max(0, interstitialRetryIn - realDt);
   S.adPlaySeconds += realDt;
@@ -3991,6 +4188,7 @@ function tickAdClock(realDt) {
    natural: fim da onda ou fim de jogo. Retorna true se pediu. */
 function maybeShowInterstitial() {
   if (DEMO) return false;
+  if (typeof privacyAccepted !== "undefined" && !privacyAccepted) return false; /* sem aceite, sem anúncio */
   if (interstitialPending || adPending || S.paused || modalOpen || worldLoading) return false;
   if (S.adPlaySeconds < S.nextInterstitialAt || interstitialRetryIn > 0) return false;
   if (!hasInterstitialBridge()) return false; /* sem bloco/APK antigo: não finge anúncio */
@@ -4066,13 +4264,9 @@ document.getElementById("wipeBtn").addEventListener("click", function () {
     return;
   }
   clearTimeout(wipeTimer); wipeArmed = false; btn.textContent = "Apagar progresso salvo";
-  S.coins = 40; S.soldiers = 3; S.force = 1; S.speed = 1; S.distancia = 1; S.vidaBase = 1; S.snipers = 0; S.bestWave = 0;
-  S.world = 1; S.unlockedWorld = 1; S.rebirths = 0; S.clearedFinal = false; S.usedCodes = [];
-  S.worldStates = {}; /* apaga o progresso de todos os mundos */
-  S.boostTime = 0; S.devSpeed = 1; S.devEnemiesPerWave = null; S.lastAdRewardAt = 0; S.adPlaySeconds = 0; S.nextInterstitialAt = INTERSTITIAL_EVERY_SECONDS; lastAdClockSaved = 0;
-  adPending = false; adPurpose = null; adUpgradeKind = null; interstitialPending = false; interstitialRetryIn = 0;
-  reviveUsedThisRun = false; refreshAdBtn(); refreshReviveAdBtn(); refreshUpButtons();
-  save(); newRun();
+  /* Apaga progresso de todos os mundos + e-mail/pedidos da loja +
+     horário do último feedback (o aceite de privacidade fica). */
+  apagarDadosLocais({ manterDev: true, apagarPrivacidade: false, reiniciarSom: false });
   /* Com anúncio na tela o Android esconde o jogo: não pausar sozinho,
      senão volta do anúncio direto na tela de pausa. */
   if (document.hidden && !S.over && !S.paused && !adPending && !interstitialPending) setPaused(true);
@@ -4112,6 +4306,8 @@ var unlockModal = document.getElementById("unlockModal");
 var resetModal = document.getElementById("resetModal");
 var shopModal = document.getElementById("shopModal");
 var feedbackModal = document.getElementById("feedbackModal");
+var privacyModal = document.getElementById("privacyModal");
+var privacyNoticeModal = document.getElementById("privacyNoticeModal");
 var feedbackCooldownTimer = null, feedbackCloseTimer = null;
 function closeModals() {
   if (typeof pararConsultaLoja === "function") pararConsultaLoja();
@@ -4125,9 +4321,18 @@ function closeModals() {
   resetModal.classList.remove("show");
   shopModal.classList.remove("show");
   feedbackModal.classList.remove("show");
+  privacyModal.classList.remove("show");
   codeInput.value = ""; /* campo de código sempre limpo ao fechar */
   modalOpen = false;
   if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+  /* Sem aceite de privacidade, o aviso curto volta ao fechar outra
+     janela: fora da demonstração ele trava anúncio/atualização até o
+     "Entendi"; na demo é só o cartão dispensável (se a pessoa tocou
+     "Depois", não volta). */
+  if (typeof privacyAccepted !== "undefined" && !privacyAccepted &&
+      typeof mostrarAvisoPrivacidade === "function" &&
+      (!DEMO || !privacyNoticeDismissed))
+    mostrarAvisoPrivacidade();
 }
 
 /* ---------- Seletor de mundos ---------- */
@@ -4222,17 +4427,39 @@ document.getElementById("rebirthConfirmBtn").addEventListener("click", function 
 
 /* ---------- Feedback ---------- */
 /* Envia para o mesmo servidor da atualização (FEEDBACK_URL, no topo
-   do script). O nome é OBRIGATÓRIO (para saber quem mandou): sem
-   nome não envia. Avaliação de 1 a 5 estrelas é opcional (tocar
-   de novo na mesma estrela limpa).
-   Depois de um envio com sucesso, espera de 60 segundos entre
-   envios (guardada neste aparelho); erro não inicia a espera. */
+   do script). O feedback é PRIVADO (só o responsável pelo jogo lê,
+   sem publicação no site), o apelido é OPCIONAL (vazio vira
+   "Jogador", sem bloquear) e padrões óbvios de e-mail/telefone/CPF
+   no apelido ou na mensagem bloqueiam o envio.
+   Avaliação de 1 a 5 estrelas é opcional (tocar de novo na mesma
+   estrela limpa). Depois de um envio com sucesso, espera de 60
+   segundos entre envios (guardada neste aparelho); erro não inicia
+   a espera. */
 var feedbackName = document.getElementById("feedbackName");
 var feedbackMsg = document.getElementById("feedbackMsg");
 var feedbackCount = document.getElementById("feedbackCount");
 var feedbackStatus = document.getElementById("feedbackStatus");
 var feedbackSendBtn = document.getElementById("feedbackSendBtn");
 var feedbackRating = 0, feedbackSending = false, feedbackOpenSeq = 0;
+/* Dado pessoal óbvio que não deve ir nem para o feedback privado:
+   e-mail, CPF formatado ou sequência longa de dígitos (telefone/CPF),
+   telefone com DDD ou celular 9xxxx-xxxx. Números do jogo (moedas,
+   onda, dano) não chegam perto desses formatos. */
+function pareceDadoPessoal(texto) {
+  var t = String(texto || "");
+  if (/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/.test(t)) return true; /* e-mail */
+  if (/\b\d{3}\.\d{3}\.\d{3}-\d{2}\b/.test(t)) return true; /* CPF formatado */
+  if (/\b\d{10,11}\b/.test(t)) return true; /* telefone/CPF só dígitos */
+  if (/(?:\+55[\s.-]?)?(?:\(\d{2}\)\s?|\b\d{2}[\s.-])9?\d{4}[\s.-]\d{4}\b/.test(t)) return true; /* telefone com DDD */
+  if (/\b9\d{4}[\s.-]\d{4}\b/.test(t)) return true; /* celular sem DDD */
+  return false;
+}
+function tremerCampo(campo) {
+  campo.classList.remove("shakeX");
+  void campo.offsetWidth;
+  campo.classList.add("shakeX");
+  try { campo.focus(); } catch (e) {}
+}
 function renderFeedbackStars() {
   Array.prototype.forEach.call(feedbackModal.querySelectorAll(".starBtn"), function (btn) {
     var n = parseInt(btn.getAttribute("data-star"), 10);
@@ -4286,22 +4513,17 @@ function abrirFeedback() {
 function enviarFeedback() {
   if (feedbackSending) return;
   if (feedbackCooldownRestante() > 0) { refreshFeedbackSendBtn(); return; }
-  if (!feedbackName.value.trim()) {
-    setFeedbackStatus("Coloque seu nome para eu saber quem mandou 💬", "error");
-    feedbackName.classList.remove("shakeX");
-    void feedbackName.offsetWidth;
-    feedbackName.classList.add("shakeX");
-    try { feedbackName.focus(); } catch (e) {}
-    return; /* mantém a mensagem digitada */
-  }
+  var apelido = feedbackName.value.trim().slice(0, 40) || "Jogador"; /* apelido opcional */
   var mensagem = feedbackMsg.value.trim();
   if (!mensagem) {
     setFeedbackStatus("✍️ Escreva uma mensagem antes de enviar.", "error");
-    feedbackMsg.classList.remove("shakeX");
-    void feedbackMsg.offsetWidth;
-    feedbackMsg.classList.add("shakeX");
-    try { feedbackMsg.focus(); } catch (e) {}
+    tremerCampo(feedbackMsg);
     return;
+  }
+  if (pareceDadoPessoal(feedbackName.value) || pareceDadoPessoal(mensagem)) {
+    setFeedbackStatus("⚠️ Parece que você escreveu e-mail, telefone ou CPF. Apague isso antes de enviar: não envie dados pessoais no feedback.", "error");
+    tremerCampo(pareceDadoPessoal(feedbackName.value) ? feedbackName : feedbackMsg);
+    return; /* mantém o texto para a pessoa apagar o dado pessoal */
   }
   feedbackSending = true;
   setFeedbackStatus("", "");
@@ -4313,7 +4535,7 @@ function enviarFeedback() {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
-      nome: feedbackName.value.trim().slice(0, 40),
+      nome: apelido,
       avaliacao: feedbackRating || null,
       mensagem: mensagem.slice(0, 500),
       versao: VERSAO_ATUAL
@@ -4340,7 +4562,7 @@ function enviarFeedback() {
   }).catch(function () {
     if (timer) clearTimeout(timer);
     feedbackSending = false;
-    /* Mantém nome, avaliação e mensagem digitados para tentar de novo. */
+    /* Mantém apelido, avaliação e mensagem digitados para tentar de novo. */
     setFeedbackStatus("Não consegui enviar. Confira sua internet e tente de novo.", "error");
     refreshFeedbackSendBtn();
   });
@@ -4361,6 +4583,240 @@ Array.prototype.forEach.call(feedbackModal.querySelectorAll(".starBtn"), functio
     feedbackRating = (feedbackRating === n) ? 0 : n; /* tocar de novo limpa */
     renderFeedbackStars();
   });
+});
+
+/* ---------- Privacidade (aviso, pedido privado, apagar dados) ---------- */
+/* Aceite do aviso de privacidade da 1.26: guardado SEPARADO do
+   progresso, neste aparelho (chave própria; demonstração separada).
+   Antes do aceite: nenhum anúncio é pedido e a atualização não é
+   verificada. No app Android, aceitar chama
+   AndroidAds.setPrivacyAccepted(true) se a ponte existir (é ela que
+   libera o carregamento de anúncios no APK); na abertura com aceite
+   já guardado, a ponte é chamada de novo. Apagar os dados chama
+   setPrivacyAccepted(false) e o aviso volta. Na demonstração o
+   aviso é só um cartão dispensável e não trava o jogo. */
+var PRIVACY_ACCEPT_KEY = DEMO ? "eiPrivacidadeAceitaDemo126" : "eiPrivacidadeAceita126";
+var privacyAccepted = false;
+try { privacyAccepted = localStorage.getItem(PRIVACY_ACCEPT_KEY) === "aceito"; } catch (e) {}
+var privacyNoticeDismissed = false; /* só demonstração: "Depois" esconde sem aceitar */
+function chamarPontePrivacidade(aceito) {
+  try {
+    if (window.AndroidAds && typeof window.AndroidAds.setPrivacyAccepted === "function")
+      window.AndroidAds.setPrivacyAccepted(!!aceito);
+  } catch (e) { /* sem ponte, segue o jogo */ }
+}
+function mostrarAvisoPrivacidade() {
+  if (privacyAccepted) return;
+  if (DEMO) {
+    privacyNoticeModal.classList.add("demoNotice");
+    document.getElementById("privacyNoticeText").textContent =
+      "Demonstração só do Mundo 1: o progresso fica guardado neste navegador, sem anúncios, sem loja e sem verificação de atualização. O feedback é opcional e privado, sem publicação no site. Toque em Entendi ou Depois para continuar jogando.";
+    modalOpen = false; /* demo não trava: o jogo continua atrás do cartão */
+  } else {
+    privacyNoticeModal.classList.remove("demoNotice");
+    modalOpen = true; /* jogo pausado até tocar Entendi ou Ver privacidade */
+  }
+  privacyNoticeModal.classList.add("show");
+}
+function esconderAvisoPrivacidade() {
+  privacyNoticeModal.classList.remove("show");
+}
+function aceitarPrivacidade() {
+  privacyAccepted = true;
+  privacyNoticeDismissed = false;
+  try { localStorage.setItem(PRIVACY_ACCEPT_KEY, "aceito"); } catch (e) {}
+  chamarPontePrivacidade(true);
+  esconderAvisoPrivacidade();
+  if (!privacyModal.classList.contains("show")) modalOpen = false;
+  refreshAdBtn(); refreshReviveAdBtn(); refreshUpButtons();
+  /* Só agora verifica atualização (1x por abertura). */
+  if (!DEMO && typeof checkForUpdate === "function")
+    setTimeout(checkForUpdate, 800);
+}
+function abrirPrivacidade() {
+  audio(); hideHint();
+  esconderAvisoPrivacidade();
+  resetPrivacyDeleteArm();
+  modalOpen = true; /* jogo pausado enquanto a privacidade está aberta */
+  privacyModal.classList.add("show");
+  var sheet = privacyModal.querySelector(".sheet");
+  if (sheet) sheet.scrollTop = 0;
+}
+document.getElementById("privacyBtn").addEventListener("click", abrirPrivacidade);
+document.getElementById("privacyCloseBtn").addEventListener("click", closeModals);
+document.getElementById("privacyBackBtn").addEventListener("click", closeModals);
+privacyModal.addEventListener("pointerdown", function (ev) { if (ev.target === privacyModal) closeModals(); });
+privacyModal.addEventListener("keydown", function (ev) {
+  if (ev.key === "Escape") { ev.preventDefault(); ev.stopPropagation(); closeModals(); }
+});
+document.getElementById("privacyNoticeOkBtn").addEventListener("click", function () {
+  audio(); hideHint();
+  aceitarPrivacidade();
+});
+document.getElementById("privacyNoticeViewBtn").addEventListener("click", abrirPrivacidade);
+document.getElementById("privacyNoticeLaterBtn").addEventListener("click", function () {
+  /* Só na demonstração: dispensa o cartão sem aceitar e sem travar. */
+  privacyNoticeDismissed = true;
+  esconderAvisoPrivacidade();
+  modalOpen = false;
+});
+/* Abertura do jogo: com aceite guardado, avisa a ponte e verifica
+   atualização; sem aceite, mostra o aviso curto antes de qualquer
+   anúncio ou verificação. */
+function initPrivacidade() {
+  if (privacyAccepted) {
+    chamarPontePrivacidade(true);
+    if (!DEMO && typeof checkForUpdate === "function")
+      setTimeout(checkForUpdate, 1500);
+  } else if (!privacyNoticeDismissed) {
+    mostrarAvisoPrivacidade();
+  }
+}
+
+/* Pedido privado de acesso/correção/exclusão: POST para
+   PRIVACIDADE_URL com { tipo, contato, mensagem, versao }.
+   Não é público e não coleta nada além do que a pessoa escreveu. */
+var privacyRequestType = document.getElementById("privacyRequestType");
+var privacyContact = document.getElementById("privacyContact");
+var privacyMessage = document.getElementById("privacyMessage");
+var privacyMessageCount = document.getElementById("privacyMessageCount");
+var privacyRequestStatus = document.getElementById("privacyRequestStatus");
+var privacySendBtn = document.getElementById("privacySendBtn");
+var privacySending = false;
+function setPrivacyRequestStatus(texto, tipo) {
+  privacyRequestStatus.textContent = texto || "";
+  privacyRequestStatus.className = texto ? "formStatus show " + tipo : "formStatus";
+}
+function updatePrivacyMessageCount() {
+  privacyMessageCount.textContent = privacyMessage.value.length + "/1000";
+}
+privacyMessage.addEventListener("input", function () {
+  privacyMessage.classList.remove("shakeX");
+  updatePrivacyMessageCount();
+});
+updatePrivacyMessageCount();
+privacySendBtn.addEventListener("click", function () {
+  if (privacySending) return;
+  var mensagem = privacyMessage.value.trim();
+  if (!mensagem) {
+    setPrivacyRequestStatus("✍️ Escreva a mensagem do pedido antes de enviar.", "error");
+    tremerCampo(privacyMessage);
+    return;
+  }
+  privacySending = true;
+  privacySendBtn.disabled = true;
+  privacySendBtn.textContent = "Enviando…";
+  setPrivacyRequestStatus("", "");
+  var ctrl = (typeof AbortController !== "undefined") ? new AbortController() : null;
+  var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 10000) : null;
+  fetch(PRIVACIDADE_URL, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      tipo: privacyRequestType.value,
+      contato: privacyContact.value.trim().slice(0, 120),
+      mensagem: mensagem.slice(0, 1000),
+      versao: VERSAO_ATUAL
+    }),
+    signal: ctrl ? ctrl.signal : undefined
+  }).then(function (resp) {
+    if (timer) clearTimeout(timer);
+    if (!resp.ok) throw new Error("privacidade");
+    privacySending = false;
+    privacySendBtn.disabled = false;
+    privacySendBtn.textContent = "Enviar pedido privado";
+    privacyMessage.value = "";
+    privacyContact.value = "";
+    updatePrivacyMessageCount();
+    setPrivacyRequestStatus("✅ Pedido enviado de forma privada. Ele não aparece no site. Obrigado!", "success");
+  }).catch(function () {
+    if (timer) clearTimeout(timer);
+    privacySending = false;
+    privacySendBtn.disabled = false;
+    privacySendBtn.textContent = "Enviar pedido privado";
+    setPrivacyRequestStatus("Não consegui enviar o pedido. Confira sua internet e tente de novo — sua mensagem continua escrita aqui.", "error");
+  });
+});
+
+/* Apagar dados guardados NESTE aparelho e voltar ao estado inicial,
+   salvando o estado inicial na hora (localStorage + ponte
+   AndroidSave). Usado por: apagar progresso (pausa/DEV, mantém DEV
+   e aceite), apagar meus dados (privacidade) e reiniciar como
+   primeira vez (apaga também o aceite). Sempre apaga e-mail e
+   pedidos da loja e o horário do último feedback. Feedback já
+   enviado e pedido privado já enviado NÃO são apagados daqui. */
+function apagarDadosLocais(opcoes) {
+  opcoes = opcoes || {};
+  S.coins = 40; S.soldiers = 3; S.force = 1; S.speed = 1; S.distancia = 1;
+  S.vidaBase = 1; S.snipers = 0; S.bestWave = 0; S.wave = 1;
+  S.world = 1; S.unlockedWorld = 1; S.rebirths = 0; S.clearedFinal = false;
+  S.usedCodes = []; S.worldStates = {}; /* progresso de todos os mundos */
+  S.shopEmail = ""; S.creditedOrders = []; S.shopPending = null; /* loja */
+  if (opcoes.reiniciarSom) S.sound = true;
+  if (!opcoes.manterDev) { S.dev = false; S.infCoins = false; S.invincible = false; }
+  S.boostTime = 0; S.devSpeed = 1; S.devEnemiesPerWave = null;
+  S.lastAdRewardAt = 0; S.adPlaySeconds = 0;
+  S.nextInterstitialAt = INTERSTITIAL_EVERY_SECONDS; lastAdClockSaved = 0;
+  adPending = false; adPurpose = null; adUpgradeKind = null;
+  interstitialPending = false; interstitialRetryIn = 0;
+  clearTimeout(adTimeoutTimer); adTimeoutTimer = null;
+  clearTimeout(interstitialTimeoutTimer); interstitialTimeoutTimer = null;
+  reviveUsedThisRun = false; pendingUnlockWorld = 0;
+  S.hp = baseMaxHp(); S.kills = 0; S.earned = 0;
+  S.paused = false; S.over = false; S.shake = 0;
+  try { localStorage.removeItem(DEMO ? "eiFeedbackUltimoEnvioDemo" : "eiFeedbackUltimoEnvio"); } catch (e) {}
+  /* Campos digitados e ainda não enviados também somem do aparelho. */
+  feedbackName.value = ""; feedbackMsg.value = "";
+  feedbackRating = 0;
+  renderFeedbackStars(); updateFeedbackCount();
+  privacyContact.value = ""; privacyMessage.value = "";
+  updatePrivacyMessageCount();
+  var shopEmailInput = document.getElementById("shopEmailInput");
+  if (shopEmailInput) shopEmailInput.value = "";
+  if (opcoes.apagarPrivacidade) {
+    privacyAccepted = false;
+    privacyNoticeDismissed = false;
+    try { localStorage.removeItem(PRIVACY_ACCEPT_KEY); } catch (e) {}
+    chamarPontePrivacidade(false); /* anúncios param até aceitar de novo */
+    if (typeof resetUpdateGate === "function") resetUpdateGate();
+  }
+  try { localStorage.removeItem(SAVE_KEY); } catch (e) {}
+  save(); /* estado inicial gravado imediatamente, também via AndroidSave */
+  refreshCodeBtn(); refreshAdBtn(); refreshReviveAdBtn(); refreshUpButtons();
+  if (typeof refreshSpeedUI === "function") refreshSpeedUI();
+  newRun();
+  save(); /* confirma o estado inicial depois de remontar a partida */
+  updateMenu(true);
+}
+/* "Apagar meus dados neste aparelho": confirmação em dois toques. */
+var privacyDeleteBtn = document.getElementById("privacyDeleteBtn");
+var privacyDeleteStatus = document.getElementById("privacyDeleteStatus");
+var privacyDeleteArmed = false, privacyDeleteTimer = null;
+function setPrivacyDeleteStatus(texto, tipo) {
+  privacyDeleteStatus.textContent = texto || "";
+  privacyDeleteStatus.className = texto ? "formStatus show " + tipo : "formStatus";
+}
+function resetPrivacyDeleteArm() {
+  privacyDeleteArmed = false;
+  if (privacyDeleteTimer) { clearTimeout(privacyDeleteTimer); privacyDeleteTimer = null; }
+  privacyDeleteBtn.classList.remove("armed");
+  privacyDeleteBtn.textContent = "🗑️ Apagar meus dados neste aparelho";
+}
+privacyDeleteBtn.addEventListener("click", function () {
+  if (!privacyDeleteArmed) {
+    privacyDeleteArmed = true;
+    privacyDeleteBtn.classList.add("armed");
+    privacyDeleteBtn.textContent = "Tem certeza? Toque de novo para apagar tudo";
+    setPrivacyDeleteStatus("Isso apaga progresso, e-mail/pedidos da loja, horário do feedback e o aceite de privacidade deste aparelho. Não tem volta.", "");
+    privacyDeleteTimer = setTimeout(function () {
+      resetPrivacyDeleteArm();
+      setPrivacyDeleteStatus("", "");
+    }, 5000);
+    return;
+  }
+  resetPrivacyDeleteArm();
+  apagarDadosLocais({ manterDev: false, apagarPrivacidade: true, reiniciarSom: true });
+  setPrivacyDeleteStatus("✅ Dados deste aparelho apagados e jogo de volta ao começo. Feedback já enviado continua guardado de forma privada: para apagar ele, envie o pedido privado acima. Ao voltar ao jogo, o aviso de privacidade aparece de novo.", "success");
 });
 
 /* ---------- Loja de moedas (Pix com confirmação automática) ---------- */
@@ -5168,13 +5624,9 @@ document.getElementById("devResetUp").addEventListener("click", function () {
   devApplied();
 });
 document.getElementById("devWipe").addEventListener("click", function () {
-  S.coins = 40; S.soldiers = 3; S.force = 1; S.speed = 1; S.distancia = 1; S.vidaBase = 1; S.snipers = 0; S.bestWave = 0;
-  S.world = 1; S.unlockedWorld = 1; S.rebirths = 0; S.clearedFinal = false; S.usedCodes = [];
-  S.worldStates = {}; /* apaga o progresso de todos os mundos */
-  S.boostTime = 0; S.devSpeed = 1; S.devEnemiesPerWave = null; S.lastAdRewardAt = 0; S.adPlaySeconds = 0; S.nextInterstitialAt = INTERSTITIAL_EVERY_SECONDS; lastAdClockSaved = 0;
-  adPending = false; adPurpose = null; adUpgradeKind = null; interstitialPending = false; interstitialRetryIn = 0;
-  reviveUsedThisRun = false; refreshAdBtn(); refreshReviveAdBtn(); refreshUpButtons();
-  save(); newRun(); devApplied();
+  /* Igual ao apagar da pausa: progresso + loja + horário do feedback. */
+  apagarDadosLocais({ manterDev: true, apagarPrivacidade: false, reiniciarSom: false });
+  devApplied();
 });
 /* Desativar o modo desenvolvedor: fecha o painel, o botão volta a ser
    "Código" e a ativação guardada é apagada (reabrir continua desativado).
@@ -5196,7 +5648,9 @@ document.getElementById("devOffBtn").addEventListener("click", turnOffDev);
 document.getElementById("devOffBtnTop").addEventListener("click", turnOffDev);
 /* Reiniciar tudo (como primeira vez): reset total de fábrica. Apaga o estado
    salvo inteiro e volta exatamente ao estado inicial, incluindo o modo
-   desenvolvedor desativado — o botão volta a pedir o código. */
+   desenvolvedor desativado, e-mail/pedidos da loja, horário do feedback
+   e o aceite de privacidade — o aviso de privacidade aparece de novo e
+   o estado inicial é salvo imediatamente. */
 document.getElementById("devFactoryBtn").addEventListener("click", function () {
   devModal.classList.remove("show");
   modalOpen = true;
@@ -5209,39 +5663,37 @@ function cancelFactoryReset() {
 document.getElementById("resetCancelBtn").addEventListener("click", cancelFactoryReset);
 resetModal.addEventListener("pointerdown", function (ev) { if (ev.target === resetModal) cancelFactoryReset(); });
 document.getElementById("resetConfirmBtn").addEventListener("click", function () {
-  try { localStorage.removeItem(SAVE_KEY); } catch (e) { /* sem salvamento, segue o jogo */ }
-  S.coins = 40; S.soldiers = 3; S.force = 1; S.speed = 1; S.distancia = 1; S.vidaBase = 1; S.snipers = 0; S.bestWave = 0; S.sound = true;
-  S.dev = false; S.infCoins = false; S.invincible = false;
-  S.world = 1; S.unlockedWorld = 1; S.rebirths = 0; S.clearedFinal = false; S.usedCodes = [];
-  S.worldStates = {}; /* apaga o progresso de todos os mundos */
-  S.shopEmail = ""; /* creditedOrders/shopPending ficam: pedido pago nunca credita 2x */
-  S.boostTime = 0; S.devSpeed = 1; S.devEnemiesPerWave = null; S.lastAdRewardAt = 0; S.adPlaySeconds = 0; S.nextInterstitialAt = INTERSTITIAL_EVERY_SECONDS; lastAdClockSaved = 0;
-  adPending = false; adPurpose = null; adUpgradeKind = null; interstitialPending = false; interstitialRetryIn = 0;
-  reviveUsedThisRun = false; refreshAdBtn(); refreshReviveAdBtn(); refreshUpButtons();
-  S.hp = baseMaxHp(); S.kills = 0; S.earned = 0; S.paused = false; S.over = false; S.shake = 0;
-  pendingUnlockWorld = 0;
-  refreshCodeBtn();
-  closeModals();
+  apagarDadosLocais({ manterDev: false, apagarPrivacidade: true, reiniciarSom: true });
+  closeModals(); /* sem aceite: o aviso de privacidade volta, como na 1ª vez */
   hintHidden = false;
   el.hint.style.opacity = "1";
   setTimeout(hideHint, 9000);
-  newRun();
   showBanner("🏭 Jogo reiniciado!\nComo na primeira vez 🎯");
 });
 
 /* ================= Atualização via internet =================
    Dentro do próprio jogo, sem APK nem instalador do Android.
-   Ao abrir (no máximo 1x por abertura, sem travar o jogo), confere
-   ATUALIZACAO_URL: arquivo JSON {versao, codigo, html}. URL vazia,
-   sem internet ou erro = silêncio total, versão guardada continua.
+   Só DEPOIS do aceite de privacidade (no máximo 1x por abertura,
+   sem travar o jogo), confere ATUALIZACAO_URL: arquivo JSON
+   {versao, codigo, html, assinatura}. URL vazia, sem internet ou
+   erro = silêncio total, versão guardada continua. A partir da
+   1.26, atualização SEM assinatura válida é recusada: o jogo só
+   oferece versão nova se o versao.json trouxer "assinatura" e, ao
+   instalar, baixa o HTML e confere a assinatura ECDSA P-256
+   (r||s em base64, SHA-256, chave UPDATE_PUBLIC_KEY_JWK) sobre os
+   bytes exatos baixados antes de instalar qualquer coisa.
    Versão nova = aviso na tela [Instalar] [Depois]. Instalar mostra
-   a tela de carregamento baixando os recursos novos (no APK quem
-   baixa e guarda é a ponte nativa AndroidUpdate, com progresso;
-   fora do APK, o próprio navegador baixa o HTML) e ao terminar o
-   jogo recarrega já na versão nova, com o progresso preservado
-   (ponte AndroidSave + localStorage). Erro no download = continua
-   na versão atual, sem apagar nada. */
-var updateChecked = false, updateLink = "", updateInstalling = false, updateAvailable = false;
+   a tela de carregamento baixando os recursos novos (no APK, depois
+   de conferir a assinatura, quem guarda e recarrega é a ponte
+   nativa AndroidUpdate; fora do APK, o navegador troca a página
+   pelo HTML conferido) e ao terminar o jogo recarrega já na versão
+   nova, com o progresso preservado (ponte AndroidSave +
+   localStorage). Erro ou assinatura inválida = continua na versão
+   atual, sem apagar nada. */
+var updateChecked = false, updateLink = "", updateSignature = "";
+var updateInstalling = false, updateAvailable = false;
+var updateMetadataReady = false; /* versao.json lido, novo e assinado */
+var updateNativeVersion = ""; /* versão avisada pela ponte, aguardando o versao.json */
 function versaoMaior(a, b) {
   var pa = String(a).split("."), pb = String(b).split(".");
   for (var i = 0; i < Math.max(pa.length, pb.length); i++) {
@@ -5257,6 +5709,7 @@ function hasUpdateBridge() {
 }
 function showUpdateBar(versao) {
   if (DEMO) return; /* demonstração não verifica nem oferece atualização */
+  if (!privacyAccepted || !updateMetadataReady || !updateSignature) return; /* sem aceite/assinatura, não oferece */
   updateAvailable = true;
   document.getElementById("updateTxt").textContent =
     "🆕 Nova versão disponível" + (versao ? " (" + versao + ")" : "");
@@ -5267,15 +5720,28 @@ function setUpdateProgress(pct) {
   document.getElementById("updateFill").style.width = pct + "%";
   document.getElementById("updatePct").textContent = pct + "%";
 }
+/* Apagar dados/aceite: some qualquer oferta de atualização e a
+   próxima verificação só acontece depois de aceitar de novo. */
+function resetUpdateGate() {
+  updateChecked = false; updateLink = ""; updateSignature = "";
+  updateInstalling = false; updateAvailable = false;
+  updateMetadataReady = false; updateNativeVersion = "";
+  document.getElementById("updateBar").classList.remove("show");
+  document.getElementById("updateNowBtn").classList.remove("show");
+  document.getElementById("updateLoading").classList.remove("show");
+}
 function checkForUpdate() {
   if (DEMO) return;
+  if (!privacyAccepted) return; /* só depois do aceite; aceitar chama de novo */
   if (updateChecked) return;
   updateChecked = true;
   if (!ATUALIZACAO_URL) return; /* ainda não ligado: não consulta nada */
+  /* Avisa a ponte nativa (ela prepara guardar/recarregar), mas quem
+     decide oferecer é a leitura do versao.json aqui: sem campo
+     "assinatura", a atualização é recusada mesmo se a ponte avisar. */
   if (hasUpdateBridge()) {
     try { window.AndroidUpdate.check(ATUALIZACAO_URL, CODIGO_ATUAL); }
     catch (e) { /* silêncio */ }
-    return;
   }
   if (typeof fetch !== "function") return;
   var ctrl = (typeof AbortController === "function") ? new AbortController() : null;
@@ -5284,6 +5750,7 @@ function checkForUpdate() {
     .then(function (r) { if (!r.ok) throw new Error("http"); return r.json(); })
     .then(function (d) {
       if (timer) clearTimeout(timer);
+      if (!privacyAccepted) return; /* aceite apagado durante a consulta */
       if (!d || typeof d !== "object") return;
       var versao = d.versao || d.version || "";
       var codigo = (typeof d.codigo === "number") ? d.codigo
@@ -5292,6 +5759,8 @@ function checkForUpdate() {
       var newer = (codigo !== null) ? codigo > CODIGO_ATUAL
         : (versao ? versaoMaior(versao, VERSAO_ATUAL) : false);
       if (!newer || typeof link !== "string") return;
+      /* A partir da 1.26: sem assinatura, não oferece nem instala. */
+      if (typeof d.assinatura !== "string" || !d.assinatura.trim()) return;
       /* "html" relativo ("index.html") resolve contra o endereço do
          versao.json; só aceita se o endereço final for https. */
       var resolvido = "";
@@ -5299,12 +5768,20 @@ function checkForUpdate() {
       catch (e) { return; }
       if (!/^https:\/\//.test(resolvido)) return;
       updateLink = resolvido;
-      showUpdateBar(versao);
+      updateSignature = d.assinatura.trim();
+      updateMetadataReady = true;
+      showUpdateBar(versao || updateNativeVersion);
     })
     .catch(function () { if (timer) clearTimeout(timer); /* silêncio */ });
 }
-/* Retornos da ponte nativa do APK */
-window.onUpdateAvailable = function (versao) { showUpdateBar(versao || ""); };
+/* Retornos da ponte nativa do APK. O aviso da ponte sozinho não
+   oferece nada: só aparece depois que o versao.json assinado foi
+   lido aqui (showUpdateBar confere aceite + assinatura). */
+window.onUpdateAvailable = function (versao) {
+  if (DEMO || !privacyAccepted) return;
+  updateNativeVersion = versao || "";
+  if (updateMetadataReady) showUpdateBar(updateNativeVersion);
+};
 window.onUpdateNone = function () { /* já está na versão nova: silêncio */ };
 window.onUpdateProgress = function (pct) { setUpdateProgress(pct); };
 window.onUpdateDone = function () {
@@ -5330,49 +5807,120 @@ window.onUpdateError = function () {
     document.getElementById("updateNowBtn").classList.add("show"); /* pode tentar de novo */
   showBanner("Não consegui baixar a atualização.\nContinua na versão atual, sem perder nada.", 3200);
 };
+/* Assinatura ausente/inválida: recusa de vez (sem botão de tentar de
+   novo com o mesmo arquivo) e continua na versão atual. */
+function recusarAtualizacao() {
+  updateInstalling = false;
+  updateAvailable = false;
+  updateMetadataReady = false;
+  updateLink = ""; updateSignature = "";
+  document.getElementById("updateLoading").classList.remove("show");
+  document.getElementById("updateBar").classList.remove("show");
+  document.getElementById("updateNowBtn").classList.remove("show");
+  showBanner("🛡️ Atualização recusada: assinatura inválida.\nContinua na versão atual, sem perder nada.", 3800);
+}
+/* Confere a assinatura ECDSA P-256 (base64, formato bruto r||s)
+   sobre os bytes exatos do HTML baixado, com a chave pública
+   embutida. Qualquer problema (sem WebCrypto, base64 ruim, tamanho
+   errado, assinatura que não bate) retorna false: não instala. */
+function verificarAssinaturaAtualizacao(bytes, assinaturaB64) {
+  if (!bytes || !assinaturaB64) return Promise.resolve(false);
+  if (!window.crypto || !window.crypto.subtle ||
+      typeof window.crypto.subtle.importKey !== "function" ||
+      typeof window.crypto.subtle.verify !== "function")
+    return Promise.resolve(false);
+  var sig;
+  try {
+    var bin = atob(String(assinaturaB64).replace(/\s+/g, ""));
+    sig = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) sig[i] = bin.charCodeAt(i);
+  } catch (e) { return Promise.resolve(false); }
+  if (sig.length !== 64) return Promise.resolve(false); /* r||s do P-256 */
+  return window.crypto.subtle.importKey(
+    "jwk", UPDATE_PUBLIC_KEY_JWK,
+    { name: "ECDSA", namedCurve: "P-256" }, false, ["verify"]
+  ).then(function (chave) {
+    return window.crypto.subtle.verify(
+      { name: "ECDSA", hash: "SHA-256" }, chave, sig, bytes);
+  }).then(function (ok) { return !!ok; })
+    .catch(function () { return false; });
+}
 function installUpdate() {
   if (DEMO || updateInstalling) return;
+  if (!privacyAccepted) { mostrarAvisoPrivacidade(); return; }
+  /* Sem assinatura nos metadados: recusa antes de baixar qualquer coisa. */
+  if (!updateMetadataReady || !updateLink || !updateSignature) {
+    recusarAtualizacao();
+    return;
+  }
+  if (typeof fetch !== "function") { window.onUpdateError(); return; }
   updateInstalling = true;
   save(); /* progresso guardado antes de trocar de versão */
   document.getElementById("updateBar").classList.remove("show");
   document.getElementById("updateNowBtn").classList.remove("show");
   setUpdateProgress(0);
   document.getElementById("updateLoading").classList.add("show");
-  if (hasUpdateBridge()) {
-    try { window.AndroidUpdate.install(); return; }
-    catch (e) { window.onUpdateError(); return; }
-  }
-  /* Fora do APK: baixa o HTML novo com progresso e troca a página. */
-  if (!updateLink || typeof fetch !== "function") { window.onUpdateError(); return; }
+  /* Baixa o HTML novo guardando os BYTES exatos (a assinatura é sobre
+     eles), com progresso, e só instala depois de conferir. */
   fetch(updateLink, { cache: "no-store" })
     .then(function (r) {
       if (!r.ok) throw new Error("http");
       var total = parseInt(r.headers.get("content-length") || "0", 10) || 0;
-      if (!r.body || !r.body.getReader) return r.text();
+      if (!r.body || !r.body.getReader)
+        return r.arrayBuffer().then(function (buf) { return new Uint8Array(buf); });
       var reader = r.body.getReader(), chunks = [], got = 0;
       function pump() {
         return reader.read().then(function (res) {
           if (res.done) {
-            var blob = new Blob(chunks, { type: "text/html" });
-            return blob.text();
+            var bytes = new Uint8Array(got), pos = 0;
+            chunks.forEach(function (c) { bytes.set(c, pos); pos += c.length; });
+            return bytes;
           }
           chunks.push(res.value); got += res.value.length;
-          if (total > 0) setUpdateProgress(got / total * 100);
+          if (total > 0) setUpdateProgress(Math.min(95, got / total * 100));
           return pump();
         });
       }
       return pump();
     })
-    .then(function (html) {
+    .then(function (bytes) {
+      return verificarAssinaturaAtualizacao(bytes, updateSignature)
+        .then(function (ok) {
+          if (!ok) {
+            var erro = new Error("assinatura");
+            erro.assinaturaInvalida = true;
+            throw erro;
+          }
+          return bytes;
+        });
+    })
+    .then(function (bytes) {
+      var html = new TextDecoder("utf-8").decode(bytes);
       if (!html || html.length < 10000 || html.indexOf("<") < 0)
         throw new Error("invalido");
       setUpdateProgress(100);
       save();
+      /* Assinatura conferida. No APK, se a ponte aceitar o HTML já
+         conferido, entrega ele; senão a ponte guarda/recarrega a
+         atualização do mesmo endereço assinado. Fora do APK, troca
+         a página pelo HTML conferido. */
+      if (window.AndroidUpdate &&
+          typeof window.AndroidUpdate.installHtml === "function") {
+        try { window.AndroidUpdate.installHtml(html); return; }
+        catch (e) { window.onUpdateError(); return; }
+      }
+      if (hasUpdateBridge()) {
+        try { window.AndroidUpdate.install(); return; }
+        catch (e) { window.onUpdateError(); return; }
+      }
       setTimeout(function () {
         document.open(); document.write(html); document.close();
       }, 450);
     })
-    .catch(function () { window.onUpdateError(); });
+    .catch(function (erro) {
+      if (erro && erro.assinaturaInvalida) recusarAtualizacao();
+      else window.onUpdateError();
+    });
 }
 document.getElementById("updateGoBtn").addEventListener("click", installUpdate);
 document.getElementById("updateLaterBtn").addEventListener("click", function () {
@@ -5391,7 +5939,7 @@ refreshCodeBtn();
 if (DEMO) el.hint.textContent = "🎯 Demonstração do Mundo 1 — atire dentro do alcance";
 startWave(S.wave); /* reabre na onda guardada do mundo atual (mundo novo/migrado: onda 1) */
 updateMenu(true);
-setTimeout(checkForUpdate, 1500); /* 1x por abertura, sem travar o jogo */
+initPrivacidade(); /* aviso de privacidade antes de anúncio/atualização; com aceite, verifica atualização */
 var lastT = performance.now();
 function frame(now) {
   requestAnimationFrame(frame);
