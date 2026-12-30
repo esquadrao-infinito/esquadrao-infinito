@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
 <meta name="color-scheme" content="dark" />
 <link rel="icon" href="data:," />
-<meta name="description" content="Esquadrão Infinito: jogo de tiro em português com soldados, 5 mundos, chefões, melhorias com moedas e Rebirth." />
-<title>Esquadrão Infinito</title>
+<meta name="description" content="Exército de Equipe: jogo de tiro em português com soldados, 5 mundos, chefões, melhorias com moedas e Rebirth." />
+<title>Exército de Equipe</title>
 <style>
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   /* Tema do menu de baixo conforme o mundo atual: os valores daqui
@@ -957,8 +957,8 @@
 <body>
 <div id="app">
   <div id="gameWrap">
-    <canvas id="game" aria-label="Esquadrão Infinito — área de jogo: os soldados ficam fixos e miram sozinhos nos inimigos"></canvas>
-    <div id="gameName">🪖 Esquadrão Infinito</div>
+    <canvas id="game" aria-label="Exército de Equipe — área de jogo: os soldados ficam fixos e miram sozinhos nos inimigos"></canvas>
+    <div id="gameName">🪖 Exército de Equipe</div>
     <div id="bossBar"><div class="lbl" id="bossLbl">⚠ TANQUE INIMIGO ⚠</div><div id="bossFillWrap"><div id="bossFill"></div></div><div id="bossShieldWrap"><div id="bossShield"></div></div></div>
     <div id="banner"></div>
     <div id="updateBar" role="status">
@@ -974,11 +974,11 @@
       <p>Não feche o jogo. Seu progresso fica guardado.</p>
     </div>
     <div id="speedBadge"><span id="speedBadgeTxt"></span><button id="speedOffBtn" aria-label="Desligar o 2x sem reembolso">✕ Desligar</button></div>
-    <div id="hint">🎯 Esquadrão Infinito — atire dentro do alcance</div>
+    <div id="hint">🎯 Exército de Equipe — atire dentro do alcance</div>
 
     <div class="overlay" id="pauseOverlay">
       <div class="pauseCard">
-        <div class="gameName">🪖 Esquadrão Infinito</div>
+        <div class="gameName">🪖 Exército de Equipe</div>
         <h1>⏸ Pausado</h1>
         <p id="pauseInfo"></p>
         <button class="btn" id="resumeBtn">Continuar</button>
@@ -1073,7 +1073,7 @@
     </div>
 
     <div class="overlay" id="overOverlay">
-      <div class="gameName">🪖 Esquadrão Infinito</div>
+      <div class="gameName">🪖 Exército de Equipe</div>
       <h1>💥 A base caiu!</h1>
       <p class="big" id="overWave"></p>
       <p id="overInfo"></p>
@@ -1317,10 +1317,10 @@
   <div class="sheet privacySheet">
     <button type="button" class="privacyCloseBtn" id="privacyCloseBtn" aria-label="Fechar a privacidade" title="Fechar">✕</button>
     <h2 id="privacyTitle">🔒 Privacidade</h2>
-    <p class="sub">Esquadrão Infinito · versão 1.29 · atualizado em 30/12/2026. Explicação simples, sem juridiquês.</p>
+    <p class="sub">Exército de Equipe · versão 1.30 · atualizado em 30/12/2026. Explicação simples, sem juridiquês.</p>
 
     <h3>Quem cuida do jogo</h3>
-    <p>O responsável pelo Esquadrão Infinito cuida deste jogo e desta explicação. O jogo <b>não tem conta nem login</b> e não pede localização, câmera, microfone, contatos nem fotos.</p>
+    <p>O responsável pelo Exército de Equipe cuida deste jogo e desta explicação. O jogo <b>não tem conta nem login</b> e não pede localização, câmera, microfone, contatos nem fotos.</p>
 
     <h3>O que fica guardado neste aparelho</h3>
     <ul>
@@ -1642,7 +1642,7 @@ const LOJA_SERVIDOR_URL = "";
    URL do arquivo de versão (JSON) hospedado no GitHub Pages
    (esquadrao-infinito.github.io/esquadrao-infinito/).
    Formato esperado do arquivo:
-     { "versao": "1.29", "codigo": 30, "html": "jogo.html",
+     { "versao": "1.30", "codigo": 31, "html": "jogo.html",
        "assinatura": "<base64>" }
    O campo "html" pode ser relativo (ou nem vir, aí vale
    "jogo.html", na mesma pasta do GitHub Pages): ele é resolvido contra o endereço do
@@ -1664,8 +1664,8 @@ const LOJA_SERVIDOR_URL = "";
    aviso de privacidade.
    ============================================================ */
 const ATUALIZACAO_URL = "https://esquadrao-infinito.github.io/esquadrao-infinito/versao.json";
-const VERSAO_ATUAL = "1.29";
-const CODIGO_ATUAL = 30;
+const VERSAO_ATUAL = "1.30";
+const CODIGO_ATUAL = 31;
 /* Chave PÚBLICA de verificação da atualização (pode ficar no código;
    a chave privada que assina nunca entra no jogo). */
 const UPDATE_PUBLIC_KEY_JWK = {"kty":"EC","x":"7IPq0J6eLYbvufq3ItZYYee8-GZdKO15ik5Njd678yE","y":"NiZg5_gx1SRnxAoff2bOfQJR4QTJokMIsLN6gY-GIRg","crv":"P-256"};
