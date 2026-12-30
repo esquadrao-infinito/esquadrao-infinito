@@ -39,6 +39,12 @@
   .dl .how{color:var(--muted);font-size:13.5px;line-height:1.45;flex:1}
   .dl a.btn{display:block;text-align:center;background:var(--green);color:#06280f;font-weight:800;text-decoration:none;padding:13px;border-radius:12px;font-size:16px}
   .dl a.btn:hover{background:var(--green2);color:#fff}
+  /* Demonstração jogável */
+  .demoBox{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:18px}
+  .demoBox p{color:var(--muted);line-height:1.55;margin:0 0 14px}
+  .demoBox strong{color:var(--text)}
+  .demoFrame{display:block;width:min(560px,100%);height:min(760px,92vh);min-height:620px;margin:0 auto;border:1px solid var(--border);border-radius:16px;background:#0d1a13;box-shadow:0 12px 34px rgba(0,0,0,.45)}
+  @media (max-width:560px){.demoFrame{height:92vh;min-height:600px}}
   /* Vídeo e galeria */
   video{width:100%;border-radius:var(--radius);background:#000;display:block;box-shadow:0 12px 34px rgba(0,0,0,.45)}
   .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
@@ -87,7 +93,7 @@
         <h1>Esquadrão Infinito</h1>
         <p class="sub">Defenda a base, monte seu esquadrão e vença os chefões de 5 mundos. Quanto mais difícil o mundo, mais moedas você ganha!</p>
         <div class="badges">
-          <span class="badge">Versão <strong>1.24</strong></span>
+          <span class="badge">Versão <strong>1.25</strong></span>
           <span class="badge">Grátis</span>
           <span class="badge">5 mundos</span>
           <span class="badge">Android · Windows · Linux · Mac</span>
@@ -105,27 +111,35 @@
             <div class="sys">🤖 Android</div>
             <div class="meta">APK · 6 MB · Android 7 ou superior</div>
             <p class="how">Baixe o APK, toque nele para instalar e confirme. Se o celular perguntar, permita instalar de fontes desconhecidas só para este arquivo. As próximas versões atualizam dentro do próprio jogo.</p>
-            <a class="btn" href="https://github.com/esquadrao-infinito/esquadrao-infinito/releases/download/v1.24/Esquadrao-Infinito-1.24.apk">Instalar no Android</a>
+            <a class="btn" href="https://github.com/esquadrao-infinito/esquadrao-infinito/releases/download/v1.25/Esquadrao-Infinito-1.25.apk">Instalar no Android</a>
           </div>
           <div class="dl">
             <div class="sys">🪟 Windows</div>
             <div class="meta">ZIP · 93 MB · Windows 7 ou superior (64-bit)</div>
             <p class="how">Baixe, descompacte a pasta e abra <strong>Esquadrao-Infinito.exe</strong>. Se aparecer a tela azul do SmartScreen, clique em “Mais informações” → “Executar assim mesmo”.</p>
-            <a class="btn" href="https://github.com/esquadrao-infinito/esquadrao-infinito/releases/download/v1.24/Esquadrao-Infinito-1.24-Windows.zip">Instalar no Windows</a>
+            <a class="btn" href="https://github.com/esquadrao-infinito/esquadrao-infinito/releases/download/v1.25/Esquadrao-Infinito-1.25-Windows.zip">Instalar no Windows</a>
           </div>
           <div class="dl">
             <div class="sys">🐧 Linux</div>
             <div class="meta">ZIP · 90 MB · Linux 64-bit</div>
             <p class="how">Baixe, descompacte a pasta e abra o executável <strong>Esquadrao-Infinito</strong>. Se ele não abrir com dois cliques, marque “permitir executar como programa” nas propriedades do arquivo.</p>
-            <a class="btn" href="https://github.com/esquadrao-infinito/esquadrao-infinito/releases/download/v1.24/Esquadrao-Infinito-1.24-Linux.zip">Instalar no Linux</a>
+            <a class="btn" href="https://github.com/esquadrao-infinito/esquadrao-infinito/releases/download/v1.25/Esquadrao-Infinito-1.25-Linux.zip">Instalar no Linux</a>
           </div>
           <div class="dl">
             <div class="sys">🍎 Mac</div>
             <div class="meta">ZIP · Apple Silicon 84 MB · Intel 88 MB</div>
             <p class="how">Escolha o pacote do seu Mac, baixe e descompacte. Na primeira vez, clique com o botão direito no app → “Abrir” → confirmar.</p>
-            <a class="btn" href="https://github.com/esquadrao-infinito/esquadrao-infinito/releases/download/v1.24/Esquadrao-Infinito-1.24-Mac-Apple-Silicon.zip">Mac Apple Silicon (M1/M2/M3+)</a>
-            <a class="btn" href="https://github.com/esquadrao-infinito/esquadrao-infinito/releases/download/v1.24/Esquadrao-Infinito-1.24-Mac-Intel.zip">Mac Intel</a>
+            <a class="btn" href="https://github.com/esquadrao-infinito/esquadrao-infinito/releases/download/v1.25/Esquadrao-Infinito-1.25-Mac-Apple-Silicon.zip">Mac Apple Silicon (M1/M2/M3+)</a>
+            <a class="btn" href="https://github.com/esquadrao-infinito/esquadrao-infinito/releases/download/v1.25/Esquadrao-Infinito-1.25-Mac-Intel.zip">Mac Intel</a>
           </div>
+        </div>
+      </section>
+
+      <section aria-label="Demonstração jogável">
+        <h2>Jogar demonstração</h2>
+        <div class="demoBox">
+          <p>Experimente o <strong>Mundo 1 — Campo Verde</strong> aqui no site. <strong>Baixe o app para desbloquear outros mundos.</strong></p>
+          <iframe class="demoFrame" src="jogo.html?demo=1" title="Demonstração do Esquadrão Infinito — Mundo 1" loading="lazy"></iframe>
         </div>
       </section>
 
@@ -173,7 +187,7 @@
     </aside>
   </div>
 
-  <footer>Esquadrão Infinito · versão 1.24 · Android, Windows 7 ou superior, Linux e Mac</footer>
+  <footer>Esquadrão Infinito · versão 1.25 · Android, Windows 7 ou superior, Linux e Mac</footer>
 </div>
 
 <div class="lightbox" id="lightbox"><img id="lightboxImg" alt=""></div>
