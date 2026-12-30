@@ -67,16 +67,14 @@
   @media (max-width:920px){aside.feedback{position:static}}
   aside.feedback h2{margin-bottom:4px}
   aside.feedback .hint{color:var(--muted);font-size:14px;margin:0 0 12px;line-height:1.45}
-  button.refresh{width:100%;background:var(--bg2);border:1px solid var(--border);color:var(--text);font-weight:700;font-size:15px;padding:11px;border-radius:12px;cursor:pointer}
-  button.refresh:disabled{opacity:.55;cursor:wait}
-  .fb-list{margin-top:14px;display:flex;flex-direction:column;gap:14px;max-height:560px;overflow:auto}
-  .fb{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:12px 14px}
-  .fb .who{font-weight:700;font-size:14.5px}
-  .fb .when{color:var(--muted);font-size:12px;margin-left:6px}
-  .fb .st{color:var(--gold);font-size:14px;letter-spacing:2px}
-  .fb .ver{color:var(--muted);font-size:12px;margin-top:4px}
-  .fb .txt{color:#d8e6d8;font-size:14.5px;line-height:1.5;margin-top:5px;white-space:pre-wrap;word-break:break-word}
-  .fb-empty{color:var(--muted);font-size:14px}
+  aside.feedback label{display:block;font-weight:700;font-size:14px;margin:13px 0 6px}
+  aside.feedback input,aside.feedback select,aside.feedback textarea{width:100%;padding:11px;border-radius:10px;border:1px solid var(--border);background:var(--bg2);color:var(--text);font:inherit}
+  aside.feedback textarea{min-height:110px;resize:vertical}
+  aside.feedback .check{display:flex;gap:9px;align-items:flex-start;font-weight:600;line-height:1.4}
+  aside.feedback .check input{width:auto;margin-top:3px}
+  button.send{width:100%;margin-top:14px;background:var(--green);border:0;color:#06280f;font-weight:900;font-size:15px;padding:12px;border-radius:12px;cursor:pointer}
+  button.send:disabled{opacity:.55;cursor:wait}
+  .fb-status{min-height:22px;color:var(--muted);font-size:14px;font-weight:700}
   footer{color:var(--muted);font-size:13px;text-align:center;margin-top:10px}
   /* Ampliar imagem */
   .lightbox{position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;z-index:50;padding:18px;cursor:zoom-out}
@@ -116,7 +114,7 @@
           <div class="dl">
             <div class="sys">🪟 Windows</div>
             <div class="meta">ZIP · 93 MB · Windows 7 ou superior (64-bit)</div>
-            <p class="how">Baixe, descompacte a pasta e abra <strong>Esquadrao-Infinito.exe</strong>. Se aparecer a tela azul do SmartScreen, clique em “Mais informações” → “Executar assim mesmo”.</p>
+            <p class="how">Baixe, descompacte a pasta e abra <strong>Esquadrao-Infinito.exe</strong>. Se aparecer a tela azul do SmartScreen, clique em “Mais informações” → “Executar assim mesmo”. Windows 7 não recebe mais correções de segurança da Microsoft; use com cuidado.</p>
             <a class="btn" href="https://github.com/esquadrao-infinito/esquadrao-infinito/releases/download/v1.25/Esquadrao-Infinito-1.25-Windows.zip">Instalar no Windows</a>
           </div>
           <div class="dl">
@@ -178,16 +176,32 @@
       </section>
     </main>
 
-    <aside class="feedback" aria-label="Feedbacks">
-      <h2>💬 Feedbacks</h2>
-      <p class="hint">Veja o que os jogadores acharam do jogo.</p>
-      <button class="refresh" id="fbRefresh" type="button">🔄 Atualizar lista</button>
-      <div class="fb-list" id="fbList"><p class="fb-empty">Carregando feedbacks…</p></div>
-      <p class="hint" style="margin:14px 0 0">Para enviar um feedback, use o botão Feedback dentro do jogo 💬</p>
+    <aside class="feedback" aria-label="Enviar feedback">
+      <h2>💬 Enviar feedback</h2>
+      <p class="hint">Conte o que você achou do jogo. <strong>Esta área é somente para enviar feedback.</strong></p>
+      <p class="hint"><strong>Feedback privado:</strong> só o responsável pelo jogo poderá ler. Ele não será publicado no site. Use só um apelido e não coloque nome completo, telefone, e-mail, endereço, escola ou documento. Crianças e adolescentes devem pedir ajuda a um responsável.</p>
+      <form id="fbForm">
+        <label for="fbNome">Apelido (opcional)</label>
+        <input id="fbNome" maxlength="40" autocomplete="nickname" placeholder="Se deixar vazio, aparece Jogador">
+        <label for="fbNota">Avaliação (opcional)</label>
+        <select id="fbNota">
+          <option value="">Sem avaliação</option>
+          <option value="5">★★★★★</option>
+          <option value="4">★★★★☆</option>
+          <option value="3">★★★☆☆</option>
+          <option value="2">★★☆☆☆</option>
+          <option value="1">★☆☆☆☆</option>
+        </select>
+        <label for="fbMensagem">Mensagem</label>
+        <textarea id="fbMensagem" maxlength="500" required placeholder="O que você achou do jogo?"></textarea>
+        <button class="send" id="fbSend" type="submit">Enviar feedback</button>
+        <p class="fb-status" id="fbStatus" role="status"></p>
+      </form>
+      <p class="hint" style="margin:14px 0 0"><a href="privacidade.html">Privacidade e pedir exclusão</a></p>
     </aside>
   </div>
 
-  <footer>Esquadrão Infinito · versão 1.25 · Android, Windows 7 ou superior, Linux e Mac</footer>
+  <footer>Esquadrão Infinito · versão 1.25 · Android, Windows 7 ou superior, Linux e Mac<br><a href="privacidade.html">Política de privacidade</a></footer>
 </div>
 
 <div class="lightbox" id="lightbox"><img id="lightboxImg" alt=""></div>
@@ -204,59 +218,29 @@
   lb.addEventListener("click",function(){ lb.classList.remove("open"); lbImg.removeAttribute("src"); });
   document.addEventListener("keydown",function(e){ if(e.key==="Escape") lb.classList.remove("open"); });
 
-  /* Feedbacks: mesmo servidor da atualização do jogo (CORS liberado) */
+  /* Feedback do site: somente enviar; a lista não é carregada nesta página. */
   var API="https://dancing-cannoli-bea17c.netlify.app/.netlify/functions/feedbacks";
-  var list=document.getElementById("fbList"), refresh=document.getElementById("fbRefresh");
-
-  function render(feedbacks){
-    list.textContent="";
-    if(!feedbacks.length){
-      var p=document.createElement("p"); p.className="fb-empty";
-      p.textContent="Ainda não tem feedback por aqui."; list.appendChild(p); return;
-    }
-    feedbacks.forEach(function(f){
-      var card=document.createElement("div"); card.className="fb";
-      var head=document.createElement("div");
-      var who=document.createElement("span"); who.className="who"; who.textContent=f.nome||"Sem nome";
-      head.appendChild(who);
-      if(f.criadoEm){
-        var when=document.createElement("span"); when.className="when";
-        var d=new Date(f.criadoEm);
-        when.textContent=isNaN(d)?"":d.toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"});
-        head.appendChild(when);
-      }
-      card.appendChild(head);
-      if(f.avaliacao){
-        var st=document.createElement("div"); st.className="st";
-        st.textContent="★★★★★".slice(0,f.avaliacao)+"☆☆☆☆☆".slice(0,5-f.avaliacao);
-        card.appendChild(st);
-      }
-      if(f.versao){
-        var ver=document.createElement("div"); ver.className="ver";
-        ver.textContent="Versão "+f.versao; card.appendChild(ver);
-      }
-      var txt=document.createElement("div"); txt.className="txt"; txt.textContent=f.mensagem||"";
-      card.appendChild(txt);
-      list.appendChild(card);
-    });
+  var form=document.getElementById("fbForm"), send=document.getElementById("fbSend"), status=document.getElementById("fbStatus");
+  function dadoPessoal(texto){
+    return /[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i.test(texto)
+      || /\b\d{3}\.?\d{3}\.?\d{3}-?\d{2}\b/.test(texto)
+      || /(?:\+?55\s*)?(?:\(?\d{2}\)?\s*)?9?\d{4}[-\s]?\d{4}\b/.test(texto);
   }
-
-  function carregar(){
-    refresh.disabled=true;
-    fetch(API,{cache:"no-store"}).then(function(r){
-      if(!r.ok) throw new Error("http "+r.status);
-      return r.json();
-    }).then(function(dados){
-      render(Array.isArray(dados.feedbacks)?dados.feedbacks:[]);
-    }).catch(function(){
-      list.textContent="";
-      var p=document.createElement("p"); p.className="fb-empty";
-      p.textContent="Não consegui carregar os feedbacks agora. Confira sua internet e toque em Atualizar lista.";
-      list.appendChild(p);
-    }).then(function(){ refresh.disabled=false; });
-  }
-  refresh.addEventListener("click",carregar);
-  carregar();
+  form.addEventListener("submit",function(e){
+    e.preventDefault();
+    var nome=document.getElementById("fbNome").value.trim();
+    var mensagem=document.getElementById("fbMensagem").value.trim();
+    var nota=document.getElementById("fbNota").value;
+    if(!mensagem){status.textContent="Escreva uma mensagem.";return;}
+    if(dadoPessoal(nome+" "+mensagem)){status.textContent="Não coloque e-mail, telefone ou documento no feedback.";return;}
+    send.disabled=true; status.textContent="Enviando…";
+    fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({
+      nome:nome||"Jogador",mensagem:mensagem,avaliacao:nota?Number(nota):null,versao:"site"
+    })}).then(function(r){return r.json().catch(function(){return{};}).then(function(d){if(!r.ok)throw new Error(d.erro||"Não foi possível enviar.");return d;});})
+    .then(function(){form.reset();status.textContent="Feedback enviado. Obrigado!";})
+    .catch(function(err){status.textContent=err.message||"Não foi possível enviar. Tente de novo.";})
+    .then(function(){send.disabled=false;});
+  });
 
 })();
 </script>
