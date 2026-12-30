@@ -6438,7 +6438,10 @@ document.getElementById("resetConfirmBtn").addEventListener("click", function ()
    oferece versão nova se o versao.json trouxer "assinatura" e, ao
    instalar, baixa o HTML e confere a assinatura ECDSA P-256
    (r||s em base64, SHA-256, chave UPDATE_PUBLIC_KEY_JWK) sobre os
-   bytes exatos baixados antes de instalar qualquer coisa.
+   bytes exatos baixados antes de instalar qualquer coisa. Sem
+   WebCrypto no APK (arquivo local), quem baixa e confere antes de
+   gravar é a ponte nativa AndroidUpdate.install; sem os dois,
+   recusa.
    Versão nova = aviso na tela [Instalar] [Depois]. Instalar mostra
    a tela de carregamento baixando os recursos novos (no APK, depois
    de conferir a assinatura, quem guarda e recarrega é a ponte
@@ -6576,16 +6579,29 @@ function recusarAtualizacao() {
   document.getElementById("updateNowBtn").classList.remove("show");
   showBanner("🛡️ Atualização recusada: assinatura inválida.\nContinua na versão atual, sem perder nada.", 3800);
 }
+function hasWebCrypto() {
+  return !!(window.crypto && window.crypto.subtle &&
+    typeof window.crypto.subtle.importKey === "function" &&
+    typeof window.crypto.subtle.verify === "function");
+}
+function hasNativeInstall() {
+  return !!(window.AndroidUpdate &&
+    typeof window.AndroidUpdate.install === "function");
+}
 /* Confere a assinatura ECDSA P-256 (base64, formato bruto r||s)
    sobre os bytes exatos do HTML baixado, com a chave pública
-   embutida. Qualquer problema (sem WebCrypto, base64 ruim, tamanho
-   errado, assinatura que não bate) retorna false: não instala. */
+   embutida. Qualquer problema (base64 ruim, tamanho errado,
+   assinatura que não bate) retorna false: não instala.
+   Exceção: no APK Android aberto de arquivo local, o WebCrypto
+   (crypto.subtle) pode não existir. Nesse caso, havendo a ponte
+   nativa AndroidUpdate.install, o JavaScript não recusa: quem
+   baixa de novo e confere a assinatura ECDSA antes de gravar é a
+   ponte nativa, que recusa se for inválida (installUpdate entrega
+   para ela, nunca grava o HTML baixado aqui sem conferência).
+   Sem WebCrypto e sem ponte nativa, continua recusando. */
 function verificarAssinaturaAtualizacao(bytes, assinaturaB64) {
   if (!bytes || !assinaturaB64) return Promise.resolve(false);
-  if (!window.crypto || !window.crypto.subtle ||
-      typeof window.crypto.subtle.importKey !== "function" ||
-      typeof window.crypto.subtle.verify !== "function")
-    return Promise.resolve(false);
+  if (!hasWebCrypto()) return Promise.resolve(hasNativeInstall());
   var sig;
   try {
     var bin = atob(String(assinaturaB64).replace(/\s+/g, ""));
@@ -6657,16 +6673,21 @@ function installUpdate() {
         throw new Error("invalido");
       setUpdateProgress(100);
       save();
+      /* Sem WebCrypto, a assinatura ainda NÃO foi conferida aqui:
+         só a ponte nativa pode baixar, conferir e gravar. Nunca
+         entregar o HTML baixado (installHtml/document.write) sem
+         a conferência do JavaScript. */
+      var conferenciaDelegadaPonte = !hasWebCrypto() && hasNativeInstall();
       /* Assinatura conferida. No APK, se a ponte aceitar o HTML já
          conferido, entrega ele; senão a ponte guarda/recarrega a
          atualização do mesmo endereço assinado. Fora do APK, troca
          a página pelo HTML conferido. */
-      if (window.AndroidUpdate &&
+      if (!conferenciaDelegadaPonte && window.AndroidUpdate &&
           typeof window.AndroidUpdate.installHtml === "function") {
         try { window.AndroidUpdate.installHtml(html); return; }
         catch (e) { window.onUpdateError(); return; }
       }
-      if (hasUpdateBridge()) {
+      if (hasUpdateBridge() || conferenciaDelegadaPonte) {
         try { window.AndroidUpdate.install(); return; }
         catch (e) { window.onUpdateError(); return; }
       }
