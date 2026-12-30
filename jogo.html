@@ -107,14 +107,24 @@
   #reviveNote { font-size: 13.5px; color: #cfe3bd; max-width: 94%; }
 
   /* ---------- Pausa com configurações ----------
-     A pausa cobre só a área de jogo, então o cartão rola por dentro
-     (touch-action: pan-y) para todas as configurações caberem no
-     celular sem espremer o menu de baixo. Feedback e Privacidade
-     moram aqui dentro, no fim da área de configurações. */
+     A pausa ocupa a tela inteira (position: fixed sobre jogo + menu):
+     enquanto está pausado, o menu de baixo (moedas, botões e os 6
+     cartões de evolução) some — visibility: hidden esconde sem mudar
+     o tamanho da área de jogo, então ao continuar tudo volta
+     exatamente como estava, sem o canvas mudar de tamanho. O cartão
+     rola por dentro (touch-action: pan-y) usando a altura toda para
+     as configurações. Feedback e Privacidade moram aqui dentro, no
+     fim da área de configurações, e abrem por cima (z-index maior). */
   #pauseOverlay {
+    position: fixed; inset: 0; z-index: 40;
+    width: 100%; max-width: 560px; margin: 0 auto;
     overflow-y: auto; touch-action: pan-y; -webkit-overflow-scrolling: touch;
-    justify-content: flex-start; padding: 12px;
+    justify-content: flex-start;
+    padding: calc(12px + env(safe-area-inset-top, 0px)) 12px
+      calc(12px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+    background: var(--menu-bg3) radial-gradient(120% 90% at 50% 0%, var(--menu-bg1) 0%, var(--menu-bg3) 65%);
   }
+  body.isPaused #menu { visibility: hidden; }
   .pauseCard {
     width: min(520px, 100%); margin: auto 0; text-align: center;
     background: rgba(10,22,14,.94);
@@ -1267,7 +1277,7 @@
   </div>
 </div>
 
-<!-- Feedback: vai para o mesmo servidor da atualização do jogo -->
+<!-- Feedback: vai para o servidor no Netlify (a atualização fica no GitHub) -->
 <div class="modal" id="feedbackModal" role="dialog" aria-modal="true" aria-labelledby="feedbackTitle">
   <div class="sheet" id="feedbackSheet">
     <button type="button" id="feedbackCloseBtn" aria-label="Fechar o feedback" title="Fechar">✕</button>
@@ -1307,7 +1317,7 @@
   <div class="sheet privacySheet">
     <button type="button" class="privacyCloseBtn" id="privacyCloseBtn" aria-label="Fechar a privacidade" title="Fechar">✕</button>
     <h2 id="privacyTitle">🔒 Privacidade</h2>
-    <p class="sub">Esquadrão Infinito · versão 1.27 · atualizado em 30/12/2026. Explicação simples, sem juridiquês.</p>
+    <p class="sub">Esquadrão Infinito · versão 1.28 · atualizado em 30/12/2026. Explicação simples, sem juridiquês.</p>
 
     <h3>Quem cuida do jogo</h3>
     <p>O responsável pelo Esquadrão Infinito cuida deste jogo e desta explicação. O jogo <b>não tem conta nem login</b> e não pede localização, câmera, microfone, contatos nem fotos.</p>
@@ -1323,8 +1333,8 @@
 
     <h3>O que vai para a internet</h3>
     <ul>
-      <li><b>Verificação de atualização</b> e <b>feedback</b> falam com o servidor no <b>Netlify</b>. Como em qualquer site, o Netlify recebe dados técnicos da conexão (endereço IP, tipo de aparelho/navegador, data/hora e página acessada) para o serviço funcionar e ficar seguro.</li>
-      <li>O <b>site e os downloads</b> ficam no <b>GitHub</b>, que também recebe esses dados técnicos ao abrir a página ou baixar o jogo.</li>
+      <li>A <b>verificação de atualização</b>, o <b>site</b> e os <b>downloads</b> ficam no <b>GitHub</b>. Como em qualquer site, o GitHub recebe dados técnicos da conexão (endereço IP, tipo de aparelho/navegador, data/hora e página acessada) para o serviço funcionar e ficar seguro.</li>
+      <li>O <b>feedback</b> e os <b>pedidos de privacidade</b> falam com o servidor no <b>Netlify</b>, que também recebe esses dados técnicos da conexão.</li>
       <li>GitHub, Netlify e Google podem guardar e processar dados <b>fora do Brasil</b> (transferência internacional).</li>
     </ul>
 
@@ -1629,12 +1639,13 @@
 const LOJA_SERVIDOR_URL = "";
 /* ============================================================
    ATUALIZAÇÃO DO JOGO VIA INTERNET (dentro do próprio jogo)
-   URL do arquivo de versão (JSON) hospedado na internet.
+   URL do arquivo de versão (JSON) hospedado no GitHub Pages
+   (esquadrao-infinito.github.io/esquadrao-infinito/).
    Formato esperado do arquivo:
-     { "versao": "1.27", "codigo": 28, "html": "index.html",
+     { "versao": "1.28", "codigo": 29, "html": "jogo.html",
        "assinatura": "<base64>" }
    O campo "html" pode ser relativo (ou nem vir, aí vale
-   "index.html"): ele é resolvido contra o endereço do
+   "jogo.html", na mesma pasta do GitHub Pages): ele é resolvido contra o endereço do
    versao.json e só é aceito se o endereço final for https.
    A "assinatura" é ECDSA P-256 (formato bruto r||s, em base64)
    sobre os bytes UTF-8 exatos do HTML novo. A partir desta
@@ -1652,9 +1663,9 @@ const LOJA_SERVIDOR_URL = "";
    A verificação de atualização só acontece depois do aceite do
    aviso de privacidade.
    ============================================================ */
-const ATUALIZACAO_URL = "https://dancing-cannoli-bea17c.netlify.app/versao.json";
-const VERSAO_ATUAL = "1.27";
-const CODIGO_ATUAL = 28;
+const ATUALIZACAO_URL = "https://esquadrao-infinito.github.io/esquadrao-infinito/versao.json";
+const VERSAO_ATUAL = "1.28";
+const CODIGO_ATUAL = 29;
 /* Chave PÚBLICA de verificação da atualização (pode ficar no código;
    a chave privada que assina nunca entra no jogo). */
 const UPDATE_PUBLIC_KEY_JWK = {"kty":"EC","x":"7IPq0J6eLYbvufq3ItZYYee8-GZdKO15ik5Njd678yE","y":"NiZg5_gx1SRnxAoff2bOfQJR4QTJokMIsLN6gY-GIRg","crv":"P-256"};
@@ -1673,8 +1684,9 @@ try { DEMO = new URLSearchParams(window.location.search).get("demo") === "1"; }
 catch (e) { DEMO = /[?&]demo=1(?:&|$)/.test(window.location.search || ""); }
 var DEMO_MSG = "Baixe o app para desbloquear outros mundos";
 if (DEMO) document.body.classList.add("demo");
-/* Feedback dos jogadores: vai para o MESMO servidor da atualização
+/* Feedback dos jogadores: continua no servidor do Netlify
    (dancing-cannoli-bea17c.netlify.app), na função "feedbacks".
+   Só a atualização do jogo mudou para o GitHub Pages.
    O jogo envia { nome, avaliacao, mensagem, versao } em JSON, onde
    "nome" é o APELIDO opcional (vazio vira "Jogador"). O feedback
    é PRIVADO: só o responsável pelo jogo lê, sem publicação no site
@@ -3031,6 +3043,7 @@ function newRun() {
   squad.x = squad.tx = W / 2; squad.y = squad.ty = H - 90; clampSquad();
   document.getElementById("overOverlay").classList.remove("show");
   document.getElementById("pauseOverlay").classList.remove("show");
+  document.body.classList.remove("isPaused");
   startWave(1); updateMenu(true);
 }
 /* Troca de mundo: guarda o progresso do mundo que está saindo e entra
@@ -3082,6 +3095,7 @@ function applyWorld(n, skipStore) {
   reviveUsedThisRun = false; refreshReviveAdBtn();
   document.getElementById("overOverlay").classList.remove("show");
   document.getElementById("pauseOverlay").classList.remove("show");
+  document.body.classList.remove("isPaused");
   bullets.length = 0; particles.length = 0; floaters.length = 0; coinFly.length = 0; sniperTracers.length = 0;
   clampSquad(); save();
   applyMenuTheme(S.world); /* menu na cor do mundo novo, ainda atrás do carregamento */
@@ -4664,6 +4678,7 @@ function doRevive() {
   S.hp = Math.ceil(baseMaxHp() / 2); S.over = false; S.paused = false;
   document.getElementById("overOverlay").classList.remove("show");
   document.getElementById("pauseOverlay").classList.remove("show");
+  document.body.classList.remove("isPaused");
   startWave(S.wave);
   showBanner("❤️ Você reviveu!\nOnda " + S.wave + " de novo — metade da vida máxima da base (" + S.hp + ")", 2600);
   burst(squad.x, squad.y - 40, ["#ff8a7a", "#ffd94d", "#fff"], 44, 210);
@@ -4898,6 +4913,7 @@ function setPaused(p) {
   if (S.over) p = false;
   S.paused = p;
   document.getElementById("pauseOverlay").classList.toggle("show", p);
+  document.body.classList.toggle("isPaused", p); /* menu de baixo some na pausa (tela inteira) */
   if (p) renderSettings(); /* configurações sempre como estão salvas */
   if (p) document.getElementById("pauseInfo").innerHTML =
     world().ico + " Mundo <b>" + S.world + " — " + world().name + "</b> · Onda <b>" + S.wave + "</b><br>" +
@@ -5182,7 +5198,7 @@ document.getElementById("rebirthConfirmBtn").addEventListener("click", function 
 });
 
 /* ---------- Feedback ---------- */
-/* Envia para o mesmo servidor da atualização (FEEDBACK_URL, no topo
+/* Envia para o servidor do Netlify (FEEDBACK_URL, no topo
    do script). O feedback é PRIVADO (só o responsável pelo jogo lê,
    sem publicação no site), o apelido é OPCIONAL (vazio vira
    "Jogador", sem bloquear) e padrões óbvios de e-mail/telefone/CPF
@@ -6515,14 +6531,14 @@ function checkForUpdate() {
       var versao = d.versao || d.version || "";
       var codigo = (typeof d.codigo === "number") ? d.codigo
         : (typeof d.code === "number") ? d.code : null;
-      var link = d.html || d.link || d.url || "index.html";
+      var link = d.html || d.link || d.url || "jogo.html";
       var newer = (codigo !== null) ? codigo > CODIGO_ATUAL
         : (versao ? versaoMaior(versao, VERSAO_ATUAL) : false);
       if (!newer || typeof link !== "string") return;
       /* A partir da 1.26: sem assinatura, não oferece nem instala. */
       if (typeof d.assinatura !== "string" || !d.assinatura.trim()) return;
-      /* "html" relativo ("index.html") resolve contra o endereço do
-         versao.json; só aceita se o endereço final for https. */
+      /* "html" relativo ("jogo.html") resolve contra o endereço do
+         versao.json no GitHub Pages; só aceita se o endereço final for https. */
       var resolvido = "";
       try { resolvido = new URL(link, ATUALIZACAO_URL).href; }
       catch (e) { return; }
