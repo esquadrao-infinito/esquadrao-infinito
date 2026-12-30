@@ -106,6 +106,129 @@
   .btn.adRevive:active:not(:disabled) { box-shadow: 0 2px 0 #0b4a6e; }
   #reviveNote { font-size: 13.5px; color: #cfe3bd; max-width: 94%; }
 
+  /* ---------- Pausa com configurações ----------
+     A pausa cobre só a área de jogo, então o cartão rola por dentro
+     (touch-action: pan-y) para todas as configurações caberem no
+     celular sem espremer o menu de baixo. Feedback e Privacidade
+     moram aqui dentro, no fim da área de configurações. */
+  #pauseOverlay {
+    overflow-y: auto; touch-action: pan-y; -webkit-overflow-scrolling: touch;
+    justify-content: flex-start; padding: 12px;
+  }
+  .pauseCard {
+    width: min(520px, 100%); margin: auto 0; text-align: center;
+    background: rgba(10,22,14,.94);
+    border: 1.5px solid rgba(184,227,86,.38); border-radius: 20px;
+    padding: 16px 14px calc(16px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+    box-shadow: 0 24px 60px rgba(0,0,0,.6);
+  }
+  .pauseCard h1 { margin: 2px 0 6px; }
+  #pauseInfo { margin-bottom: 14px; }
+  #resumeBtn, #restartBtn, #wipeBtn { width: 100%; }
+  #restartBtn { margin-top: 12px; }
+  #wipeBtn { margin-top: 8px; }
+  .cfgSection {
+    margin-top: 16px; text-align: left;
+    background: rgba(255,255,255,.05);
+    border: 1px solid rgba(255,255,255,.13); border-radius: 18px;
+    padding: 6px 14px 14px;
+  }
+  .cfgSection h2 { margin: 12px 0 2px; font-size: 20px; font-weight: 900; }
+  .cfgIntro { margin: 0 0 6px; color: #b9d2a8; font-size: 13.5px; line-height: 1.4; }
+  .cfgGroup {
+    margin: 14px 0 2px; font-size: 13px; font-weight: 900;
+    letter-spacing: .08em; color: #b8e356; text-transform: uppercase;
+  }
+  .cfgRow {
+    display: flex; align-items: center; gap: 12px;
+    padding: 10px 0; border-top: 1px solid rgba(255,255,255,.09);
+  }
+  .cfgRow:first-of-type { border-top: 0; }
+  .cfgText { flex: 1 1 auto; min-width: 0; }
+  .cfgLabel { display: block; font-size: 16px; font-weight: 900; line-height: 1.25; }
+  .cfgDesc { display: block; margin-top: 2px; color: #b9d2a8; font-size: 13px; line-height: 1.4; }
+  .cfgNote { display: none; margin-top: 3px; color: #ffd94d; font-size: 13px; font-weight: 700; line-height: 1.4; }
+  .cfgNote.show { display: block; }
+  .cfgDim { opacity: .5; }
+  /* Interruptor liga/desliga grande, fácil de tocar */
+  .cfgSwitch {
+    flex: none; position: relative; width: 60px; height: 36px; padding: 0;
+    border-radius: 999px; cursor: pointer;
+    border: 1.5px solid rgba(255,255,255,.28);
+    background: rgba(255,255,255,.13);
+    transition: background .18s ease, border-color .18s ease;
+  }
+  .cfgSwitch::after {
+    content: ""; position: absolute; left: 4px; top: 50%;
+    width: 26px; height: 26px; border-radius: 50%;
+    background: #eaf3df; box-shadow: 0 2px 6px rgba(0,0,0,.45);
+    transform: translate(0, -50%);
+    transition: transform .18s ease;
+  }
+  .cfgSwitch.on {
+    background: linear-gradient(180deg,#b8e356,#7fbf2e);
+    border-color: rgba(184,227,86,.85);
+  }
+  .cfgSwitch.on::after { transform: translate(24px, -50%); background: #fff; }
+  .cfgSwitch:disabled { opacity: .45; cursor: default; }
+  .cfgSwitch:focus-visible, .cfgSegBtn:focus-visible, .cfgActionBtn:focus-visible {
+    outline: 3px solid #ffd94d; outline-offset: 2px;
+  }
+  /* Linha de volume: rótulo + porcentagem em cima, controle embaixo */
+  .cfgSliderRow { flex-direction: column; align-items: stretch; gap: 2px; }
+  .cfgSliderTop { display: flex; align-items: center; gap: 10px; }
+  .cfgSliderTop .cfgText { flex: 1 1 auto; }
+  .cfgVal {
+    flex: none; min-width: 58px; text-align: center;
+    background: rgba(0,0,0,.35); border: 1px solid rgba(255,255,255,.16);
+    border-radius: 999px; padding: 4px 9px;
+    font-size: 14px; font-weight: 900; color: #ffd94d;
+    font-variant-numeric: tabular-nums;
+  }
+  .cfgRange {
+    width: 100%; height: 38px; margin: 0; cursor: pointer;
+    accent-color: #b8e356; touch-action: pan-y;
+  }
+  /* Qualidade visual: dois botões lado a lado */
+  .cfgSeg { display: flex; gap: 8px; margin-top: 8px; }
+  .cfgSegBtn {
+    flex: 1 1 0; min-width: 0; min-height: 48px; border-radius: 13px; cursor: pointer;
+    border: 1px solid rgba(255,255,255,.2); font: inherit; font-weight: 900;
+    font-size: 15px; line-height: 1.2; padding: 7px 6px;
+    background: rgba(255,255,255,.09); color: #eaf3df;
+  }
+  .cfgSegBtn small { display: block; font-size: 12px; font-weight: 700; opacity: .85; margin-top: 2px; }
+  .cfgSegBtn[aria-pressed="true"] {
+    background: linear-gradient(180deg,#b8e356,#7fbf2e); color: #17300f;
+    border-color: rgba(184,227,86,.9); box-shadow: 0 4px 0 #4c7a17;
+  }
+  .cfgSegBtn:active { transform: translateY(2px); }
+  /* Feedback e Privacidade, dentro das configurações */
+  .cfgActions { display: flex; gap: 10px; margin-top: 10px; }
+  .cfgActionBtn {
+    flex: 1 1 0; min-width: 0; min-height: 50px; border-radius: 14px; cursor: pointer;
+    font: inherit; font-weight: 900; font-size: 16px; line-height: 1.2;
+    padding: 9px 6px; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.35);
+  }
+  .cfgActionBtn:active { transform: translateY(3px); }
+  #feedbackBtn {
+    border: 1px solid rgba(153,246,228,.55);
+    background: linear-gradient(180deg,#12836f,#0b5a4c);
+    box-shadow: 0 4px 0 #063f35, 0 6px 16px rgba(0,0,0,.3);
+  }
+  #feedbackBtn:active { box-shadow: 0 1px 0 #063f35; }
+  #privacyBtn {
+    border: 1px solid rgba(153,246,228,.6); color: #eafff8;
+    background: linear-gradient(180deg,#14532d,#0b3520);
+    box-shadow: 0 4px 0 #062416, 0 6px 16px rgba(0,0,0,.3);
+  }
+  #privacyBtn:active { box-shadow: 0 1px 0 #062416; }
+  @media (max-height: 560px) {
+    .pauseCard { padding-top: 12px; }
+    .pauseCard h1 { font-size: 30px; }
+    .cfgRow { padding: 8px 0; }
+  }
+
   /* ---------- Menu (1/3 de baixo) ---------- */
   #menu {
     position: relative; /* âncora do selinho TESTE */
@@ -318,27 +441,27 @@
      o texto quebra em duas linhas no celular, sem estourar a tela. */
   #shopRow { display: flex; gap: 7px; flex: none; min-width: 0; }
   #shopBtn {
-    flex: .95 1 0; min-width: 0; min-height: 42px; border-radius: 12px; cursor: pointer;
+    flex: 1 1 0; min-width: 0; min-height: 42px; border-radius: 12px; cursor: pointer;
     border: 1px solid rgba(255,243,176,.75); font: inherit; font-weight: 900;
-    font-size: clamp(11.5px, 3.4vw, 15px); color: #2a1c00; padding: 6px 5px;
+    font-size: clamp(10.5px, 2.85vw, 13px); color: #2a1c00; padding: 3px;
     background: linear-gradient(180deg,#ffe066,#f5b81e);
     box-shadow: 0 4px 0 #a8730a, 0 6px 16px rgba(0,0,0,.3);
     display: flex; align-items: center; justify-content: center; flex-wrap: wrap;
-    column-gap: 6px; row-gap: 2px; line-height: 1.15; text-align: center;
+    column-gap: 6px; row-gap: 1px; line-height: 1.05; text-align: center;
   }
   #shopBtn:active { transform: translateY(3px); box-shadow: 0 1px 0 #a8730a; }
   #shopBtn .shopSoon {
-    flex: none; font-size: 11.5px; font-weight: 900; letter-spacing: .02em;
-    background: rgba(42,28,0,.85); color: #ffd94d; border-radius: 999px; padding: 3px 8px;
+    flex: none; font-size: 10px; font-weight: 900; letter-spacing: .02em;
+    background: rgba(42,28,0,.85); color: #ffd94d; border-radius: 999px; padding: 1px 6px;
     white-space: nowrap;
   }
   #adBtn {
-    flex: 1.08 1 0; min-width: 0; min-height: 42px; border-radius: 12px; cursor: pointer;
+    flex: 1 1 0; min-width: 0; min-height: 42px; border-radius: 12px; cursor: pointer;
     border: 1px solid rgba(191,233,255,.8); font: inherit; font-weight: 900;
-    font-size: clamp(11.5px, 3.4vw, 15px); color: #fff; padding: 6px 5px;
+    font-size: clamp(10.5px, 2.85vw, 13px); color: #fff; padding: 3px;
     background: linear-gradient(180deg,#2ea3e0,#146c9e);
     box-shadow: 0 4px 0 #0b4a6e, 0 6px 16px rgba(0,0,0,.3);
-    line-height: 1.15; text-align: center;
+    line-height: 1.05; text-align: center;
     text-shadow: 0 1px 2px rgba(0,0,0,.35);
   }
   #adBtn:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 #0b4a6e; }
@@ -346,17 +469,26 @@
     background: var(--menu-off); color: var(--menu-off-text); border-color: rgba(255,255,255,.14);
     box-shadow: 0 4px 0 var(--menu-off-shadow); cursor: default; text-shadow: none;
   }
-  /* Privacidade sempre visível no menu, na mesma linha da loja/anúncio */
-  #privacyBtn {
-    flex: .84 1 0; min-width: 0; min-height: 42px; border-radius: 12px; cursor: pointer;
-    border: 1px solid rgba(153,246,228,.6); font: inherit; font-weight: 900;
-    font-size: clamp(11.5px, 3.4vw, 15px); color: #eafff8; padding: 6px 4px;
-    background: linear-gradient(180deg,#14532d,#0b3520);
-    box-shadow: 0 4px 0 #062416, 0 6px 16px rgba(0,0,0,.3);
-    line-height: 1.15; text-align: center;
-    text-shadow: 0 1px 2px rgba(0,0,0,.35);
+  /* Bomba: terceiro botão da linha loja/anúncio, sem tirar altura
+     dos cartões de melhoria. Vermelho para destacar o perigo. */
+  #bombBtn {
+    flex: 1.05 1 0; min-width: 0; min-height: 42px; border-radius: 12px; cursor: pointer;
+    border: 1px solid rgba(255,190,140,.85); font: inherit; font-weight: 900;
+    font-size: clamp(10.5px, 2.85vw, 13px); color: #fff; padding: 3px;
+    background: linear-gradient(180deg,#e4573d,#b3271e);
+    box-shadow: 0 4px 0 #7a1a12, 0 6px 16px rgba(0,0,0,.3);
+    line-height: 1.05; text-align: center;
+    text-shadow: 0 1px 2px rgba(0,0,0,.4);
   }
-  #privacyBtn:active { transform: translateY(3px); box-shadow: 0 1px 0 #062416; }
+  #bombBtn:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 #7a1a12; }
+  #bombBtn span { display: block; }
+  #bombBtn.cantAfford { opacity: .68; }
+  #bombBtn:disabled {
+    background: var(--menu-off); color: var(--menu-off-text);
+    border-color: rgba(255,255,255,.14);
+    box-shadow: 0 4px 0 var(--menu-off-shadow); cursor: default; text-shadow: none;
+  }
+  /* Privacidade e Feedback ficam nas configurações do menu de pausa. */
   .shopBalance {
     margin: 0 0 12px; padding: 10px 12px; border-radius: 12px; font-size: 15px;
     background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12);
@@ -432,9 +564,10 @@
   .shopResult p b { color: #ffd94d; }
   .shopFoot { margin: 12px 2px 0; color: #b9d2a8; font-size: 13.5px; line-height: 1.45; text-align: center; }
   #shopCloseBtn { width: 100%; margin-top: 14px; }
-  /* ---------- Mundos / Rebirth / Feedback ---------- */
-  /* Quatro botões na mesma linha: o texto pode quebrar em duas
-     linhas no celular estreito, sem cortar nada nem estourar a tela. */
+  /* ---------- Mundos / Rebirth / 2x ---------- */
+  /* Três botões na mesma linha: o texto pode quebrar em duas
+     linhas no celular estreito, sem cortar nada nem estourar a tela.
+     Feedback saiu daqui: fica nas configurações do menu de pausa. */
   #worldRow { display: flex; gap: 5px; flex: none; min-width: 0; }
   .worldBtn {
     flex: .78; min-width: 0; min-height: 40px; border-radius: 12px; cursor: pointer;
@@ -445,12 +578,8 @@
     line-height: 1.12; letter-spacing: -.01em; overflow: hidden;
   }
   .worldBtn:active { filter: brightness(1.25); }
-  #rebirthBtn { flex: .88; background: linear-gradient(180deg,#5b3a8c,#3f2766); }
-  #feedbackBtn {
-    flex: 1.05; background: linear-gradient(180deg,#12836f,#0b5a4c);
-    border-color: rgba(153,246,228,.55); color: #fff;
-    text-shadow: 0 1px 2px rgba(0,0,0,.35);
-  }
+  #worldsBtn { flex: .92; }
+  #rebirthBtn { flex: .98; background: linear-gradient(180deg,#5b3a8c,#3f2766); }
   #rebirthBtn.ready {
     font-size: 11.5px;
     background: linear-gradient(180deg,#f5b81e,#d97c06); color: #2a1c00;
@@ -798,11 +927,11 @@
     #menu { gap: 6px; padding: 6px 10px 8px; }
     #stats { min-height: 36px; }
     .worldBtn { min-height: 36px; }
-    #shopBtn, #adBtn, #privacyBtn { min-height: 38px; }
+    #shopBtn, #adBtn, #bombBtn { min-height: 38px; }
   }
   @media (max-height: 560px) {
     #app { grid-template-rows: 1.68fr 1.32fr; }
-    #shopBtn, #adBtn, #privacyBtn { min-height: 34px; font-size: 12px; }
+    #shopBtn, #adBtn, #bombBtn { min-height: 34px; font-size: 12px; }
     .card .ico { width: 18px; height: 18px; }
     .card .value { font-size: 17px; }
     .upBtn { min-height: 34px; }
@@ -838,12 +967,99 @@
     <div id="hint">🎯 Esquadrão Infinito — atire dentro do alcance</div>
 
     <div class="overlay" id="pauseOverlay">
-      <div class="gameName">🪖 Esquadrão Infinito</div>
-      <h1>⏸ Pausado</h1>
-      <p id="pauseInfo"></p>
-      <button class="btn" id="resumeBtn">Continuar</button>
-      <button class="btn ghost" id="restartBtn">Reiniciar partida</button>
-      <button class="btn danger" id="wipeBtn">Apagar progresso salvo</button>
+      <div class="pauseCard">
+        <div class="gameName">🪖 Esquadrão Infinito</div>
+        <h1>⏸ Pausado</h1>
+        <p id="pauseInfo"></p>
+        <button class="btn" id="resumeBtn">Continuar</button>
+
+        <section class="cfgSection" aria-labelledby="cfgTitle">
+          <h2 id="cfgTitle">⚙️ Configurações</h2>
+          <p class="cfgIntro">As escolhas valem na hora e ficam salvas neste aparelho.</p>
+
+          <h3 class="cfgGroup">🔊 Som</h3>
+          <div class="cfgRow">
+            <div class="cfgText">
+              <span class="cfgLabel" id="cfgSoundLabel">Som geral</span>
+              <span class="cfgDesc">Liga ou desliga música e efeitos de uma vez, igual ao botão 🔊 do menu.</span>
+            </div>
+            <button type="button" class="cfgSwitch on" id="cfgSound" role="switch" aria-checked="true" aria-label="Som geral" aria-labelledby="cfgSoundLabel"></button>
+          </div>
+          <div class="cfgRow" id="cfgMusicRow">
+            <div class="cfgText">
+              <span class="cfgLabel" id="cfgMusicLabel">🎵 Música</span>
+              <span class="cfgDesc">Tema de fundo de cada mundo, separado dos efeitos.</span>
+            </div>
+            <button type="button" class="cfgSwitch on" id="cfgMusic" role="switch" aria-checked="true" aria-label="Música" aria-labelledby="cfgMusicLabel"></button>
+          </div>
+          <div class="cfgRow cfgSliderRow" id="cfgMusicVolRow">
+            <div class="cfgSliderTop">
+              <div class="cfgText">
+                <label class="cfgLabel" for="cfgMusicVol">Volume da música</label>
+              </div>
+              <span class="cfgVal" id="cfgMusicVolVal">100%</span>
+            </div>
+            <input class="cfgRange" id="cfgMusicVol" type="range" min="0" max="100" step="5" value="100"
+              aria-label="Volume da música de fundo" />
+          </div>
+          <div class="cfgRow cfgSliderRow" id="cfgSfxVolRow">
+            <div class="cfgSliderTop">
+              <div class="cfgText">
+                <label class="cfgLabel" for="cfgSfxVol">Volume dos efeitos</label>
+                <span class="cfgDesc">Tiros, moedas, explosões e melhorias.</span>
+              </div>
+              <span class="cfgVal" id="cfgSfxVolVal">100%</span>
+            </div>
+            <input class="cfgRange" id="cfgSfxVol" type="range" min="0" max="100" step="5" value="100"
+              aria-label="Volume dos efeitos sonoros" />
+          </div>
+
+          <h3 class="cfgGroup">📳 Jogo</h3>
+          <div class="cfgRow">
+            <div class="cfgText">
+              <span class="cfgLabel" id="cfgVibrationLabel">Vibração</span>
+              <span class="cfgDesc">Vibra quando a base leva dano e nos chefões (chegada, fúria e derrota).</span>
+              <span class="cfgNote" id="cfgVibrationNote">Este aparelho/navegador não suporta vibração, então ela não vai funcionar aqui.</span>
+            </div>
+            <button type="button" class="cfgSwitch on" id="cfgVibration" role="switch" aria-checked="true" aria-label="Vibração" aria-labelledby="cfgVibrationLabel"></button>
+          </div>
+          <div class="cfgRow">
+            <div class="cfgText">
+              <span class="cfgLabel" id="cfgShakeLabel">Tremida de tela</span>
+              <span class="cfgDesc">A tela treme quando a base leva dano ou o chefão cai.</span>
+            </div>
+            <button type="button" class="cfgSwitch on" id="cfgShake" role="switch" aria-checked="true" aria-label="Tremida de tela" aria-labelledby="cfgShakeLabel"></button>
+          </div>
+          <div class="cfgRow">
+            <div class="cfgText">
+              <span class="cfgLabel" id="cfgDmgLabel">Números de dano</span>
+              <span class="cfgDesc">Mostra o dano dos tiros nos inimigos e o dano que a base leva. Moedas ganhas continuam aparecendo.</span>
+            </div>
+            <button type="button" class="cfgSwitch on" id="cfgDmgNumbers" role="switch" aria-checked="true" aria-label="Números de dano" aria-labelledby="cfgDmgLabel"></button>
+          </div>
+
+          <h3 class="cfgGroup">🎨 Visual</h3>
+          <div class="cfgRow cfgSliderRow">
+            <div class="cfgText">
+              <span class="cfgLabel" id="cfgQualityLabel">Qualidade visual</span>
+              <span class="cfgDesc">Reduzida usa menos partículas e decoração e desenha mais leve, para celular fraco travar menos. O jogo continua igual.</span>
+            </div>
+            <div class="cfgSeg" role="group" aria-labelledby="cfgQualityLabel">
+              <button type="button" class="cfgSegBtn" id="cfgQualityNormal" aria-pressed="true">Normal<small>efeitos completos</small></button>
+              <button type="button" class="cfgSegBtn" id="cfgQualityReduced" aria-pressed="false">Reduzida<small>celular fraco</small></button>
+            </div>
+          </div>
+
+          <h3 class="cfgGroup">💬 Fale com o jogo</h3>
+          <div class="cfgActions">
+            <button type="button" class="cfgActionBtn" id="feedbackBtn" aria-haspopup="dialog" aria-label="Abrir a área de feedback">💬 Feedback</button>
+            <button type="button" class="cfgActionBtn" id="privacyBtn" aria-haspopup="dialog" aria-label="Abrir a privacidade do jogo">🔒 Privacidade</button>
+          </div>
+        </section>
+
+        <button class="btn ghost" id="restartBtn">Reiniciar partida</button>
+        <button class="btn danger" id="wipeBtn">Apagar progresso salvo</button>
+      </div>
     </div>
 
     <div class="overlay" id="overOverlay">
@@ -871,13 +1087,12 @@
     <div id="worldRow">
       <button class="worldBtn" id="worldsBtn" aria-label="Abrir o seletor de mundos">🌍 Mundos</button>
       <button class="worldBtn" id="rebirthBtn" aria-label="Abrir a tela de Rebirth">🔄 Rebirth</button>
-      <button class="worldBtn" id="feedbackBtn" aria-haspopup="dialog" aria-label="Abrir a área de feedback">💬 Feedback</button>
       <button class="worldBtn" id="speedBtn" aria-pressed="false" aria-label="Comprar 10 minutos de jogo acelerado em 2x por 100 moedas">⏩ 2x · 100 moedas/10 min</button>
     </div>
     <div id="shopRow">
       <button id="shopBtn" aria-haspopup="dialog" aria-label="Abrir a loja de moedas"><span>🛒 Loja de moedas</span><span class="shopSoon" id="shopSoonTag">Pix em breve</span></button>
       <button id="adBtn" aria-label="Assistir anúncio e ganhar 500 moedas">📺 Assistir anúncio · +500 moedas</button>
-      <button id="privacyBtn" aria-haspopup="dialog" aria-label="Abrir a privacidade do jogo">🔒 Privacidade</button>
+      <button id="bombBtn" aria-label="Lançar bomba por 1000 moedas: elimina todos os inimigos da tela, incluindo mini-chefão e chefão"><span>💣 Lançar bomba</span><span>· 1000 moedas</span></button>
     </div>
     <div id="cards">
       <div class="card">
@@ -945,7 +1160,7 @@
 <div class="modal" id="worldsModal" role="dialog" aria-modal="true" aria-labelledby="worldsTitle">
   <div class="sheet">
     <h2 id="worldsTitle">🌍 Mundos</h2>
-    <p class="sub" id="worldsSub">Cada mundo tem ondas 1–10: mini-chefão na onda 5 e o chefão do mundo na onda 10. Vença o chefão da onda 10 para desbloquear o próximo mundo. Cada mundo tem a sua tropa (com bônus de dano próprio) e as evoluções ficam mais caras a cada mundo. A carta 🎯 Sniper desbloqueia no Mundo 2 (Deserto). Cada mundo guarda o seu próprio progresso (moedas, tropas, melhorias e onda): entrar num mundo pela primeira vez começa do zero, igual à primeira vez que o jogo foi aberto, e voltar para um mundo já jogado continua de onde você parou nele. Mundos desbloqueados e Rebirth valem para o jogo todo.</p>
+    <p class="sub" id="worldsSub">Cada mundo tem ondas 1–10: mini-chefão na onda 5 e o chefão do mundo na onda 10. Vença o chefão da onda 10 para desbloquear o próximo mundo. Cada mundo tem a sua tropa (com bônus de dano próprio) e as evoluções ficam mais caras a cada mundo. A carta 🎯 Sniper desbloqueia no Mundo 2 (Deserto). Cada mundo guarda o seu próprio progresso (moedas, tropas, melhorias e onda): entrar num mundo pela primeira vez começa do zero, igual à primeira vez que o jogo foi aberto, e voltar para um mundo já jogado continua de onde você parou nele. Mundos desbloqueados e Rebirth valem para o jogo todo. Cada mundo tem a sua música de fundo 🎵 — em ⏸ Pausa → ⚙️ Configurações dá para ajustar música e efeitos separados (volume, vibração, tremida de tela, números de dano e qualidade visual).</p>
     <div id="worldsList"></div>
     <button class="btn ghost" id="worldsCloseBtn" style="width:100%">Fechar</button>
   </div>
@@ -1092,14 +1307,14 @@
   <div class="sheet privacySheet">
     <button type="button" class="privacyCloseBtn" id="privacyCloseBtn" aria-label="Fechar a privacidade" title="Fechar">✕</button>
     <h2 id="privacyTitle">🔒 Privacidade</h2>
-    <p class="sub">Esquadrão Infinito · versão 1.26 · atualizado em 30/12/2026. Explicação simples, sem juridiquês.</p>
+    <p class="sub">Esquadrão Infinito · versão 1.27 · atualizado em 30/12/2026. Explicação simples, sem juridiquês.</p>
 
     <h3>Quem cuida do jogo</h3>
     <p>O responsável pelo Esquadrão Infinito cuida deste jogo e desta explicação. O jogo <b>não tem conta nem login</b> e não pede localização, câmera, microfone, contatos nem fotos.</p>
 
     <h3>O que fica guardado neste aparelho</h3>
     <ul>
-      <li>Seu <b>progresso</b>: moedas, mundos, melhorias, onda, recorde, códigos usados e a preferência de som.</li>
+      <li>Seu <b>progresso</b>: moedas, mundos, melhorias, onda, recorde, códigos usados e as suas <b>configurações</b> (som geral, música e volumes, vibração, tremida de tela, números de dano e qualidade visual).</li>
       <li>Horários dos anúncios e a espera entre feedbacks, para as regras valerem ao reabrir.</li>
       <li>O <b>aceite deste aviso</b>, guardado separado do progresso.</li>
       <li>E-mail e pedidos da loja só existiriam se a loja um dia abrir — hoje ela está desligada. Se houver algum guardado de antes, o botão de apagar abaixo apaga também.</li>
@@ -1152,7 +1367,7 @@
     </div>
 
     <h3>Apagar os dados deste aparelho</h3>
-    <p>Este botão apaga <b>neste aparelho</b>: progresso de todos os mundos, e-mail e pedidos da loja, horário do último feedback e o aceite de privacidade (o aviso aparece de novo). <b>Não tem volta.</b> Feedback já enviado e pedido privado já enviado não somem com este botão: para eles, use o formulário privado acima. No navegador, você também pode apagar os dados do site nas configurações dele.</p>
+    <p>Este botão apaga <b>neste aparelho</b>: progresso de todos os mundos, e-mail e pedidos da loja, horário do último feedback e o aceite de privacidade (o aviso aparece de novo), e as configurações voltam ao padrão. <b>Não tem volta.</b> Feedback já enviado e pedido privado já enviado não somem com este botão: para eles, use o formulário privado acima. No navegador, você também pode apagar os dados do site nas configurações dele.</p>
     <button class="btn danger privacyFullBtn" id="privacyDeleteBtn">🗑️ Apagar meus dados neste aparelho</button>
     <p class="formStatus" id="privacyDeleteStatus" aria-live="polite"></p>
     <button class="btn ghost privacyFullBtn" id="privacyBackBtn">Voltar ao jogo</button>
@@ -1180,7 +1395,7 @@
 <div class="modal" id="resetModal" role="dialog" aria-modal="true" aria-labelledby="resetTitle">
   <div class="sheet" style="text-align:center">
     <h2 id="resetTitle">🏭 Reiniciar tudo?</h2>
-    <p class="sub" style="font-size:16px">Isso apaga <b>todo</b> o progresso salvo e volta o jogo exatamente como na primeira vez que foi aberto: moedas e melhorias iniciais, onda 1 do Mundo 1, outros mundos bloqueados, rebirths e recorde zerados, códigos de moedas liberados de novo, modo desenvolvedor desativado, e-mail e pedidos da loja apagados, horário do último feedback apagado e o aceite de privacidade apagado (o aviso aparece de novo). Feedback já enviado não some daqui: peça a exclusão em 🔒 Privacidade.<br><b>Não tem volta!</b></p>
+    <p class="sub" style="font-size:16px">Isso apaga <b>todo</b> o progresso salvo e volta o jogo exatamente como na primeira vez que foi aberto: moedas e melhorias iniciais, onda 1 do Mundo 1, outros mundos bloqueados, rebirths e recorde zerados, códigos de moedas liberados de novo, modo desenvolvedor desativado, e-mail e pedidos da loja apagados, horário do último feedback apagado, configurações de volta ao padrão e o aceite de privacidade apagado (o aviso aparece de novo). Feedback já enviado não some daqui: peça a exclusão em 🔒 Privacidade.<br><b>Não tem volta!</b></p>
     <div class="btnRow">
       <button class="btn ghost" id="resetCancelBtn">Cancelar</button>
       <button class="btn" id="resetConfirmBtn">Reiniciar tudo</button>
@@ -1438,8 +1653,8 @@ const LOJA_SERVIDOR_URL = "";
    aviso de privacidade.
    ============================================================ */
 const ATUALIZACAO_URL = "https://dancing-cannoli-bea17c.netlify.app/versao.json";
-const VERSAO_ATUAL = "1.26";
-const CODIGO_ATUAL = 27;
+const VERSAO_ATUAL = "1.27";
+const CODIGO_ATUAL = 28;
 /* Chave PÚBLICA de verificação da atualização (pode ficar no código;
    a chave privada que assina nunca entra no jogo). */
 const UPDATE_PUBLIC_KEY_JWK = {"kty":"EC","x":"7IPq0J6eLYbvufq3ItZYYee8-GZdKO15ik5Njd678yE","y":"NiZg5_gx1SRnxAoff2bOfQJR4QTJokMIsLN6gY-GIRg","crv":"P-256"};
@@ -1518,8 +1733,37 @@ var COIN_CODES = {
   "MOEDAS100": 100, "OURO500": 500, "TESOURO1000": 1000,
   "RICOTOTAL": 2500, "JACKPOT10000": 10000
 };
+/* Configurações do menu de pausa (⚙️): ficam salvas junto do
+   progresso, valem para o jogo todo (não por mundo) e os padrões
+   reproduzem exatamente o comportamento de antes delas existirem:
+   música ligada no volume cheio, efeitos no volume cheio, vibração,
+   tremida e números de dano ligados e qualidade visual normal.
+   S.sound continua sendo o som GERAL (botão 🔊 do menu): desligado,
+   ele silencia música e efeitos sem apagar os volumes escolhidos. */
+function defaultSettings() {
+  return { music: true, musicVol: 100, sfxVol: 100,
+           vibration: true, shake: true, dmgNumbers: true,
+           quality: "normal" };
+}
+function sanitizeSettings(d) {
+  var out = defaultSettings();
+  if (!d || typeof d !== "object" || Array.isArray(d)) return out;
+  function vol(v, padrao) {
+    return (typeof v === "number" && isFinite(v))
+      ? Math.min(100, Math.max(0, Math.round(v))) : padrao;
+  }
+  if (typeof d.music === "boolean") out.music = d.music;
+  out.musicVol = vol(d.musicVol, out.musicVol);
+  out.sfxVol = vol(d.sfxVol, out.sfxVol);
+  if (typeof d.vibration === "boolean") out.vibration = d.vibration;
+  if (typeof d.shake === "boolean") out.shake = d.shake;
+  if (typeof d.dmgNumbers === "boolean") out.dmgNumbers = d.dmgNumbers;
+  if (d.quality === "reduzida" || d.quality === "normal") out.quality = d.quality;
+  return out;
+}
 var S = {
   coins: 40, soldiers: 3, force: 1, speed: 1, bestWave: 0, sound: true,
+  settings: defaultSettings(),
   /* Modo desenvolvedor começa DESLIGADO: só liga digitando o código
      (ou se já estava ativado no progresso salvo de quem digitou). */
   dev: false,
@@ -1552,9 +1796,27 @@ var S = {
      devSpeed = velocidade grátis do painel DEV (1, 2, 5, 10 ou 100). */
   boostTime: 0, devSpeed: 1
 };
+function qualidadeReduzida() { return S.settings.quality === "reduzida"; }
+/* Vibração (só onde o aparelho/navegador suporta): dano na base e
+   chefões. Com trava de 300 ms entre vibrações comuns para uma
+   sequência de acertos não virar vibração contínua; os eventos
+   grandes (chefão/fim de jogo) podem forçar. */
+var lastVibrateAt = 0;
+function podeVibrar() {
+  try { return !!(navigator && typeof navigator.vibrate === "function"); }
+  catch (e) { return false; }
+}
+function vibrar(padrao, forcar) {
+  if (!S.settings.vibration || !podeVibrar()) return;
+  var now = Date.now();
+  if (!forcar && now - lastVibrateAt < 300) return;
+  lastVibrateAt = now;
+  try { navigator.vibrate(padrao); } catch (e) { /* sem vibração, segue o jogo */ }
+}
 var BOOST_COST = 100, BOOST_SECONDS = 600; /* 100 moedas = 10 minutos de 2x */
 var curSpeed = 1; /* multiplicador efetivo do quadro atual */
 var reviveUsedThisRun = false; /* reviver com anúncio: 1 vez por partida (não salvo) */
+var bombFlash = 0; /* clarão da bomba: 1 ao explodir, some em ~0,45s (não salvo) */
 function gameSpeed() { return S.devSpeed > 1 ? S.devSpeed : (S.boostTime > 0 ? 2 : 1); }
 function fmtClock(sec) {
   sec = Math.max(0, Math.ceil(sec));
@@ -1681,7 +1943,8 @@ var menuDirty = false; /* em 100x o menu atualiza 1 vez por quadro, nao a cada m
    o jogo foi aberto (40 moedas, 3 soldados, níveis 1, 0 snipers,
    onda 1, base cheia). Voltar restaura o guardado, com a base cheia.
    Continuam globais (não por mundo): mundos desbloqueados, Rebirth,
-   modo DEV, códigos usados, espera de anúncio, som/pausa e loja. */
+   modo DEV, códigos usados, espera de anúncio, som/configurações,
+   pausa e loja. */
 function freshWorldState() {
   return { coins: 40, soldiers: 3, force: 1, speed: 1, distancia: 1,
            vidaBase: 1, snipers: 0, wave: 1, bestWave: 0 };
@@ -1729,7 +1992,7 @@ function save() {
     storeCurrentWorldState();
     var payload = JSON.stringify({
       coins: S.coins, soldiers: S.soldiers, force: S.force, speed: S.speed,
-      bestWave: S.bestWave, sound: S.sound,
+      bestWave: S.bestWave, sound: S.sound, settings: S.settings,
       dev: S.dev, infCoins: S.infCoins, invincible: S.invincible,
       devEnemiesPerWave: S.devEnemiesPerWave,
       world: S.world, unlockedWorld: S.unlockedWorld,
@@ -1774,6 +2037,10 @@ function load() {
     if (typeof d.speed === "number") S.speed = Math.min(DEV_MAX_LEVEL, Math.max(1, Math.floor(d.speed)));
     if (typeof d.bestWave === "number") S.bestWave = Math.max(0, Math.floor(d.bestWave));
     if (typeof d.sound === "boolean") S.sound = d.sound;
+    /* Configurações: progresso antigo sem o campo abre nos padrões
+       (música e efeitos cheios, tudo ligado, qualidade normal);
+       valor estranho é corrigido campo a campo, sem perder o resto. */
+    S.settings = sanitizeSettings(d.settings);
     if (typeof d.dev === "boolean") S.dev = d.dev;
     if (typeof d.infCoins === "boolean") S.infCoins = d.infCoins && S.dev;
     if (typeof d.invincible === "boolean") S.invincible = d.invincible && S.dev;
@@ -1968,7 +2235,9 @@ var W = 360, H = 480;
 function resize() {
   var r = wrap.getBoundingClientRect();
   W = Math.max(240, r.width); H = Math.max(240, r.height);
-  var dpr = Math.min(2, window.devicePixelRatio || 1);
+  /* Qualidade reduzida desenha em 1x (sem o dobro de pixels dos
+     celulares): é o maior alívio para aparelho fraco. */
+  var dpr = qualidadeReduzida() ? 1 : Math.min(2, window.devicePixelRatio || 1);
   cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   clampSquad();
@@ -2217,12 +2486,12 @@ function fireSniper(p, target) {
       var absorbed = Math.min(target.shield, dmg);
       target.shield -= absorbed; dmg -= absorbed;
       burst(target.x, target.y, ["#4dc3ff", "#bfe9ff"], 8, 120);
-      floater(target.x, target.y - target.r - 10, "🎯 -" + absorbed + " 🛡️", "#bfe9ff", 17);
+      floater(target.x, target.y - target.r - 10, "🎯 -" + absorbed + " 🛡️", "#bfe9ff", 17, "dmg");
     }
     if (dmg > 0) {
       target.hp -= dmg;
       burst(target.x, target.y, ["#ffe98a", "#ffb03a", "#ff5a4d"], 10, 150);
-      floater(target.x, target.y - target.r - 10, "🎯 -" + dmg, "#ffdf4d", 19);
+      floater(target.x, target.y - target.r - 10, "🎯 -" + dmg, "#ffdf4d", 19, "dmg");
       if (target.hp <= 0) { enemies.splice(idx, 1); killEnemy(target); }
     }
     updateBossBar();
@@ -2356,6 +2625,7 @@ function spawnBoss(major) {
     enraged: false, bossScale: major ? 1.14 : 0.9
   };
   enemies.push(bossRef);
+  vibrar([45, 45, 90], true); /* chefão/mini-chefão chegou */
   updateBossBar();
 }
 /* Tempo entre nascimentos. No jogo normal é o ritmo de sempre; com
@@ -2374,7 +2644,10 @@ function spawnInterval() {
   return base * (0.75 + Math.random() * 0.5);
 }
 
-/* ================= Som procedural ================= */
+/* ================= Som procedural =================
+   S.sound é o som geral; os efeitos ainda passam pelo volume
+   próprio das configurações (settings.sfxVol), separado do volume
+   da música. Volume 0 = efeitos mudos, música continua. */
 var AC = null, lastShotSnd = 0;
 function audio() {
   if (!S.sound) return null;
@@ -2383,11 +2656,13 @@ function audio() {
   return AC;
 }
 function beep(freq, dur, type, vol, slideTo) {
+  if (S.settings.sfxVol <= 0) return;
   var ac = audio(); if (!ac) return;
+  vol = (vol || 0.05) * (S.settings.sfxVol / 100);
   var o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime;
   o.type = type || "square"; o.frequency.setValueAtTime(freq, t);
   if (slideTo) o.frequency.exponentialRampToValueAtTime(Math.max(30, slideTo), t + dur);
-  g.gain.setValueAtTime(vol || 0.05, t);
+  g.gain.setValueAtTime(vol, t);
   g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
   o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + dur);
 }
@@ -2412,11 +2687,253 @@ function sndCoin() { if (fxSndOk()) beep(1180, 0.07, "sine", 0.035, 1560); }
 function sndUpgrade() { beep(660, 0.1, "triangle", 0.07); setTimeout(function(){ beep(990, 0.14, "triangle", 0.07); }, 80); }
 function sndHurt() { if (fxSndOk()) beep(190, 0.22, "sawtooth", 0.08, 80); }
 
+/* ================= Música de fundo por mundo =================
+   Cada mundo tem a sua trilha em loop (4 compassos), gerada na hora
+   com WebAudio igual aos efeitos: nenhum arquivo de áudio, nada para
+   baixar e o mesmo código vale no navegador e no APK. O botão de som
+   (S.sound) é o geral; nas configurações da pausa a música tem
+   liga/desliga e volume próprios, separados dos efeitos. Começa no
+   primeiro toque/tecla (o navegador não deixa tocar antes disso),
+   pausa junto com o jogo (pausa, fim de jogo, anúncio, aba escondida)
+   e troca de tema com um fade curto ao trocar de mundo. Contra o
+   chefão ela abre um pouco o filtro e sobe levemente o volume.
+   Notação das trilhas: melodia = 64 passos (semicolcheias) com o
+   número MIDI da nota ou "." para silêncio; baixo = 16 passos por
+   compasso com o deslocamento em semitons da raiz do acorde (ou ".");
+   bateria = 16 caracteres por compasso, "x" toca e "." não. */
+function parseSteps(str, n) {
+  var parts = str.trim().split(/\s+/), out = [];
+  for (var i = 0; i < n; i++)
+    out.push(i < parts.length && parts[i] !== "." ? parseInt(parts[i], 10) : null);
+  return out;
+}
+var MUSIC_TRACKS = [
+  /* Mundo 1 — Campo Verde: marcha alegre em Dó maior, melodia de
+     flauta (triângulo), baixo "tum-pá" e bateria leve. */
+  { bpm: 116, filter: 3400,
+    melWave: "triangle", melGain: 0.16, melLen: 1.9,
+    bassWave: "triangle", bassGain: 0.20, bassLen: 3.6,
+    padWave: "triangle", padGain: 0.028, arp: 0,
+    kick: "x...x...x...x...", snare: "....x.......x...", hat: "x.x.x.x.x.x.x.x.",
+    kickGain: 0.38, snareGain: 0.14, hatGain: 0.045,
+    chords: [ { root: 36, notes: [60, 64, 67] }, { root: 43, notes: [59, 62, 67] },
+              { root: 45, notes: [57, 60, 64] }, { root: 41, notes: [57, 60, 65] } ],
+    bass: parseSteps("0 . . . 7 . . . 0 . . . 7 . 12 .", 16),
+    mel: parseSteps(
+      "72 . 76 . 79 . 76 . 72 . 74 . 76 . . . " +
+      "74 . 79 . 74 . 71 . 74 . 79 . 81 . 79 . " +
+      "76 . 81 . 76 . 72 . 76 . 74 . 72 . 69 . " +
+      "72 . 77 . 76 . 74 . 72 . 74 . 71 . 72 .", 64) },
+  /* Mundo 2 — Deserto: escala exótica (Ré com Mi bemol e Fá sustenido),
+     corda dedilhada, baixo sincopado e percussão de mão. */
+  { bpm: 96, filter: 2000,
+    melWave: "square", melGain: 0.085, melLen: 1.4,
+    bassWave: "triangle", bassGain: 0.18, bassLen: 2.6,
+    padWave: "triangle", padGain: 0.03, arp: 0,
+    kick: "x......x..x.....", snare: "....x.......x...", hat: "x..x..x.x..x..x.",
+    kickGain: 0.34, snareGain: 0.12, hatGain: 0.04,
+    chords: [ { root: 38, notes: [62, 65, 69] }, { root: 46, notes: [58, 62, 65] },
+              { root: 43, notes: [55, 58, 62] }, { root: 45, notes: [57, 61, 64] } ],
+    bass: parseSteps("0 . . . . . 0 . . . 0 . . . 7 .", 16),
+    mel: parseSteps(
+      "74 . . 75 78 . . 74 . . 75 . 74 . . . " +
+      "70 . . 74 77 . . 74 . . 72 . 70 . . . " +
+      "74 . . 75 78 . . 81 . . 78 . 75 . 74 . " +
+      "73 . . 76 73 . . 69 . . 73 . 74 . . .", 64) },
+  /* Mundo 3 — Neve: sininhos espaçados e arpejo de gelo sobre acordes
+     suaves, bem devagar e sem bateria. */
+  { bpm: 72, filter: 4200,
+    melWave: "sine", melGain: 0.14, melLen: 7,
+    bassWave: "sine", bassGain: 0.16, bassLen: 15,
+    padWave: "sine", padGain: 0.035,
+    arp: 2, arpWave: "sine", arpGain: 0.05, arpOct: 12,
+    kick: "................", snare: "................", hat: "................",
+    kickGain: 0, snareGain: 0, hatGain: 0,
+    chords: [ { root: 41, notes: [53, 57, 60, 64] }, { root: 36, notes: [55, 59, 60, 64] },
+              { root: 45, notes: [57, 60, 64, 67] }, { root: 43, notes: [55, 59, 62, 64] } ],
+    bass: parseSteps("0 . . . . . . . . . . . . . . .", 16),
+    mel: parseSteps(
+      "77 . . . 76 . . . 72 . . . . . . . " +
+      "76 . . . 74 . . . 71 . . . . . . . " +
+      "72 . . . 76 . . . 81 . . . 79 . . . " +
+      "79 . . . 74 . . . 76 . . . . . . .", 64) },
+  /* Mundo 4 — Vulcão: riff pesado em Mi menor, baixo serrilhado
+     martelando e bateria forte com chimbal em semicolcheias. */
+  { bpm: 132, filter: 1600,
+    melWave: "square", melGain: 0.08, melLen: 1.7,
+    bassWave: "sawtooth", bassGain: 0.16, bassLen: 1.8,
+    padWave: "sawtooth", padGain: 0, arp: 0,
+    kick: "x...x...x...x...", snare: "....x.......x...", hat: "xxxxxxxxxxxxxxxx",
+    kickGain: 0.55, snareGain: 0.20, hatGain: 0.035,
+    chords: [ { root: 40, notes: [52, 55, 59] }, { root: 40, notes: [52, 55, 59] },
+              { root: 36, notes: [48, 52, 55] }, { root: 38, notes: [50, 54, 57] } ],
+    bass: parseSteps("0 . 0 . 0 . 0 . 0 . 0 . 12 . 0 .", 16),
+    mel: parseSteps(
+      "76 . 76 79 . 76 74 . 76 . 76 81 . 79 76 . " +
+      "76 . 76 79 . 76 83 . 81 . 79 78 . 76 . . " +
+      "72 . 72 76 . 72 71 . 72 . 72 79 . 76 74 . " +
+      "74 . 74 78 . 74 73 . 74 . 74 81 . 79 78 .", 64) },
+  /* Mundo 5 — Espaço Neon: synthwave com arpejo serrilhado correndo,
+     baixo de oitavas e bateria eletrônica. */
+  { bpm: 118, filter: 2800,
+    melWave: "square", melGain: 0.10, melLen: 3.2,
+    bassWave: "sawtooth", bassGain: 0.15, bassLen: 1.9,
+    padWave: "sawtooth", padGain: 0.03,
+    arp: 1, arpWave: "sawtooth", arpGain: 0.055, arpOct: 12,
+    kick: "x...x...x...x...", snare: "....x.......x...", hat: "..x...x...x...x.",
+    kickGain: 0.50, snareGain: 0.16, hatGain: 0.05,
+    chords: [ { root: 45, notes: [57, 60, 64, 69] }, { root: 41, notes: [53, 57, 60, 65] },
+              { root: 36, notes: [55, 60, 64, 67] }, { root: 43, notes: [55, 59, 62, 67] } ],
+    bass: parseSteps("0 . 12 . 0 . 12 . 0 . 12 . 0 . 12 .", 16),
+    mel: parseSteps(
+      "76 . . . . . 79 . 81 . . . 79 . 76 . " +
+      "77 . . . . . 76 . 72 . . . . . . . " +
+      "76 . . . . . 79 . 84 . . . 79 . 76 . " +
+      "74 . . . . . 71 . 74 . . . . . . .", 64) }
+];
+var MUSIC_VOL = 0.42; /* volume geral da trilha, abaixo dos efeitos */
+var musicGain = null, musicFilter = null, musicTimer = null, noiseBuf = null;
+var musicOn = false, musicWorld = 0, musicStep = 0, musicNextT = 0, musicBoss = false;
+function musicShouldPlay() {
+  return S.sound && S.settings.music && S.settings.musicVol > 0 &&
+         !S.paused && !S.over && !document.hidden &&
+         !adPending && !interstitialPending;
+}
+function musicTargetVol() {
+  return MUSIC_VOL * (S.settings.musicVol / 100) * (bossRef ? 1.15 : 1);
+}
+/* Volume da música mudou nas configurações: se ela estiver tocando,
+   o novo volume entra na hora (na pausa ela já está em silêncio e o
+   volume novo vale ao continuar). */
+function applyMusicVolume() {
+  if (!AC || !musicGain || !musicOn) return;
+  musicGain.gain.setTargetAtTime(musicTargetVol(), AC.currentTime, 0.12);
+}
+/* Chamado no primeiro toque/tecla (e ao religar o som): cria o
+   contexto se precisar e liga o agendador da trilha. */
+function ensureMusic() {
+  if (!S.sound || !S.settings.music) return;
+  if (!AC) {
+    try { AC = new (window.AudioContext || window.webkitAudioContext)(); }
+    catch (e) { return; }
+  }
+  if (AC.state === "suspended") AC.resume();
+  if (!musicGain) {
+    musicFilter = AC.createBiquadFilter();
+    musicFilter.type = "lowpass"; musicFilter.frequency.value = 3000; musicFilter.Q.value = 0.4;
+    musicGain = AC.createGain(); musicGain.gain.value = 0;
+    musicFilter.connect(musicGain); musicGain.connect(AC.destination);
+  }
+  if (!musicTimer) { musicTimer = setInterval(musicTick, 80); musicTick(); }
+}
+function musicNote(midi, t, dur, type, vol, attack) {
+  var o = AC.createOscillator(), g = AC.createGain();
+  o.type = type;
+  o.frequency.setValueAtTime(440 * Math.pow(2, (midi - 69) / 12), t);
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(vol, t + (attack || 0.012));
+  g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  o.connect(g); g.connect(musicFilter);
+  o.start(t); o.stop(t + dur + 0.05);
+}
+function musicNoise(t, dur, vol, filterType, freq) {
+  if (!noiseBuf) {
+    noiseBuf = AC.createBuffer(1, AC.sampleRate, AC.sampleRate);
+    var d = noiseBuf.getChannelData(0);
+    for (var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+  }
+  var src = AC.createBufferSource(), f = AC.createBiquadFilter(), g = AC.createGain();
+  src.buffer = noiseBuf; src.loop = true;
+  f.type = filterType; f.frequency.value = freq;
+  g.gain.setValueAtTime(vol, t);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  src.connect(f); f.connect(g); g.connect(musicFilter);
+  src.start(t); src.stop(t + dur + 0.02);
+}
+function musicKick(t, vol) {
+  var o = AC.createOscillator(), g = AC.createGain();
+  o.type = "sine";
+  o.frequency.setValueAtTime(150, t);
+  o.frequency.exponentialRampToValueAtTime(45, t + 0.12);
+  g.gain.setValueAtTime(vol, t);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + 0.16);
+  o.connect(g); g.connect(musicFilter);
+  o.start(t); o.stop(t + 0.2);
+}
+function musicScheduleStep(track, step, t) {
+  var bar = (step / 16) | 0, s16 = step % 16, chord = track.chords[bar];
+  var stepDur = 60 / track.bpm / 4, i;
+  var mel = track.mel[step];
+  if (mel !== null) musicNote(mel, t, stepDur * track.melLen, track.melWave, track.melGain);
+  var b = track.bass[s16];
+  if (b !== null) musicNote(chord.root + b, t, stepDur * track.bassLen, track.bassWave, track.bassGain);
+  if (s16 === 0 && track.padGain)
+    for (i = 0; i < chord.notes.length; i++)
+      musicNote(chord.notes[i], t, stepDur * 16, track.padWave, track.padGain, 0.5);
+  if (track.arp && step % track.arp === 0) {
+    var seq = [0, 1, 2, 3, 2, 1];
+    var idx = seq[((step / track.arp) | 0) % seq.length] % chord.notes.length;
+    musicNote(chord.notes[idx] + track.arpOct, t, stepDur * track.arp * 1.6,
+              track.arpWave, track.arpGain);
+  }
+  if (track.kick.charAt(s16) === "x") musicKick(t, track.kickGain);
+  if (track.snare.charAt(s16) === "x") musicNoise(t, 0.12, track.snareGain, "bandpass", 1800);
+  if (track.hat.charAt(s16) === "x") musicNoise(t, 0.04, track.hatGain, "highpass", 7000);
+}
+/* Agendador: roda a cada 80 ms e agenda as notas dos próximos
+   ~0,28 s, então a trilha não engasga nem com o jogo acelerado. */
+function musicTick() {
+  if (!AC || !musicGain) return;
+  var now = AC.currentTime;
+  if (!musicShouldPlay()) {
+    if (musicOn) {
+      musicOn = false;
+      musicGain.gain.cancelScheduledValues(now);
+      musicGain.gain.setTargetAtTime(0, now, 0.08);
+    }
+    musicNextT = 0;
+    return;
+  }
+  if (AC.state === "suspended") AC.resume();
+  var track = MUSIC_TRACKS[S.world - 1];
+  if (!musicOn) {
+    musicOn = true; musicWorld = S.world; musicStep = 0;
+    musicNextT = now + 0.07; musicBoss = !!bossRef;
+    musicFilter.frequency.setTargetAtTime(track.filter * (musicBoss ? 1.5 : 1), now, 0.2);
+    musicGain.gain.cancelScheduledValues(now);
+    musicGain.gain.setTargetAtTime(musicTargetVol(), now, 0.3);
+  } else if (musicWorld !== S.world) {
+    /* Trocou de mundo: abaixa, troca o tema e volta subindo — as notas
+       já agendadas do tema antigo somem no fade. */
+    musicWorld = S.world; musicStep = 0;
+    if (musicNextT < now + 0.05) musicNextT = now + 0.05;
+    musicFilter.frequency.setTargetAtTime(track.filter * (bossRef ? 1.5 : 1), now, 0.3);
+    musicGain.gain.cancelScheduledValues(now);
+    musicGain.gain.setValueAtTime(Math.max(0.0001, musicGain.gain.value), now);
+    musicGain.gain.linearRampToValueAtTime(musicTargetVol() * 0.12, now + 0.18);
+    musicGain.gain.linearRampToValueAtTime(musicTargetVol(), now + 0.9);
+  } else if (musicBoss !== !!bossRef) {
+    musicBoss = !!bossRef;
+    musicFilter.frequency.setTargetAtTime(track.filter * (musicBoss ? 1.5 : 1), now, 0.4);
+    musicGain.gain.setTargetAtTime(musicTargetVol(), now, 0.4);
+  }
+  if (musicNextT < now - 0.1) musicNextT = now + 0.05; /* travou um pouco: pula o atraso */
+  while (musicNextT < now + 0.28) {
+    musicScheduleStep(track, musicStep, musicNextT);
+    musicNextT += 60 / track.bpm / 4;
+    musicStep = (musicStep + 1) % 64;
+  }
+}
+window.addEventListener("pointerdown", ensureMusic, true);
+window.addEventListener("keydown", ensureMusic, true);
+
 /* ================= Efeitos ================= */
 function burst(x, y, colors, n, power) {
   if (curSpeed >= 50) n = Math.min(n, 6); /* 100x: particulas enxutas */
+  var cap = 260;
+  if (qualidadeReduzida()) { n = Math.max(1, Math.ceil(n * 0.35)); cap = 90; }
   for (var i = 0; i < n; i++) {
-    if (particles.length > 260) return;
+    if (particles.length > cap) return;
     var a = Math.random() * 6.283, v = (0.3 + Math.random() * 0.7) * (power || 130);
     particles.push({
       x: x, y: y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 30,
@@ -2425,14 +2942,19 @@ function burst(x, y, colors, n, power) {
     });
   }
 }
-function floater(x, y, txt, color, size) {
+/* kind "dmg" = número de dano (tiro nos inimigos ou dano na base):
+   some quando a configuração de números de dano está desligada.
+   Moedas ganhas, melhorias e avisos continuam aparecendo. */
+function floater(x, y, txt, color, size, kind) {
+  if (kind === "dmg" && !S.settings.dmgNumbers) return;
   if (floaters.length > 26) floaters.shift();
-  floaters.push({ x: x, y: y, txt: txt, color: color, size: size || 14, t: 0 });
+  floaters.push({ x: x, y: y, txt: txt, color: color, size: size || 14, t: 0, kind: kind || "" });
 }
 function flyCoins(x, y, amount) {
   if (coinFly.length > 70) return; /* teto de moedas voando */
   var n = Math.min(5, 2 + Math.floor(amount / 6));
   if (curSpeed >= 50) n = Math.min(n, 2);
+  if (qualidadeReduzida()) n = Math.min(n, 2);
   for (var i = 0; i < n; i++) {
     coinFly.push({
       x: x + (Math.random() - 0.5) * 26, y: y + (Math.random() - 0.5) * 18,
@@ -2450,6 +2972,7 @@ function killEnemy(e) {
   if (e.type === "boss") {
     burst(e.x, e.y, ["#ffb03a", "#e33", "#555", "#ffd94d"], 70, 260);
     S.shake = Math.max(S.shake, 10); sndBoom(true);
+    vibrar([60, 40, 110], true); /* chefão derrotado */
     floater(e.x, e.y - 70, (e.major ? "👑 " : "") + e.name.toUpperCase() + " DERROTADO!", "#fff", 22);
     bossRef = null;
     /* Venceu o chefão do mundo na onda 10: desbloqueia o próximo mundo. */
@@ -2470,7 +2993,8 @@ function hurtBase(amount, x, y) {
   }
   S.hp = Math.max(0, S.hp - amount);
   S.shake = Math.max(S.shake, 7);
-  floater(x, y - 18, "-" + amount + " 🛡️", "#ff8a7a", 17);
+  vibrar(60); /* base levou dano (com trava contra sequência) */
+  floater(x, y - 18, "-" + amount + " 🛡️", "#ff8a7a", 17, "dmg");
   burst(x, y, ["#e33", "#f80", "#999"], 18, 170);
   sndHurt();
   if (curSpeed >= 50) { /* vida atualiza na hora; o resto, no fim do quadro */
@@ -2494,6 +3018,7 @@ function gameOver() {
   refreshReviveAdBtn(); /* botão de reviver com anúncio, conforme o estado da partida */
   document.getElementById("overOverlay").classList.add("show");
   sndBoom(true);
+  vibrar([90, 60, 140], true); /* a base caiu */
   /* Fim de jogo é pausa natural: se já deu 15 min de jogo desde o
      último anúncio automático, ele pode aparecer agora (nunca no
      meio da batalha). Depois que fecha, o reviver continua liberado. */
@@ -2825,7 +3350,7 @@ function update(dt) {
         bl.life = 1.6; bl.traveled = 0; bl.maxTravel = maxTravel;
         bullets.push(bl);
         fired = true;
-        if (particles.length < 150 && (pts.length <= 40 || s2 % 4 === 0)) particles.push({
+        if (!qualidadeReduzida() && particles.length < 150 && (pts.length <= 40 || s2 % 4 === 0)) particles.push({
           x: mx, y: my, vx: ca * 60, vy: sa * 60,
           life: 0.07, t: 0, r: 4.5 * form.scale + 1.5, c: "#ffe98a"
         });
@@ -2884,7 +3409,7 @@ function update(dt) {
           burst(hx, hy, ["#ffe98a", "#ffb03a"], S.soldiers > 60 ? 1 : 2, 70);
         if (crit || Math.random() < hitNumChance)
           floater(hitEn.x + (Math.random() - 0.5) * 18, hitEn.y - hitEn.r - 4,
-            crit ? dmg + "!" : "" + dmg, crit ? "#ffdf4d" : "rgba(255,255,255,.92)", crit ? 18 : 13);
+            crit ? dmg + "!" : "" + dmg, crit ? "#ffdf4d" : "rgba(255,255,255,.92)", crit ? 18 : 13, "dmg");
         if (hitEn.hp <= 0) { enemies.splice(hitIdx, 1); killEnemy(hitEn); }
       }
       dead = true;
@@ -2924,8 +3449,9 @@ function update(dt) {
         floater(e.x, e.y - e.r - 26, "🔥 FURIOSO!", "#ff7a1e", 24);
         burst(e.x, e.y, ["#ff7a1e", "#e33", "#ffd94d"], 34, 200);
         S.shake = Math.max(S.shake, 6); sndBoom(false);
+        vibrar(90, true); /* chefão furioso */
       }
-      if (e.enraged && particles.length < 240 && Math.random() < 0.5)
+      if (e.enraged && !qualidadeReduzida() && particles.length < 240 && Math.random() < 0.5)
         particles.push({ x: e.x + (Math.random() - 0.5) * 80, y: e.y + 30,
           vx: (Math.random() - 0.5) * 30, vy: -70 - Math.random() * 60,
           life: 0.5, t: 0, r: 4 + Math.random() * 4, c: Math.random() < 0.5 ? "#ff7a1e" : "#e33" });
@@ -3040,7 +3566,8 @@ function drawField() {
   for (var y = -stripe * 2 + off; y < H; y += stripe * 2) ctx.fillRect(0, y, W, stripe);
   if (wd.decor === "espaco") { /* estrelas fixas no céu escuro */
     ctx.fillStyle = "rgba(255,255,255,.85)";
-    for (var st = 0; st < 46; st++) {
+    var starN = qualidadeReduzida() ? 14 : 46;
+    for (var st = 0; st < starN; st++) {
       var sx = rand(st * 3.7) * W, sy = (rand(st * 9.1) * H + S.scroll * 0.35) % H;
       ctx.fillRect(sx, sy, rand(st) < 0.25 ? 2.4 : 1.4, rand(st) < 0.25 ? 2.4 : 1.4);
     }
@@ -3067,9 +3594,11 @@ function drawField() {
   ctx.fillStyle = wd.dash;
   var dashOff = S.scroll % 64;
   for (var dy = -64 + dashOff; dy < H; dy += 64) ctx.fillRect(W / 2 - 3, dy, 6, 34);
-  /* Decorações do mundo nas laterais (determinístico pelo rolamento) */
+  /* Decorações do mundo nas laterais (determinístico pelo rolamento).
+     Na qualidade reduzida elas somem: estrada, faixas e linha de
+     defesa (o que importa para jogar) continuam iguais. */
   var seg = 92, base = Math.floor(S.scroll / seg);
-  for (var s = -1; s < H / seg + 2; s++) {
+  if (!qualidadeReduzida()) for (var s = -1; s < H / seg + 2; s++) {
     var idx = base + s, yy = s * seg + (S.scroll % seg) - seg;
     for (var side = 0; side < 2; side++) {
       var r1 = rand(idx * 2 + side * 57);
@@ -3207,12 +3736,14 @@ function drawSoldier(x, y, team, scale, phase, flash, aim) {
   var dir = up ? -1 : 1;
   /* Esquadrão grande = soldados pequenos: desenho simplificado (menos
      formas por soldado) para 100 deles não pesarem no celular. */
-  var simple = scale < 0.72;
+  var simple = scale < 0.72 || qualidadeReduzida();
   var bob = Math.sin(S.time * 9 + phase) * 1.6;
   ctx.save(); ctx.translate(x, y + bob * 0.4); ctx.scale(scale, scale);
-  /* sombra */
-  ctx.fillStyle = "rgba(0,0,0,.25)";
-  ctx.beginPath(); ctx.ellipse(2, 15, 13, 5, 0, 0, 6.29); ctx.fill();
+  /* sombra (fora na qualidade reduzida) */
+  if (!qualidadeReduzida()) {
+    ctx.fillStyle = "rgba(0,0,0,.25)";
+    ctx.beginPath(); ctx.ellipse(2, 15, 13, 5, 0, 0, 6.29); ctx.fill();
+  }
   var wd = world();
   /* Jogador veste as cores da tropa do mundo atual; inimigos, as deles. */
   var body = up ? wd.tBody : wd.eBody;
@@ -3451,7 +3982,10 @@ function drawSquadBatch(form) {
 }
 function draw() {
   ctx.save();
-  if (S.shake > 0) ctx.translate((Math.random() - 0.5) * S.shake, (Math.random() - 0.5) * S.shake);
+  /* Tremida de tela desligada nas configurações: sem deslocamento,
+     mesmo com S.shake acumulado pelo dano/chefão. */
+  if (S.shake > 0 && S.settings.shake)
+    ctx.translate((Math.random() - 0.5) * S.shake, (Math.random() - 0.5) * S.shake);
   drawField();
 
   /* Linha pontilhada leve mostrando até onde o tiro alcança. Com os
@@ -3520,8 +4054,10 @@ function draw() {
   ctx.lineCap = "round";
   for (var tb = 0; tb < sniperTracers.length; tb++) {
     var tc = sniperTracers[tb], ta = Math.max(0, 1 - tc.t / tc.life);
-    ctx.strokeStyle = "rgba(255,150,40," + (0.55 * ta) + ")"; ctx.lineWidth = 4.5;
-    ctx.beginPath(); ctx.moveTo(tc.x1, tc.y1); ctx.lineTo(tc.x2, tc.y2); ctx.stroke();
+    if (!qualidadeReduzida()) { /* brilho externo do rastro */
+      ctx.strokeStyle = "rgba(255,150,40," + (0.55 * ta) + ")"; ctx.lineWidth = 4.5;
+      ctx.beginPath(); ctx.moveTo(tc.x1, tc.y1); ctx.lineTo(tc.x2, tc.y2); ctx.stroke();
+    }
     ctx.strokeStyle = "rgba(255,246,200," + (0.95 * ta) + ")"; ctx.lineWidth = 1.8;
     ctx.beginPath(); ctx.moveTo(tc.x1, tc.y1); ctx.lineTo(tc.x2, tc.y2); ctx.stroke();
   }
@@ -3529,13 +4065,15 @@ function draw() {
   /* balas com rastro, desenhadas em lote (3 traços no total, mesmo com
      centenas de balas vivas); bala fundida de vários soldados é mais grossa */
   ctx.lineCap = "round";
-  ctx.strokeStyle = "rgba(255,170,40,.55)"; ctx.lineWidth = 5;
-  ctx.beginPath();
-  for (var b = 0; b < bullets.length; b++) {
-    var bl = bullets[b];
-    ctx.moveTo(bl.x - bl.vx * 0.03, bl.y - bl.vy * 0.03); ctx.lineTo(bl.x, bl.y);
+  if (!qualidadeReduzida()) { /* rastro largo das balas */
+    ctx.strokeStyle = "rgba(255,170,40,.55)"; ctx.lineWidth = 5;
+    ctx.beginPath();
+    for (var b = 0; b < bullets.length; b++) {
+      var bl = bullets[b];
+      ctx.moveTo(bl.x - bl.vx * 0.03, bl.y - bl.vy * 0.03); ctx.lineTo(bl.x, bl.y);
+    }
+    ctx.stroke();
   }
-  ctx.stroke();
   ctx.strokeStyle = "#fff3b0"; ctx.lineWidth = 2.4;
   ctx.beginPath();
   for (var b2 = 0; b2 < bullets.length; b2++) {
@@ -3577,17 +4115,27 @@ function draw() {
     var fl = floaters[f];
     ctx.globalAlpha = Math.max(0, 1 - fl.t / 0.85);
     ctx.font = "900 " + fl.size + "px system-ui";
-    ctx.lineWidth = 3.5; ctx.strokeStyle = "rgba(0,0,0,.55)";
-    ctx.strokeText(fl.txt, fl.x, fl.y);
+    if (!qualidadeReduzida()) { /* contorno do texto flutuante */
+      ctx.lineWidth = 3.5; ctx.strokeStyle = "rgba(0,0,0,.55)";
+      ctx.strokeText(fl.txt, fl.x, fl.y);
+    }
     ctx.fillStyle = fl.color; ctx.fillText(fl.txt, fl.x, fl.y);
   }
   ctx.globalAlpha = 1;
   ctx.restore();
 
-  /* vinheta leve */
-  var g = ctx.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.45, W / 2, H / 2, Math.max(W, H) * 0.78);
-  g.addColorStop(0, "rgba(0,0,0,0)"); g.addColorStop(1, "rgba(10,25,12,.28)");
-  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  /* clarão da bomba por cima de tudo (mais fraco na qualidade reduzida) */
+  if (bombFlash > 0) {
+    ctx.fillStyle = "rgba(255,190,90," +
+      (bombFlash * (qualidadeReduzida() ? 0.35 : 0.72)).toFixed(3) + ")";
+    ctx.fillRect(0, 0, W, H);
+  }
+  /* vinheta leve (fora na qualidade reduzida: gradiente por quadro) */
+  if (!qualidadeReduzida()) {
+    var g = ctx.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.45, W / 2, H / 2, Math.max(W, H) * 0.78);
+    g.addColorStop(0, "rgba(0,0,0,0)"); g.addColorStop(1, "rgba(10,25,12,.28)");
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  }
 }
 
 /* ================= Menu / HUD ================= */
@@ -3730,6 +4278,7 @@ function updateMenu(force) {
     "Máx " + baseMaxHp() + " ❤️";
   el.pauseBtn.innerHTML = S.paused ? ICON_PLAY : ICON_PAUSE;
   el.soundBtn.innerHTML = S.sound ? ICON_SND_ON : ICON_SND_OFF;
+  if (typeof refreshBombBtn === "function") refreshBombBtn();
   /* custos/disabled podem ter mudado com o nível */
   refreshUpButtons();
 }
@@ -4231,11 +4780,125 @@ document.addEventListener("visibilitychange", function () {
 refreshAdBtn(); /* ao abrir já mostra a contagem se a espera ainda vale */
 refreshReviveAdBtn();
 
-/* ================= Pausa / som / reinício ================= */
+/* ================= Pausa / configurações / som / reinício ================= */
+/* Área de configurações dentro do menu de pausa: cada controle muda
+   S.settings (ou S.sound, o geral), salva na hora e já vale no jogo.
+   Feedback e Privacidade também moram aqui: abrir um deles mostra a
+   janela por cima da pausa e fechar volta para a pausa, sem retomar
+   a partida sozinho. */
+var cfgEls = {};
+["cfgSound","cfgMusic","cfgMusicVol","cfgMusicVolVal","cfgSfxVol","cfgSfxVolVal",
+ "cfgVibration","cfgVibrationNote","cfgShake","cfgDmgNumbers",
+ "cfgQualityNormal","cfgQualityReduced",
+ "cfgMusicRow","cfgMusicVolRow","cfgSfxVolRow"].forEach(function (id) {
+  cfgEls[id] = document.getElementById(id);
+});
+function renderSettings() {
+  var st = S.settings;
+  function sw(btn, on) {
+    btn.classList.toggle("on", !!on);
+    btn.setAttribute("aria-checked", on ? "true" : "false");
+  }
+  sw(cfgEls.cfgSound, S.sound);
+  sw(cfgEls.cfgMusic, st.music);
+  sw(cfgEls.cfgVibration, st.vibration);
+  sw(cfgEls.cfgShake, st.shake);
+  sw(cfgEls.cfgDmgNumbers, st.dmgNumbers);
+  cfgEls.cfgMusicVol.value = st.musicVol;
+  cfgEls.cfgMusicVolVal.textContent = st.musicVol + "%";
+  cfgEls.cfgSfxVol.value = st.sfxVol;
+  cfgEls.cfgSfxVolVal.textContent = st.sfxVol + "%";
+  cfgEls.cfgQualityNormal.setAttribute("aria-pressed", st.quality === "normal" ? "true" : "false");
+  cfgEls.cfgQualityReduced.setAttribute("aria-pressed", st.quality === "reduzida" ? "true" : "false");
+  /* Sem suporte a vibração, o interruptor fica desativado e o aviso
+     explica (a preferência guardada continua valendo em aparelho
+     que suporte). */
+  var vibOk = podeVibrar();
+  cfgEls.cfgVibration.disabled = !vibOk;
+  cfgEls.cfgVibrationNote.classList.toggle("show", !vibOk);
+  /* Linhas apagadas quando o que manda nelas está desligado
+     (continuam editáveis: o valor fica pronto para quando religar). */
+  cfgEls.cfgMusicRow.classList.toggle("cfgDim", !S.sound);
+  cfgEls.cfgMusicVolRow.classList.toggle("cfgDim", !S.sound || !st.music);
+  cfgEls.cfgSfxVolRow.classList.toggle("cfgDim", !S.sound);
+}
+var cfgSaveTimer = null;
+function saveSettingsSoon() {
+  if (cfgSaveTimer) clearTimeout(cfgSaveTimer);
+  cfgSaveTimer = setTimeout(function () { cfgSaveTimer = null; save(); }, 250);
+}
+function bindCfgSwitch(btn, get, set) {
+  btn.addEventListener("click", function () {
+    set(!get());
+    save(); renderSettings(); updateMenu(true);
+  });
+}
+bindCfgSwitch(cfgEls.cfgSound,
+  function () { return S.sound; },
+  function (on) {
+    S.sound = on;
+    if (on) { ensureMusic(); sndUpgrade(); }
+  });
+bindCfgSwitch(cfgEls.cfgMusic,
+  function () { return S.settings.music; },
+  function (on) {
+    S.settings.music = on;
+    if (on) ensureMusic(); /* na pausa a música espera: entra ao continuar */
+  });
+bindCfgSwitch(cfgEls.cfgVibration,
+  function () { return S.settings.vibration; },
+  function (on) {
+    S.settings.vibration = on;
+    if (on) vibrar(35, true); /* toque de confirmação */
+  });
+bindCfgSwitch(cfgEls.cfgShake,
+  function () { return S.settings.shake; },
+  function (on) {
+    S.settings.shake = on;
+    if (!on) S.shake = 0;
+  });
+bindCfgSwitch(cfgEls.cfgDmgNumbers,
+  function () { return S.settings.dmgNumbers; },
+  function (on) {
+    S.settings.dmgNumbers = on;
+    if (!on) floaters = floaters.filter(function (f) { return f.kind !== "dmg"; });
+  });
+cfgEls.cfgMusicVol.addEventListener("input", function () {
+  S.settings.musicVol = Math.min(100, Math.max(0, Math.round(Number(this.value) || 0)));
+  cfgEls.cfgMusicVolVal.textContent = S.settings.musicVol + "%";
+  if (S.settings.musicVol > 0) ensureMusic();
+  applyMusicVolume();
+  saveSettingsSoon();
+});
+cfgEls.cfgMusicVol.addEventListener("change", function () { save(); renderSettings(); });
+cfgEls.cfgSfxVol.addEventListener("input", function () {
+  S.settings.sfxVol = Math.min(100, Math.max(0, Math.round(Number(this.value) || 0)));
+  cfgEls.cfgSfxVolVal.textContent = S.settings.sfxVol + "%";
+  saveSettingsSoon();
+});
+cfgEls.cfgSfxVol.addEventListener("change", function () {
+  save(); renderSettings();
+  sndCoin(); /* amostra do volume novo (muda se geral desligado ou 0%) */
+});
+function setQuality(q) {
+  if (S.settings.quality === q) return;
+  S.settings.quality = q;
+  if (q === "reduzida") {
+    if (particles.length > 90) particles.length = 90;
+    if (coinFly.length > 24) coinFly.length = 24;
+  }
+  resize(); /* resolução do canvas acompanha a qualidade na hora */
+  save(); renderSettings();
+}
+cfgEls.cfgQualityNormal.addEventListener("click", function () { setQuality("normal"); });
+cfgEls.cfgQualityReduced.addEventListener("click", function () { setQuality("reduzida"); });
+renderSettings();
+
 function setPaused(p) {
   if (S.over) p = false;
   S.paused = p;
   document.getElementById("pauseOverlay").classList.toggle("show", p);
+  if (p) renderSettings(); /* configurações sempre como estão salvas */
   if (p) document.getElementById("pauseInfo").innerHTML =
     world().ico + " Mundo <b>" + S.world + " — " + world().name + "</b> · Onda <b>" + S.wave + "</b><br>" +
     "Recorde neste mundo: onda <b>" + S.bestWave + "</b>" +
@@ -4252,8 +4915,8 @@ document.getElementById("resumeBtn").addEventListener("click", function () { set
 document.getElementById("restartBtn").addEventListener("click", function () { newRun(); });
 document.getElementById("againBtn").addEventListener("click", function () { audio(); newRun(); });
 el.soundBtn.addEventListener("click", function () {
-  S.sound = !S.sound; save(); updateMenu(true);
-  if (S.sound) sndUpgrade();
+  S.sound = !S.sound; save(); updateMenu(true); renderSettings();
+  if (S.sound) { ensureMusic(); sndUpgrade(); } /* religa o geral: música e efeitos nos volumes escolhidos */
 });
 var wipeArmed = false, wipeTimer = null;
 document.getElementById("wipeBtn").addEventListener("click", function () {
@@ -4271,6 +4934,99 @@ document.getElementById("wipeBtn").addEventListener("click", function () {
      senão volta do anúncio direto na tela de pausa. */
   if (document.hidden && !S.over && !S.paused && !adPending && !interstitialPending) setPaused(true);
 });
+
+/* ================= Bomba (1000 moedas) =================
+   Botão no menu de baixo, ao lado da loja e do anúncio. No jogo
+   completo, com moedas suficientes, desconta exatamente 1000
+   moedas do mundo atual e elimina TODOS os inimigos visíveis na
+   tela, incluindo mini-chefão e chefão (escudo não protege).
+   Quem ainda não entrou na tela e a fila da onda continuam: a onda
+   só completa quando a fila acaba e a tela limpa, igual ao normal.
+   As mortes são normais (killEnemy): moedas/recompensas, contagem
+   de derrotados e vencer o chefão desbloqueia/completa como uma
+   vitória comum. Sem 1000 moedas não desconta nada e avisa quantas
+   faltam. Não funciona pausado, com janela aberta, em anúncio, na
+   tela de fim de jogo nem na transição de mundo (botão desativado
+   nesses estados). Na demonstração o botão continua visível, mas
+   pressionar só mostra "Baixe o jogo para comprar": não desconta
+   moedas nem elimina inimigos. Som, vibração e tremida seguem as
+   configurações da pausa. */
+var BOMB_COST = 1000;
+var bombBtn = document.getElementById("bombBtn");
+var bombUiCache = "";
+function bombBlocked() {
+  return S.paused || S.over || modalOpen || worldLoading ||
+         (typeof adPending !== "undefined" && adPending) ||
+         (typeof interstitialPending !== "undefined" && interstitialPending);
+}
+function refreshBombBtn() {
+  if (!bombBtn) return;
+  var blocked = bombBlocked();
+  var faltam = S.infCoins ? 0 : Math.max(0, BOMB_COST - S.coins);
+  var key = (blocked ? 1 : 0) + "|" + faltam + "|" + (DEMO ? 1 : 0);
+  if (key === bombUiCache) return;
+  bombUiCache = key;
+  bombBtn.disabled = blocked;
+  bombBtn.classList.toggle("cantAfford", !DEMO && faltam > 0);
+  bombBtn.title = DEMO
+    ? "Baixe o jogo para comprar"
+    : faltam > 0
+      ? "Faltam " + faltam.toLocaleString("pt-BR") + " moedas para a bomba"
+      : "Elimina todos os inimigos da tela, até o chefão, por 1000 moedas";
+}
+function launchBomb() {
+  audio(); hideHint();
+  if (bombBlocked()) return; /* pausado/janela/anúncio/fim/transição: nada acontece */
+  if (DEMO) {
+    showBanner("🔒 Baixe o jogo para comprar", 3000);
+    bombBtn.classList.remove("shakeX");
+    void bombBtn.offsetWidth;
+    bombBtn.classList.add("shakeX");
+    beep(220, 0.18, "sawtooth", 0.06, 140);
+    return;
+  }
+  if (!S.infCoins && S.coins < BOMB_COST) {
+    var faltam = BOMB_COST - S.coins;
+    showBanner("💣 Faltam " + faltam.toLocaleString("pt-BR") + " moedas\nA bomba custa 1000 🪙", 2600);
+    bombBtn.classList.remove("shakeX");
+    void bombBtn.offsetWidth;
+    bombBtn.classList.add("shakeX");
+    beep(220, 0.18, "sawtooth", 0.06, 140);
+    return;
+  }
+  /* Só quem está visível na tela morre; quem vem acima dela e a
+     fila da onda continuam vindo. */
+  var targets = enemies.filter(function (e) {
+    return e.hp > 0 && e.y + e.r > 0 && e.y - e.r < H &&
+           e.x + e.r > 0 && e.x - e.r < W;
+  });
+  if (!targets.length) {
+    showBanner("💣 Nenhum inimigo na tela agora", 2000);
+    return; /* sem alvo, sem desconto */
+  }
+  if (!S.infCoins) S.coins -= BOMB_COST; /* exatamente 1000 do mundo atual */
+  enemies = enemies.filter(function (e) { return targets.indexOf(e) < 0; });
+  if (bossRef && targets.indexOf(bossRef) >= 0) bossRef = null;
+  /* Explosão grande na tela inteira, respeitando som/vibração/
+     tremida/qualidade das configurações. */
+  bombFlash = 1;
+  S.shake = Math.max(S.shake, 14);
+  vibrar([90, 50, 160], true);
+  sndBoom(true);
+  beep(65, 0.7, "sawtooth", 0.14, 32);
+  var rg = roadGeom();
+  for (var i = 0; i < 8; i++)
+    burst(rg.x + Math.random() * rg.w, H * (0.12 + Math.random() * 0.62),
+          ["#ffb03a", "#e4573d", "#ffd94d", "#555"], 26, 320);
+  burst(W / 2, H * 0.4, ["#fff3b0", "#ffb03a", "#e33"], 46, 380);
+  floater(W / 2, H * 0.3, "💣 -1000 🪙", "#ffb03a", 26);
+  /* Mortes normais: recompensas e vitória sobre o chefão valem. */
+  for (var t = 0; t < targets.length; t++) killEnemy(targets[t]);
+  save(); updateMenu(true); refreshBombBtn();
+  if (!modalOpen) showBanner("💣 BOMBA!\n-1000 moedas 🪙", 1800);
+}
+bombBtn.addEventListener("click", launchBomb);
+refreshBombBtn();
 
 /* ================= Controles ================= */
 /* Soldados fixos: tocar na tela só liga o som e some a dica; nada se move. */
@@ -4752,7 +5508,7 @@ function apagarDadosLocais(opcoes) {
   S.world = 1; S.unlockedWorld = 1; S.rebirths = 0; S.clearedFinal = false;
   S.usedCodes = []; S.worldStates = {}; /* progresso de todos os mundos */
   S.shopEmail = ""; S.creditedOrders = []; S.shopPending = null; /* loja */
-  if (opcoes.reiniciarSom) S.sound = true;
+  if (opcoes.reiniciarSom) { S.sound = true; S.settings = defaultSettings(); }
   if (!opcoes.manterDev) { S.dev = false; S.infCoins = false; S.invincible = false; }
   S.boostTime = 0; S.devSpeed = 1; S.devEnemiesPerWave = null;
   S.lastAdRewardAt = 0; S.adPlaySeconds = 0;
@@ -4784,6 +5540,7 @@ function apagarDadosLocais(opcoes) {
   save(); /* estado inicial gravado imediatamente, também via AndroidSave */
   refreshCodeBtn(); refreshAdBtn(); refreshReviveAdBtn(); refreshUpButtons();
   if (typeof refreshSpeedUI === "function") refreshSpeedUI();
+  renderSettings(); resize(); /* qualidade pode ter voltado ao normal */
   newRun();
   save(); /* confirma o estado inicial depois de remontar a partida */
   updateMenu(true);
@@ -5943,6 +6700,7 @@ initPrivacidade(); /* aviso de privacidade antes de anúncio/atualização; com 
 var lastT = performance.now();
 function frame(now) {
   requestAnimationFrame(frame);
+  refreshBombBtn(); /* desativado em pausa/janela/anúncio/fim/transição */
   var dt = Math.max(0, Math.min(0.05, (now - lastT) / 1000));
   lastT = now;
   if (!S.paused && !S.over && !modalOpen && !interstitialPending && !worldLoading) {
@@ -5965,7 +6723,10 @@ function frame(now) {
     tickAdClock(dt); /* relógio do anúncio automático: só tempo de jogo de verdade */
     curSpeed = gameSpeed();
   }
-  else if (!worldLoading) { /* efeitos continuam na tela de fim de jogo; no carregamento de mundo ficam congelados atrás da tela */
+  if (bombFlash > 0) bombFlash = Math.max(0, bombFlash - dt * 2.2);
+  if (!S.paused && !S.over && !modalOpen && !interstitialPending && !worldLoading) {
+    /* jogo rodando: partículas já avançam no update */
+  } else if (!worldLoading) { /* efeitos continuam na tela de fim de jogo; no carregamento de mundo ficam congelados atrás da tela */
     for (var p = particles.length - 1; p >= 0; p--) {
       var pa = particles[p]; pa.t += dt;
       pa.x += pa.vx * dt; pa.y += pa.vy * dt; pa.vy += 260 * dt;
