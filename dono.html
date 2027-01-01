@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>🔒 Feedbacks do dono — Exército de Equipe</title>
+<style>
+  *{box-sizing:border-box}body{margin:0;padding:20px 14px 40px;min-height:100dvh;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:linear-gradient(180deg,#1e3325,#0d1a12);color:#eaf3df}
+  main{max-width:640px;margin:0 auto}h1{font-size:26px;font-weight:900;margin:0 0 4px}.sub{color:#b9d2a8;margin:0 0 18px;line-height:1.5}
+  .card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:18px;margin-bottom:12px}
+  label{display:block;font-weight:800;margin:0 0 6px}input{width:100%;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:#122419;color:#eaf3df;font:inherit}
+  button{width:100%;margin-top:14px;border:0;border-radius:12px;padding:13px;background:linear-gradient(180deg,#b8e356,#7fbf2e);color:#17300f;font:inherit;font-weight:900;cursor:pointer}
+  .status{min-height:24px;font-weight:700;color:#b9d2a8}.meta{color:#b9d2a8;font-size:14px}.msg{white-space:pre-wrap;word-break:break-word;margin:8px 0 0}
+</style>
+</head>
+<body>
+<main>
+  <h1>🔒 Feedbacks do dono</h1>
+  <p class="sub">Só quem sabe a senha do dono consegue ver. Os feedbacks continuam privados, sem página pública.</p>
+  <form class="card" id="form">
+    <label for="senha">Senha do dono</label>
+    <input id="senha" type="password" autocomplete="current-password" required>
+    <button type="submit" id="btn">Ver feedbacks</button>
+    <p class="status" id="status" role="status"></p>
+  </form>
+  <div id="lista"></div>
+</main>
+<script>
+(function(){
+  var form=document.getElementById("form"),btn=document.getElementById("btn"),
+      status=document.getElementById("status"),lista=document.getElementById("lista");
+  function estrelas(n){return n?("★".repeat(n)+"☆".repeat(5-n)):"sem avaliação";}
+  function mostrar(feedbacks){
+    lista.textContent="";
+    if(!feedbacks.length){
+      var v=document.createElement("div");v.className="card";v.textContent="Nenhum feedback ainda.";lista.appendChild(v);return;
+    }
+    feedbacks.forEach(function(f){
+      var card=document.createElement("div");card.className="card";
+      var meta=document.createElement("div");meta.className="meta";
+      var data=f.criadoEm?new Date(f.criadoEm).toLocaleString("pt-BR"):"";
+      meta.textContent=(f.nome||"Jogador")+" · "+estrelas(f.avaliacao)+(f.versao?" · versão "+f.versao:"")+(data?" · "+data:"");
+      var msg=document.createElement("p");msg.className="msg";msg.textContent=f.mensagem||"";
+      card.appendChild(meta);card.appendChild(msg);lista.appendChild(card);
+    });
+  }
+  form.addEventListener("submit",function(e){
+    e.preventDefault();
+    btn.disabled=true;status.textContent="Conferindo a senha…";
+    fetch("https://dancing-cannoli-bea17c.netlify.app/.netlify/functions/feedbacks-dono",{headers:{"X-Senha-Dono":document.getElementById("senha").value}})
+      .then(function(r){return r.json().then(function(d){return{ok:r.ok,d:d};});})
+      .then(function(res){
+        if(!res.ok){status.textContent=res.d.erro||"Não deu certo. Tenta de novo.";return;}
+        status.textContent=res.d.feedbacks.length+" feedback(s).";
+        mostrar(res.d.feedbacks);
+      })
+      .catch(function(){status.textContent="Sem conexão agora. Tenta de novo.";})
+      .finally(function(){btn.disabled=false;});
+  });
+})();
+</script>
+</body>
+</html>
