@@ -1317,7 +1317,7 @@
   <div class="sheet privacySheet">
     <button type="button" class="privacyCloseBtn" id="privacyCloseBtn" aria-label="Fechar a privacidade" title="Fechar">✕</button>
     <h2 id="privacyTitle">🔒 Privacidade</h2>
-    <p class="sub">Exército de Equipe · versão 1.30 · atualizado em 30/12/2026. Explicação simples, sem juridiquês.</p>
+    <p class="sub">Exército de Equipe · versão 1.31 · atualizado em 30/12/2026. Explicação simples, sem juridiquês.</p>
 
     <h3>Quem cuida do jogo</h3>
     <p>O responsável pelo Exército de Equipe cuida deste jogo e desta explicação. O jogo <b>não tem conta nem login</b> e não pede localização, câmera, microfone, contatos nem fotos.</p>
@@ -1642,7 +1642,7 @@ const LOJA_SERVIDOR_URL = "";
    URL do arquivo de versão (JSON) hospedado no GitHub Pages
    (esquadrao-infinito.github.io/esquadrao-infinito/).
    Formato esperado do arquivo:
-     { "versao": "1.30", "codigo": 31, "html": "jogo.html",
+     { "versao": "1.31", "codigo": 32, "html": "jogo.html",
        "assinatura": "<base64>" }
    O campo "html" pode ser relativo (ou nem vir, aí vale
    "jogo.html", na mesma pasta do GitHub Pages): ele é resolvido contra o endereço do
@@ -1664,8 +1664,8 @@ const LOJA_SERVIDOR_URL = "";
    aviso de privacidade.
    ============================================================ */
 const ATUALIZACAO_URL = "https://esquadrao-infinito.github.io/esquadrao-infinito/versao.json";
-const VERSAO_ATUAL = "1.30";
-const CODIGO_ATUAL = 31;
+const VERSAO_ATUAL = "1.31";
+const CODIGO_ATUAL = 32;
 /* Chave PÚBLICA de verificação da atualização (pode ficar no código;
    a chave privada que assina nunca entra no jogo). */
 const UPDATE_PUBLIC_KEY_JWK = {"kty":"EC","x":"7IPq0J6eLYbvufq3ItZYYee8-GZdKO15ik5Njd678yE","y":"NiZg5_gx1SRnxAoff2bOfQJR4QTJokMIsLN6gY-GIRg","crv":"P-256"};
@@ -2583,7 +2583,11 @@ function startWave(n) {
 }
 function enemyStats(type, major) {
   var w = S.wave, wd = world();
-  var scale = (1 + (w - 1) * 0.22) * Math.pow(1.06, w - 1) * wd.hpMul;
+  /* Balanceamento 1.31: só a vida cresce mais rápido depois da onda 10
+     (x1.045 por onda extra), para os inimigos chegarem nos soldados
+     nas ondas altas. Ondas 1-10 iguais; dano/velocidade/moedas iguais. */
+  var vidaExtra = Math.pow(1.045, Math.max(0, w - 10));
+  var scale = (1 + (w - 1) * 0.22) * Math.pow(1.06, w - 1) * wd.hpMul * vidaExtra;
   if (type === "runner")  return { hp: 11 * scale, speed: (94 + w * 2.5) * wd.spdMul, r: 14,
     coins: Math.round((5 + Math.floor(w / 2)) * wd.coinMul), dmg: Math.round(6 * wd.dmgMul) };
   if (type === "armored") return { hp: 78 * scale, speed: (32 + w) * wd.spdMul, r: 21,
@@ -2596,7 +2600,7 @@ function enemyStats(type, major) {
        base 55 / 75 antes do dmgMul do mundo (teto 400 mantido) e
        recompensa justa: 180+12xonda / 500 antes do coinMul. */
     return {
-      hp: (major ? 4000 : 1000) * wd.hpMul * extra,
+      hp: (major ? 4000 : 1000) * wd.hpMul * extra * vidaExtra,
       speed: wd.bossSpeed * (major ? 0.92 : 1.08),
       r: major ? 58 : 46,
       coins: Math.round((major ? 500 : 180 + w * 12) * wd.coinMul),
