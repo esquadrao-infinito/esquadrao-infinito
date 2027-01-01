@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
 <meta name="color-scheme" content="dark" />
 <link rel="icon" href="data:," />
-<meta name="description" content="Exército de Equipe: jogo de tiro em português com soldados, 6 mundos, chefões, melhorias com moedas e Rebirth." />
+<meta name="description" content="Exército de Equipe: jogo de tiro em português com soldados, 5 mundos, chefões, melhorias com moedas e Rebirth." />
 <title>Exército de Equipe</title>
 <style>
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -1317,7 +1317,7 @@
   <div class="sheet privacySheet">
     <button type="button" class="privacyCloseBtn" id="privacyCloseBtn" aria-label="Fechar a privacidade" title="Fechar">✕</button>
     <h2 id="privacyTitle">🔒 Privacidade</h2>
-    <p class="sub">Exército de Equipe · versão 1.31 · atualizado em 31/12/2026. Explicação simples, sem juridiquês.</p>
+    <p class="sub">Exército de Equipe · versão 1.30 · atualizado em 30/12/2026. Explicação simples, sem juridiquês.</p>
 
     <h3>Quem cuida do jogo</h3>
     <p>O responsável pelo Exército de Equipe cuida deste jogo e desta explicação. O jogo <b>não tem conta nem login</b> e não pede localização, câmera, microfone, contatos nem fotos.</p>
@@ -1584,7 +1584,6 @@
         <button class="devBtn plain" data-dev-world="3">3 ❄️</button>
         <button class="devBtn plain" data-dev-world="4">4 🌋</button>
         <button class="devBtn plain" data-dev-world="5">5 🚀</button>
-        <button class="devBtn plain" data-dev-world="6">6 💎</button>
       </div>
       <div class="devRow">
         <button class="devBtn gold" id="devUnlockAll">🔓 Desbloquear todos os mundos</button>
@@ -1643,7 +1642,7 @@ const LOJA_SERVIDOR_URL = "";
    URL do arquivo de versão (JSON) hospedado no GitHub Pages
    (esquadrao-infinito.github.io/esquadrao-infinito/).
    Formato esperado do arquivo:
-     { "versao": "1.31", "codigo": 32, "html": "jogo.html",
+     { "versao": "1.30", "codigo": 31, "html": "jogo.html",
        "assinatura": "<base64>" }
    O campo "html" pode ser relativo (ou nem vir, aí vale
    "jogo.html", na mesma pasta do GitHub Pages): ele é resolvido contra o endereço do
@@ -1665,20 +1664,20 @@ const LOJA_SERVIDOR_URL = "";
    aviso de privacidade.
    ============================================================ */
 const ATUALIZACAO_URL = "https://esquadrao-infinito.github.io/esquadrao-infinito/versao.json";
-const VERSAO_ATUAL = "1.31";
-const CODIGO_ATUAL = 32;
+const VERSAO_ATUAL = "1.30";
+const CODIGO_ATUAL = 31;
 /* Chave PÚBLICA de verificação da atualização (pode ficar no código;
    a chave privada que assina nunca entra no jogo). */
 const UPDATE_PUBLIC_KEY_JWK = {"kty":"EC","x":"7IPq0J6eLYbvufq3ItZYYee8-GZdKO15ik5Njd678yE","y":"NiZg5_gx1SRnxAoff2bOfQJR4QTJokMIsLN6gY-GIRg","crv":"P-256"};
 /* ============================================================
    MODO DEMONSTRAÇÃO (site de download): só liga com ?demo=1 no
    endereço. É o mesmo jogo, mas só o Mundo 1 (Campo Verde) é
-   jogável: mundos 2 a 6 ficam bloqueados com o aviso para baixar
+   jogável: mundos 2 a 5 ficam bloqueados com o aviso para baixar
    o app, vencer o chefão da onda 10 não desbloqueia o Mundo 2,
    não há verificação de atualização nem anúncio/loja com
    recompensa ou compra, e o progresso fica numa chave de
    salvamento própria, separada do jogo completo. Sem o
-   parâmetro, nada muda: os 6 mundos continuam iguais.
+   parâmetro, nada muda: os 5 mundos continuam iguais.
    ============================================================ */
 var DEMO = false;
 try { DEMO = new URLSearchParams(window.location.search).get("demo") === "1"; }
@@ -1910,20 +1909,7 @@ var WORLDS = [
     decor: "espaco", eBody: "#3a3a6e", eDark: "#26264c", eHelm: "#ff4dd2",
     rBody: "#1e6e8c", rDark: "#144c61", rHelm: "#4dffc3",
     aBody: "#4c2e7a", aDark: "#341e54", aHelm: "#b44dff",
-    bossHull: "#26264c", bossHull2: "#33336b", bossTurret: "#40408a", bossTurret2: "#4d4da3", bossMark: "#ff4dd2" },
-  { name: "Caverna de Cristal", ico: "💎", boss: "Titã de Cristal", miniBoss: "Golem de Cristal Ancião", diff: "LENDÁRIO",
-    hpMul: 175, coinMul: 80, dmgMul: 7.4, spdMul: 1.36, bossSpeed: 23,
-    troop: "Tropa Mineradora", troopDmg: 2, priceMul: 48,
-    tBody: "#c96a1e", tDark: "#7a3d10", tHelm: "#ffd94d", tSkin: "#f0c08a", tAccent: "#c48dff",
-    menuBg1: "#2a1745", menuBg2: "#1c0f33", menuBg3: "#120826", menuBorder: "#b44dff",
-    menuCard1: "#38205c", menuCard2: "#251340", menuDesc: "#dcc8ff",
-    menuOff: "#3d3352", menuOffShadow: "#271e3a", menuOffText: "#c9b8e8",
-    ground: "#1a1226", stripe: "#150e20", road: "#2c1f42", roadIn: "#251a38",
-    track: "rgba(180,120,255,.18)", dash: "rgba(190,160,255,.9)", bag: "#3d2b5c", bagDark: "rgba(10,6,20,.6)",
-    decor: "caverna", eBody: "#6d28d9", eDark: "#4c1d95", eHelm: "#b44dff",
-    rBody: "#3d2b5c", rDark: "#241740", rHelm: "#7a5cc9",
-    aBody: "#7a5cc9", aDark: "#4c3480", aHelm: "#c9a8ff",
-    bossHull: "#3d2b63", bossHull2: "#4c3680", bossTurret: "#5c4396", bossTurret2: "#6e52b0", bossMark: "#7ee2ff" }
+    bossHull: "#26264c", bossHull2: "#33336b", bossTurret: "#40408a", bossTurret2: "#4d4da3", bossMark: "#ff4dd2" }
 ];
 function world() { return WORLDS[S.world - 1]; }
 /* Tema do menu de baixo conforme o mundo: aplica as cores menu* do
@@ -2085,15 +2071,6 @@ function load() {
       S.world = Math.min(S.unlockedWorld, Math.max(1, Math.floor(d.world)));
     if (typeof d.rebirths === "number") S.rebirths = Math.min(999, Math.max(0, Math.floor(d.rebirths)));
     if (typeof d.clearedFinal === "boolean") S.clearedFinal = d.clearedFinal;
-    /* Migração 1.31 (Mundo 6): até a 1.30, clearedFinal significava
-       "venceu o chefão do Mundo 5", o último mundo. Quem já tinha
-       vencido encontra o Mundo 6 desbloqueado ao atualizar, e
-       clearedFinal volta a false até vencer o Titã de Cristal.
-       Quem não venceu continua com o Mundo 6 bloqueado. */
-    if (S.clearedFinal && S.unlockedWorld < WORLDS.length) {
-      S.unlockedWorld = WORLDS.length;
-      S.clearedFinal = false;
-    }
     /* Distância: progresso antigo sem o campo abre no nível 1 (o alcance
        curto de sempre), sem apagar nada; valor acima de 20 (DEV) persiste. */
     if (typeof d.distancia === "number") S.distancia = Math.min(DEV_MAX_DISTANCIA, Math.max(1, Math.floor(d.distancia)));
@@ -2169,7 +2146,7 @@ S.hp = 100 + (S.vidaBase - 1) * 25; /* começa com a vida máxima do nível salv
    real ao comprar, em todos os níveis. Definir nível pelo DEV continua
    grátis, e ganhos de moedas, códigos, o 2x e o Rebirth não mudam.
    Cartões mais caros a cada mundo: o preço base ainda é multiplicado
-   pelo priceMul do MUNDO ATUAL (×1 / ×2 / ×4,5 / ×10 / ×22 / ×48) nos 6
+   pelo priceMul do MUNDO ATUAL (×1 / ×2 / ×4,5 / ×10 / ×22) nos 6
    cartões. Voltar a um mundo anterior volta o preço daquele mundo;
    níveis já comprados não mudam. Sem moedas para o preço do mundo
    atual, o cartão vira anúncio do mesmo jeito (canAfford usa este custo). */
@@ -2227,7 +2204,7 @@ function sniperBossDamage() {
   return Math.round(SNIPER_BOSS_DMG * rebirthMult() * world().troopDmg);
 }
 /* Dano por tiro: força × Rebirth × bônus da tropa do mundo atual
-   (×1 / ×1,15 / ×1,3 / ×1,5 / ×1,75 / ×2). */
+   (×1 / ×1,15 / ×1,3 / ×1,5 / ×1,75). */
 function damage()       { return Math.round((6 + (S.force - 1) * 5) * rebirthMult() * world().troopDmg); }
 /* Moedas ganhas passam pelo bônus de Rebirth (o multiplicador do mundo já
    vem embutido no valor que cada inimigo/onda entrega). */
@@ -2615,17 +2592,15 @@ function enemyStats(type, major) {
     /* Chefão do mundo (onda 10, 20...) é bem mais forte que o mini da onda 5,
        e cada mundo multiplica a vida de verdade. */
     var extra = 1 + Math.max(0, w / 10 - 1) * 1.1; /* ondas extras pós-10 */
-    /* Chefões mais fortes (1.31): vida base 1400 (mini, +40%) /
-       6400 (chefão, +60%), dano base 55 / 75 com +25% antes do
-       dmgMul do mundo (teto 400 mantido) e recompensa com +30%:
-       (180+12xonda) / 500 antes do coinMul. Inimigos comuns não
-       mudam. */
+    /* Boses mais fortes: vida base 1000 (mini) / 4000 (chefao), dano
+       base 55 / 75 antes do dmgMul do mundo (teto 400 mantido) e
+       recompensa justa: 180+12xonda / 500 antes do coinMul. */
     return {
-      hp: (major ? 6400 : 1400) * wd.hpMul * extra,
+      hp: (major ? 4000 : 1000) * wd.hpMul * extra,
       speed: wd.bossSpeed * (major ? 0.92 : 1.08),
       r: major ? 58 : 46,
-      coins: Math.round((major ? 500 : 180 + w * 12) * 1.3 * wd.coinMul),
-      dmg: Math.min(400, Math.round((major ? 75 : 55) * 1.25 * wd.dmgMul))
+      coins: Math.round((major ? 500 : 180 + w * 12) * wd.coinMul),
+      dmg: Math.min(400, Math.round((major ? 75 : 55) * wd.dmgMul))
     };
   }
   return { hp: 17 * scale, speed: Math.min(84, 44 + w * 2.2) * wd.spdMul, r: 15,
@@ -2635,9 +2610,6 @@ function spawnEnemy(extra) {
   var w = S.wave, roll = Math.random(), type = "soldier";
   if (w >= 3 && roll < 0.16 + w * 0.008) type = "armored";
   else if (w >= 2 && roll < 0.42) type = "runner";
-  /* Mundo 6: o reforço chamado pelo chefão é sempre golem de
-     cristal (o tipo blindado, lento e tanque). */
-  if (extra && S.world === 6) type = "armored";
   var st = enemyStats(type);
   if (!extra) waveCommonSpawned++; /* reforço do chefão é extra: não conta na quantidade da onda */
   /* Nasce dentro da estrada, nunca na grama das laterais (no
@@ -2654,13 +2626,11 @@ function spawnEnemy(extra) {
 }
 function spawnBoss(major) {
   var st = enemyStats("boss", major), wd = world();
-  /* Habilidades por mundo: Deserto/Espaço/Caverna chamam reforços
-     rápido; Gelo/Espaço/Caverna têm escudo que regenera; Lava fica
-     furioso com pouca vida. No Mundo 6 o mini-chefão tem nome
-     próprio (Golem de Cristal Ancião); nos outros, o do chefão. */
-  var shieldMax = (S.world === 3 || S.world === 5 || S.world === 6) ? Math.round(st.hp * (major ? 0.30 : 0.20)) : 0;
+  /* Habilidades por mundo: Deserto/Espaço chamam reforços rápido;
+     Gelo/Espaço têm escudo que regenera; Lava fica furioso com pouca vida. */
+  var shieldMax = (S.world === 3 || S.world === 5) ? Math.round(st.hp * (major ? 0.30 : 0.20)) : 0;
   bossRef = {
-    type: "boss", major: !!major, name: major ? wd.boss : (wd.miniBoss || wd.boss),
+    type: "boss", major: !!major, name: wd.boss,
     x: W / 2, y: -70, hp: st.hp, maxHp: st.hp, speed: st.speed,
     r: st.r, coins: st.coins, dmg: st.dmg, flash: 0, phase: 0, wob: 0,
     minionT: 4, shield: shieldMax, shieldMax: shieldMax, lastHitT: -99,
@@ -2831,26 +2801,7 @@ var MUSIC_TRACKS = [
       "76 . . . . . 79 . 81 . . . 79 . 76 . " +
       "77 . . . . . 76 . 72 . . . . . . . " +
       "76 . . . . . 79 . 84 . . . 79 . 76 . " +
-      "74 . . . . . 71 . 74 . . . . . . .", 64) },
-  /* Mundo 6 — Caverna de Cristal: sininhos espaçados em Ré menor
-     com eco (a nota se repete mais fraca no desenho da melodia),
-     baixo profundo e pingos de água, clima misterioso e sem
-     bateria. */
-  { bpm: 66, filter: 3800,
-    melWave: "sine", melGain: 0.13, melLen: 9,
-    bassWave: "sine", bassGain: 0.15, bassLen: 15,
-    padWave: "sine", padGain: 0.03,
-    arp: 2, arpWave: "sine", arpGain: 0.035, arpOct: 12,
-    kick: "................", snare: "................", hat: "....x.......x...",
-    kickGain: 0, snareGain: 0, hatGain: 0.02,
-    chords: [ { root: 38, notes: [62, 65, 69] }, { root: 34, notes: [58, 62, 65] },
-              { root: 41, notes: [65, 69, 72] }, { root: 40, notes: [64, 68, 71] } ],
-    bass: parseSteps("0 . . . . . . . . . . . . . . .", 16),
-    mel: parseSteps(
-      "74 . . 74 . . . . 77 . . 77 . . . . " +
-      "81 . . 81 . . 79 . 77 . . 77 . . . . " +
-      "74 . . 74 . . . . 72 . . 72 . . 74 . " +
-      "76 . . 76 . . . . 74 . . 74 . . . .", 64) }
+      "74 . . . . . 71 . 74 . . . . . . .", 64) }
 ];
 var MUSIC_VOL = 0.42; /* volume geral da trilha, abaixo dos efeitos */
 var musicGain = null, musicFilter = null, musicTimer = null, noiseBuf = null;
@@ -3031,9 +2982,7 @@ function killEnemy(e) {
   flyCoins(e.x, e.y, gained);
   floater(e.x, e.y - e.r - 6, "+" + gained, "#ffd94d", e.type === "boss" ? 26 : 15);
   if (e.type === "boss") {
-    burst(e.x, e.y, S.world === 6
-      ? ["#b44dff", "#7ee2ff", "#e9d5ff", "#7a5cc9"]
-      : ["#ffb03a", "#e33", "#555", "#ffd94d"], 70, 260);
+    burst(e.x, e.y, ["#ffb03a", "#e33", "#555", "#ffd94d"], 70, 260);
     S.shake = Math.max(S.shake, 10); sndBoom(true);
     vibrar([60, 40, 110], true); /* chefão derrotado */
     floater(e.x, e.y - 70, (e.major ? "👑 " : "") + e.name.toUpperCase() + " DERROTADO!", "#fff", 22);
@@ -3120,8 +3069,7 @@ var WORLD_TIPS = [
   "💡 A carta 🎯 Sniper desbloqueia aqui: um tiro mata inimigo comum, de longe.",
   "💡 O Tanque de Gelo tem escudo que regenera: não pare de atirar!",
   "💡 O Tanque de Lava fica furioso (e mais rápido) com pouca vida.",
-  "💡 A Nave-Mãe Robô chama reforços e tem escudo: foque nela!",
-  "💡 O Titã de Cristal tem escudo que regenera e chama golems: não pare de atirar!"
+  "💡 A Nave-Mãe Robô chama reforços e tem escudo: foque nela!"
 ];
 var WORLD_LOAD_MS = 1500;       /* progresso 0→100% em tempo real */
 var WORLD_LOAD_SWITCH_MS = 320; /* troca o mundo já coberto pelo fade de entrada */
@@ -3304,7 +3252,7 @@ function onWorldBossDefeated() {
     save(); updateMenu(true);
     document.getElementById("unlockTitle").textContent = "🏆 Você venceu TODOS os mundos!";
     document.getElementById("unlockInfo").innerHTML =
-      "O <b>" + world().boss + "</b> caiu! Você é o campeão dos " + WORLDS.length + " mundos 👑<br>" +
+      "A <b>Nave-Mãe Robô</b> caiu! Você é o campeão dos 5 mundos 👑<br>" +
       "Agora vale fazer <b>🔄 Rebirth</b> para ganhar bônus permanente e recomeçar ainda mais forte ⭐";
     document.getElementById("unlockGoBtn").style.display = "none";
     modalOpen = true;
@@ -3461,7 +3409,7 @@ function update(dt) {
       var crit = Math.random() < 0.10;
       var dmg = bl.dmg * (crit ? 2 : 1);
       hitEn.flash = 0.09;
-      if (hitEn.shield > 0) { /* escudo (Gelo/Espaço/Caverna) absorve primeiro */
+      if (hitEn.shield > 0) { /* escudo do Tanque de Gelo / Nave-Mãe absorve primeiro */
         hitEn.lastHitT = S.time;
         var absorbed = Math.min(hitEn.shield, dmg);
         hitEn.shield -= absorbed; dmg -= absorbed;
@@ -3504,9 +3452,7 @@ function update(dt) {
         e.minionT = e.enraged ? 2.4
           : (S.world >= 5 ? 3.0 : S.world >= 2 ? 3.6 : 5.0) * (e.major ? 0.85 : 1.15);
         extraToSpawn += S.world >= 4 ? 3 : (S.world >= 2 ? 2 : 1); /* extras: fora da quantidade da onda */
-        floater(e.x, e.y - e.r - 22,
-          S.world === 6 ? "💎 Golems de cristal!" : "📣 Reforços!",
-          S.world === 6 ? "#dcc8ff" : "#ffb3ab", 15);
+        floater(e.x, e.y - e.r - 22, "📣 Reforços!", "#ffb3ab", 15);
       }
       /* Escudo regenera se ficar 3s sem tomar tiro. */
       if (e.shieldMax > 0 && e.shield < e.shieldMax && S.time - e.lastHitT > 3)
@@ -3640,17 +3586,6 @@ function drawField() {
       ctx.fillRect(sx, sy, rand(st) < 0.25 ? 2.4 : 1.4, rand(st) < 0.25 ? 2.4 : 1.4);
     }
   }
-  if (wd.decor === "caverna") { /* pontinhos de cristal brilhando no chão escuro */
-    var glowN = qualidadeReduzida() ? 12 : 40;
-    for (var gl = 0; gl < glowN; gl++) {
-      var gx2 = rand(gl * 5.3) * W, gy2 = (rand(gl * 11.7) * H + S.scroll * 0.5) % H;
-      var pulse = 0.35 + 0.3 * Math.sin(S.time * 2 + gl * 1.7);
-      ctx.fillStyle = gl % 3 === 0
-        ? "rgba(126,226,255," + pulse + ")"
-        : "rgba(196,141,255," + pulse + ")";
-      ctx.beginPath(); ctx.arc(gx2, gy2, gl % 4 === 0 ? 2.2 : 1.4, 0, 6.29); ctx.fill();
-    }
-  }
   if (wd.decor === "vulcao") { /* rios de lava nas laterais, brilhando */
     var glow = 0.55 + Math.sin(S.time * 2.4) * 0.2;
     ctx.fillStyle = "rgba(255,90,20," + glow + ")";
@@ -3668,12 +3603,6 @@ function drawField() {
   if (wd.decor === "espaco") { /* bordas neon da pista */
     ctx.fillStyle = "rgba(255,77,210,.8)";
     ctx.fillRect(rx, 0, 3, H); ctx.fillRect(rx + roadW - 3, 0, 3, H);
-  }
-  if (wd.decor === "caverna") { /* bordas roxas brilhantes do caminho da caverna */
-    ctx.fillStyle = "rgba(180,77,255,.75)";
-    ctx.fillRect(rx, 0, 3, H); ctx.fillRect(rx + roadW - 3, 0, 3, H);
-    ctx.fillStyle = "rgba(126,226,255,.5)";
-    ctx.fillRect(rx + 3, 0, 1.5, H); ctx.fillRect(rx + roadW - 4.5, 0, 1.5, H);
   }
   /* Faixa central tracejada rolando */
   ctx.fillStyle = wd.dash;
@@ -3693,22 +3622,6 @@ function drawField() {
       var xx = side === 0 ? 16 + r1 * Math.max(6, rx - 48) : W - 16 - r1 * Math.max(6, rx - 48);
       drawDecor(wd.decor, xx, yy + r1 * 50, r1, rand(idx * 7 + side * 31));
     }
-  }
-  if (wd.decor === "caverna") { /* estalactites penduradas no teto da caverna */
-    for (var sx2 = -8; sx2 < W + 8; sx2 += 26) {
-      var sh = 16 + rand(sx2 * 0.37) * 30;
-      ctx.fillStyle = "#3d2b63";
-      ctx.beginPath();
-      ctx.moveTo(sx2, 0); ctx.lineTo(sx2 + 24, 0); ctx.lineTo(sx2 + 12, sh);
-      ctx.closePath(); ctx.fill();
-      ctx.fillStyle = "rgba(196,141,255,.55)";
-      ctx.beginPath();
-      ctx.moveTo(sx2 + 9, sh * 0.55); ctx.lineTo(sx2 + 15, sh * 0.55); ctx.lineTo(sx2 + 12, sh);
-      ctx.closePath(); ctx.fill();
-    }
-    /* laterais mais escuras: clima de caverna fechada */
-    ctx.fillStyle = "rgba(5,2,12,.35)";
-    ctx.fillRect(0, 0, 10, H); ctx.fillRect(W - 10, 0, 10, H);
   }
   /* Linha de defesa (sacos de areia / blocos do mundo) */
   var ly = H - 16;
@@ -3793,37 +3706,6 @@ function drawDecor(kind, x, y, r1, kindRoll) {
       ctx.beginPath(); ctx.arc(x, y - 14, 9, -2.4, -0.7); ctx.stroke();
       ctx.beginPath(); ctx.arc(x, y - 14, 9, -0.7 + 3.14, -2.4 + 3.14 + 1.7); ctx.stroke();
     } else drawRock(x, y, 7 + r1 * 8, "#3a3a6e", "#54549c");
-  } else if (kind === "caverna") {
-    if (kindRoll < 0.55) { /* aglomerado de cristais roxos/azuis brilhando */
-      var cs = 0.8 + r1 * 0.6;
-      ctx.fillStyle = "rgba(140,80,255,.20)";
-      ctx.beginPath(); ctx.ellipse(x, y + 8 * cs, 18 * cs, 8 * cs, 0, 0, 6.29); ctx.fill();
-      var shards = [[-9, 16, "#7a3df0"], [0, 26, "#b44dff"], [9, 14, "#4da6ff"]];
-      for (var ci = 0; ci < shards.length; ci++) {
-        var shx = x + shards[ci][0] * cs, shh = shards[ci][1] * cs;
-        ctx.fillStyle = shards[ci][2];
-        ctx.beginPath();
-        ctx.moveTo(shx - 6 * cs, y + 10 * cs);
-        ctx.lineTo(shx, y + 10 * cs - shh);
-        ctx.lineTo(shx + 6 * cs, y + 10 * cs);
-        ctx.closePath(); ctx.fill();
-        ctx.fillStyle = "rgba(255,255,255,.65)";
-        ctx.beginPath();
-        ctx.moveTo(shx - 2.4 * cs, y + 10 * cs);
-        ctx.lineTo(shx, y + 10 * cs - shh * 0.72);
-        ctx.lineTo(shx + 2.4 * cs, y + 10 * cs);
-        ctx.closePath(); ctx.fill();
-      }
-    } else if (kindRoll < 0.8) { /* estalagmite de pedra com ponta de cristal */
-      ctx.fillStyle = "#33234f";
-      ctx.beginPath();
-      ctx.moveTo(x - 11, y + 12); ctx.lineTo(x, y - 20 - r1 * 10); ctx.lineTo(x + 11, y + 12);
-      ctx.closePath(); ctx.fill();
-      ctx.fillStyle = "#7ee2ff";
-      ctx.beginPath();
-      ctx.moveTo(x - 3.5, y - 8 - r1 * 6); ctx.lineTo(x, y - 20 - r1 * 10); ctx.lineTo(x + 3.5, y - 8 - r1 * 6);
-      ctx.closePath(); ctx.fill();
-    } else drawRock(x, y, 7 + r1 * 8, "#2c1f42", "#43305f");
   } else { /* campo (mundo 1, visual original) */
     if (kindRoll < 0.55) drawTree(x, y, 0.8 + r1 * 0.5);
     else if (kindRoll < 0.8) drawRock(x, y, 7 + r1 * 8);
@@ -3863,110 +3745,8 @@ function drawBush(x, y, r) {
   ctx.beginPath(); ctx.arc(x - r * 0.45, y - r * 0.3, r * 0.62, 0, 6.29); ctx.fill();
   ctx.beginPath(); ctx.arc(x + r * 0.45, y - r * 0.25, r * 0.58, 0, 6.29); ctx.fill();
 }
-/* Inimigos do Mundo 6 desenhados no estilo do jogo:
-   corredor = morcego da caverna (rápido, pouca vida),
-   comum = aranha de cristal (média), blindado = golem de
-   cristal (lento e tanque) — mesma variação de velocidade/vida
-   dos tipos dos outros mundos. */
-function drawCaveEnemy(x, y, team, scale, phase, flash) {
-  var bob = Math.sin(S.time * 9 + phase) * 1.6;
-  ctx.save(); ctx.translate(x, y + bob * 0.4); ctx.scale(scale, scale);
-  if (!qualidadeReduzida()) {
-    ctx.fillStyle = "rgba(0,0,0,.35)";
-    ctx.beginPath(); ctx.ellipse(2, 15, 13, 5, 0, 0, 6.29); ctx.fill();
-  }
-  if (team === "runner") { /* morcego da caverna: asas batendo */
-    var flap = Math.sin(S.time * 16 + phase) * 7;
-    ctx.fillStyle = "#4c3480";
-    [-1, 1].forEach(function (sd) {
-      ctx.beginPath();
-      ctx.moveTo(sd * 4, -2);
-      ctx.lineTo(sd * 22, -10 - flap);
-      ctx.lineTo(sd * 17, 2 - flap * 0.4);
-      ctx.lineTo(sd * 21, 8);
-      ctx.lineTo(sd * 5, 7);
-      ctx.closePath(); ctx.fill();
-    });
-    ctx.fillStyle = "#3d2b5c";
-    ctx.beginPath(); ctx.ellipse(0, 1, 8.5, 10, 0, 0, 6.29); ctx.fill();
-    ctx.fillStyle = "#241740"; /* orelhas */
-    [-1, 1].forEach(function (sd) {
-      ctx.beginPath();
-      ctx.moveTo(sd * 3, -7); ctx.lineTo(sd * 6.5, -15); ctx.lineTo(sd * 8, -6);
-      ctx.closePath(); ctx.fill();
-    });
-    ctx.fillStyle = "#ff4d6e"; /* olhos */
-    ctx.beginPath(); ctx.arc(-3, -3, 1.8, 0, 6.29); ctx.fill();
-    ctx.beginPath(); ctx.arc(3, -3, 1.8, 0, 6.29); ctx.fill();
-    ctx.fillStyle = "#fff"; /* presinhas */
-    ctx.beginPath(); ctx.moveTo(-3.4, 2); ctx.lineTo(-1.8, 2); ctx.lineTo(-2.6, 5.4); ctx.closePath(); ctx.fill();
-    ctx.beginPath(); ctx.moveTo(1.8, 2); ctx.lineTo(3.4, 2); ctx.lineTo(2.6, 5.4); ctx.closePath(); ctx.fill();
-    ctx.fillStyle = "#b44dff"; /* cristalzinho na testa */
-    ctx.beginPath(); ctx.moveTo(-2.6, -8); ctx.lineTo(0, -13); ctx.lineTo(2.6, -8); ctx.closePath(); ctx.fill();
-  } else if (team === "armored") { /* golem de cristal: pedra + cristais */
-    var stepG = Math.sin(S.time * 7 + phase) * 2.4;
-    ctx.fillStyle = "#4c3480"; /* pernas curtas */
-    roundRect(-11, 8 + stepG * 0.4, 8, 9, 3); ctx.fill();
-    roundRect(3, 8 - stepG * 0.4, 8, 9, 3); ctx.fill();
-    ctx.fillStyle = "#5c4396"; /* braços grandes */
-    roundRect(-19, -6 + stepG, 8, 17, 4); ctx.fill();
-    roundRect(11, -6 - stepG, 8, 17, 4); ctx.fill();
-    ctx.fillStyle = "#7a5cc9"; /* punhos de cristal */
-    ctx.beginPath(); ctx.arc(-15, 12 + stepG, 5.5, 0, 6.29); ctx.fill();
-    ctx.beginPath(); ctx.arc(15, 12 - stepG, 5.5, 0, 6.29); ctx.fill();
-    ctx.fillStyle = "#6e52b0"; /* corpo de pedra */
-    roundRect(-13, -10, 26, 22, 8); ctx.fill();
-    ctx.fillStyle = "#7a5cc9";
-    roundRect(-13, -10, 26, 8, 4); ctx.fill();
-    /* cristais nos ombros e na cabeça */
-    [[-13, -8, "#b44dff"], [13, -8, "#4da6ff"], [0, -14, "#b44dff"]].forEach(function (c) {
-      ctx.fillStyle = c[2];
-      ctx.beginPath();
-      ctx.moveTo(c[0] - 4.5, c[1] + 4); ctx.lineTo(c[0], c[1] - 9); ctx.lineTo(c[0] + 4.5, c[1] + 4);
-      ctx.closePath(); ctx.fill();
-    });
-    ctx.fillStyle = "#7ee2ff"; /* olhos e núcleo brilhando */
-    ctx.beginPath(); ctx.arc(-4.4, -4, 2, 0, 6.29); ctx.fill();
-    ctx.beginPath(); ctx.arc(4.4, -4, 2, 0, 6.29); ctx.fill();
-    ctx.beginPath();
-    ctx.moveTo(0, 0); ctx.lineTo(4.4, 5.4); ctx.lineTo(0, 10.8); ctx.lineTo(-4.4, 5.4);
-    ctx.closePath(); ctx.fill();
-  } else { /* aranha de cristal */
-    var leg = Math.sin(S.time * 13 + phase) * 3;
-    ctx.strokeStyle = "#4c1d95"; ctx.lineWidth = 3.4; ctx.lineCap = "round";
-    for (var li = 0; li < 4; li++) {
-      var ly = -7 + li * 5.4, sw = (li % 2 === 0 ? leg : -leg);
-      ctx.beginPath(); ctx.moveTo(-7, ly); ctx.lineTo(-16, ly - 4 + sw); ctx.lineTo(-19, ly + 4 + sw); ctx.stroke();
-      ctx.beginPath(); ctx.moveTo(7, ly); ctx.lineTo(16, ly - 4 - sw); ctx.lineTo(19, ly + 4 - sw); ctx.stroke();
-    }
-    ctx.fillStyle = "#6d28d9"; /* abdômen */
-    ctx.beginPath(); ctx.ellipse(0, 4, 10.5, 11, 0, 0, 6.29); ctx.fill();
-    ctx.fillStyle = "#7c3aed"; /* cabeça */
-    ctx.beginPath(); ctx.arc(0, -7, 7.5, 0, 6.29); ctx.fill();
-    /* cristais nas costas */
-    [[-5, 0, "#4da6ff"], [0, -3, "#b44dff"], [5, 0, "#7ee2ff"]].forEach(function (c) {
-      ctx.fillStyle = c[2];
-      ctx.beginPath();
-      ctx.moveTo(c[0] - 3.4, c[1] + 5); ctx.lineTo(c[0], c[1] - 6); ctx.lineTo(c[0] + 3.4, c[1] + 5);
-      ctx.closePath(); ctx.fill();
-    });
-    ctx.fillStyle = "#7ee2ff"; /* olhinhos */
-    [[-3.6, -8.4], [3.6, -8.4], [-1.4, -5.6], [1.4, -5.6]].forEach(function (eye) {
-      ctx.beginPath(); ctx.arc(eye[0], eye[1], 1.5, 0, 6.29); ctx.fill();
-    });
-    ctx.strokeStyle = "#4c1d95"; ctx.lineWidth = 2.6; /* presas */
-    ctx.beginPath(); ctx.moveTo(-3, -1.4); ctx.lineTo(-4.6, 2.6); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(3, -1.4); ctx.lineTo(4.6, 2.6); ctx.stroke();
-  }
-  if (flash > 0) {
-    ctx.fillStyle = "rgba(255,255,255," + Math.min(0.85, flash * 9) + ")";
-    ctx.beginPath(); ctx.arc(0, 0, 17, 0, 6.29); ctx.fill();
-  }
-  ctx.restore();
-}
 function drawSoldier(x, y, team, scale, phase, flash, aim) {
   var up = team === "player" || team === "sniper";
-  if (!up && S.world === 6) { drawCaveEnemy(x, y, team, scale, phase, flash); return; }
   var dir = up ? -1 : 1;
   /* Esquadrão grande = soldados pequenos: desenho simplificado (menos
      formas por soldado) para 100 deles não pesarem no celular. */
@@ -4060,14 +3840,6 @@ function drawSoldier(x, y, team, scale, phase, flash, aim) {
   ctx.fillStyle = helmet;
   ctx.beginPath(); ctx.arc(0, -12.5, 9, 3.14, 0); ctx.closePath(); ctx.fill();
   roundRect(-10.5, -13.5, 21, 4, 2); ctx.fill();
-  if (up && S.world === 6) { /* capacete de minerador com luz acesa */
-    ctx.fillStyle = "rgba(255,240,170,.35)";
-    ctx.beginPath(); ctx.arc(0, -16, 6.5, 0, 6.29); ctx.fill();
-    ctx.fillStyle = "#fff6c9";
-    ctx.beginPath(); ctx.arc(0, -16, 3.2, 0, 6.29); ctx.fill();
-    ctx.strokeStyle = "#a8730a"; ctx.lineWidth = 1.6;
-    ctx.beginPath(); ctx.arc(0, -16, 3.2, 0, 6.29); ctx.stroke();
-  }
   if (up && S.world === 5) { /* antena do robô com ponta neon */
     ctx.strokeStyle = wd.tHelm; ctx.lineWidth = 2; ctx.lineCap = "round";
     ctx.beginPath(); ctx.moveTo(0, -20); ctx.lineTo(0, -26); ctx.stroke();
@@ -4106,71 +3878,6 @@ function drawBoss(e) {
   }
   ctx.fillStyle = "rgba(0,0,0,.3)";
   ctx.beginPath(); ctx.ellipse(4, 40, 58, 16, 0, 0, 6.29); ctx.fill();
-  if (S.world === 6) { /* Titã de Cristal (chefão) / Golem Ancião (mini) */
-    var sway = Math.sin(S.time * 2.2) * 3;
-    ctx.fillStyle = wd.bossHull; /* pernas de pedra */
-    roundRect(-30, 22, 20, 24, 7); ctx.fill();
-    roundRect(10, 22, 20, 24, 7); ctx.fill();
-    ctx.fillStyle = wd.bossHull2; /* braços enormes */
-    roundRect(-58, -18 + sway, 18, 48, 9); ctx.fill();
-    roundRect(40, -18 - sway, 18, 48, 9); ctx.fill();
-    ctx.fillStyle = "#7a5cc9"; /* punhos de cristal */
-    ctx.beginPath(); ctx.arc(-49, 34 + sway, 12, 0, 6.29); ctx.fill();
-    ctx.beginPath(); ctx.arc(49, 34 - sway, 12, 0, 6.29); ctx.fill();
-    ctx.fillStyle = wd.bossHull; /* tronco de pedra */
-    roundRect(-40, -34, 80, 64, 16); ctx.fill();
-    ctx.fillStyle = wd.bossHull2;
-    roundRect(-40, -34, 80, 24, 12); ctx.fill();
-    ctx.fillStyle = wd.bossTurret; /* cabeça */
-    roundRect(-19, -52, 38, 30, 10); ctx.fill();
-    /* coroa de cristais (maior no Titã) */
-    var crown = e.major
-      ? [[-22, -46, 26, "#b44dff"], [-8, -52, 36, "#7ee2ff"], [8, -52, 32, "#b44dff"], [22, -46, 24, "#4da6ff"]]
-      : [[-14, -48, 20, "#b44dff"], [0, -52, 28, "#7ee2ff"], [14, -48, 18, "#4da6ff"]];
-    crown.forEach(function (c) {
-      ctx.fillStyle = c[3];
-      ctx.beginPath();
-      ctx.moveTo(c[0] - 7, c[1] + 8); ctx.lineTo(c[0], c[1] + 8 - c[2]); ctx.lineTo(c[0] + 7, c[1] + 8);
-      ctx.closePath(); ctx.fill();
-      ctx.fillStyle = "rgba(255,255,255,.6)";
-      ctx.beginPath();
-      ctx.moveTo(c[0] - 2.6, c[1] + 8); ctx.lineTo(c[0], c[1] + 8 - c[2] * 0.7); ctx.lineTo(c[0] + 2.6, c[1] + 8);
-      ctx.closePath(); ctx.fill();
-    });
-    /* cristais nos ombros */
-    [[-40, -30, "#b44dff"], [40, -30, "#4da6ff"]].forEach(function (c) {
-      ctx.fillStyle = c[2];
-      ctx.beginPath();
-      ctx.moveTo(c[0] - 8, c[1] + 10); ctx.lineTo(c[0], c[1] - 16); ctx.lineTo(c[0] + 8, c[1] + 10);
-      ctx.closePath(); ctx.fill();
-    });
-    var eyeGlow = 0.75 + Math.sin(S.time * 4) * 0.25;
-    ctx.fillStyle = "rgba(126,226,255," + eyeGlow + ")"; /* olhos */
-    roundRect(-13, -42, 9, 5, 2.5); ctx.fill();
-    roundRect(4, -42, 9, 5, 2.5); ctx.fill();
-    ctx.fillStyle = "rgba(0,0,0,.4)"; /* boca de pedra */
-    roundRect(-10, -30, 20, 5, 2.5); ctx.fill();
-    /* núcleo de cristal no peito, pulsando */
-    var core = 1 + Math.sin(S.time * 3.4) * 0.12;
-    ctx.save(); ctx.translate(0, 2); ctx.scale(core, core);
-    ctx.fillStyle = "rgba(180,77,255,.35)";
-    ctx.beginPath(); ctx.arc(0, 0, 19, 0, 6.29); ctx.fill();
-    ctx.fillStyle = "#b44dff";
-    ctx.beginPath();
-    ctx.moveTo(0, -15); ctx.lineTo(11, 0); ctx.lineTo(0, 15); ctx.lineTo(-11, 0);
-    ctx.closePath(); ctx.fill();
-    ctx.fillStyle = "#e9d5ff";
-    ctx.beginPath();
-    ctx.moveTo(0, -8); ctx.lineTo(5.5, 0); ctx.lineTo(0, 8); ctx.lineTo(-5.5, 0);
-    ctx.closePath(); ctx.fill();
-    ctx.restore();
-    if (e.flash > 0) {
-      ctx.fillStyle = "rgba(255,255,255," + Math.min(0.7, e.flash * 8) + ")";
-      roundRect(-58, -56, 116, 102, 16); ctx.fill();
-    }
-    ctx.restore();
-    return;
-  }
   /* esteiras */
   ctx.fillStyle = "#33383e";
   roundRect(-56, -42, 24, 86, 11); ctx.fill();
@@ -4274,16 +3981,6 @@ function drawSquadBatch(form) {
     ctx.rect(p.x - 10.5 * s, p.y - 13.5 * s, 21 * s, 4 * s);
   }
   ctx.fill();
-  if (S.world === 6) { /* luzinhas dos capacetes de minerador, em lote */
-    ctx.fillStyle = "#fff6c9";
-    ctx.beginPath();
-    for (i = 0; i < pts.length; i++) {
-      p = pts[i];
-      ctx.moveTo(p.x + 3.2 * s, p.y - 16 * s);
-      ctx.arc(p.x, p.y - 16 * s, 3.2 * s, 0, 6.29);
-    }
-    ctx.fill();
-  }
   ctx.strokeStyle = "#22252a"; /* armas apontando para o setor */
   ctx.lineWidth = Math.max(1.1, 5 * s); ctx.lineCap = "round";
   ctx.beginPath();
@@ -4310,7 +4007,7 @@ function draw() {
      o alcance de cada um da fileira da frente, de ponta a ponta; no
      celular, continua o arco de sempre ao redor do esquadrão. */
   ctx.save();
-  ctx.strokeStyle = S.world === 5 ? "rgba(77,255,230,.45)" : S.world === 6 ? "rgba(196,141,255,.55)" : "rgba(255,255,255,.42)";
+  ctx.strokeStyle = S.world === 5 ? "rgba(77,255,230,.45)" : "rgba(255,255,255,.42)";
   ctx.lineWidth = 2; ctx.setLineDash([7, 8]);
   var formR = formation();
   if (formR.wide && formR.front.length > 1) {
@@ -4331,7 +4028,7 @@ function draw() {
     ctx.beginPath(); ctx.arc(squad.x, squad.y, rangePx(), Math.PI, 2 * Math.PI); ctx.stroke();
   }
   ctx.setLineDash([]);
-  ctx.fillStyle = S.world === 5 ? "rgba(77,255,230,.75)" : S.world === 6 ? "rgba(220,200,255,.85)" : "rgba(255,255,255,.75)";
+  ctx.fillStyle = S.world === 5 ? "rgba(77,255,230,.75)" : "rgba(255,255,255,.75)";
   ctx.font = "800 11px system-ui"; ctx.textAlign = "center";
   ctx.fillText("🎯 alcance", squad.x,
     Math.max(12, (formR.wide && formR.front.length ? formR.front[0].y : squad.y) - rangePx() - 6));
@@ -5221,7 +4918,7 @@ function setPaused(p) {
   if (p) document.getElementById("pauseInfo").innerHTML =
     world().ico + " Mundo <b>" + S.world + " — " + world().name + "</b> · Onda <b>" + S.wave + "</b><br>" +
     "Recorde neste mundo: onda <b>" + S.bestWave + "</b>" +
-    (DEMO ? " · 📱 Demonstração do Mundo 1" : " · Mundos desbloqueados: <b>" + S.unlockedWorld + "/" + WORLDS.length + "</b>") + "<br>" +
+    (DEMO ? " · 📱 Demonstração do Mundo 1" : " · Mundos desbloqueados: <b>" + S.unlockedWorld + "/5</b>") + "<br>" +
     S.soldiers + " soldados · Força Nv " + S.force + " · Velocidade Nv " + S.speed +
     " · Distância Nv " + S.distancia + " · Vida da Base Nv " + S.vidaBase +
     " · 🎯 " + S.snipers + " sniper" + (S.snipers === 1 ? "" : "s") +
@@ -5437,7 +5134,6 @@ function renderWorlds() {
         " · Evoluções " + fmtMul(wd.priceMul) +
         "<br>Inimigos: vida " + fmtMul(wd.hpMul) + " · dano " + fmtMul(wd.dmgMul) +
         "<br>👑 Chefão: <b>" + wd.boss + "</b>" +
-        (wd.miniBoss ? "<br>⚠ Mini-chefão: <b>" + wd.miniBoss + "</b>" : "") +
         (n === 2 ? "<br>🎯 Carta <b>Sniper</b> desbloqueia neste mundo (começa em 0)" : "") +
         progTxt +
         (locked ? (DEMO
